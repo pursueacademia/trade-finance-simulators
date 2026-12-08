@@ -1,0 +1,1816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Incoterms 2020 &amp; LC Document Examiner</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .font-mono-swift {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .doc-paper {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      box-shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.08), 0 6px 12px -6px rgba(15, 23, 42, 0.04);
+      border: 1px solid #cbd5e1;
+    }
+    .swift-terminal {
+      background: #0f172a;
+      color: #e2e8f0;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.22);
+    }
+    /* Interactive Inspect Zones */
+    .inspect-zone {
+      position: relative;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      border: 2px dashed transparent;
+      border-radius: 0.75rem;
+      cursor: pointer;
+    }
+    .inspect-zone:hover {
+      background-color: rgba(30, 58, 138, 0.04);
+      border-color: #64748b;
+    }
+    .inspect-zone.zone-active {
+      background-color: rgba(30, 58, 138, 0.08);
+      border-color: #1e3a8a;
+      box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.14);
+    }
+    .inspect-zone.marked-clean {
+      border: 2px solid #059669;
+      background-color: rgba(16, 185, 129, 0.06);
+    }
+    .inspect-zone.marked-discrepant {
+      border: 2px solid #d97706;
+      background-color: rgba(245, 158, 11, 0.08);
+    }
+    /* Post-submission evaluation states */
+    .inspect-zone.eval-correct-clean {
+      border: 2px solid #059669;
+      background-color: rgba(16, 185, 129, 0.11);
+    }
+    .inspect-zone.eval-correct-disc {
+      border: 2px solid #dc2626;
+      background-color: rgba(239, 68, 68, 0.11);
+    }
+    .inspect-zone.eval-missed-disc {
+      border: 2px dashed #dc2626;
+      background-color: rgba(239, 68, 68, 0.14);
+    }
+    .inspect-zone.eval-false-positive {
+      border: 2px dashed #d97706;
+      background-color: rgba(245, 158, 11, 0.14);
+    }
+    @keyframes subtlePulse {
+      0%, 100% { transform: scale(1); opacity: 0.95; }
+      50% { transform: scale(1.04); opacity: 1; }
+    }
+    .pulse-badge {
+      animation: subtlePulse 2.6s infinite ease-in-out;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP NAVIGATION & GAMIFICATION HEADER -->
+  <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand & Title -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-slate-700 to-blue-900 border border-slate-600 flex items-center justify-center shadow-inner font-extrabold text-sm tracking-tight text-white">
+          INC20
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight text-white">Incoterms 2020 &amp; LC Document Examiner</h1>
+            <span class="hidden md:inline-block text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+              ICC Incoterms® 2020 • UCP 600 • ISBP 821
+            </span>
+          </div>
+          <p class="text-xs text-slate-400">Trade Terms, Risk Transfer, Insurance Cover &amp; Documentary Credit Validation</p>
+        </div>
+      </div>
+
+      <!-- Examiner Stats & Reset -->
+      <div class="flex items-center gap-2 sm:gap-2.5 flex-wrap">
+        <!-- Rank Badge -->
+        <div class="bg-slate-800/90 border border-slate-700 rounded-xl px-3 py-1.5 flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <div>
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 leading-none">Examiner Rank</div>
+            <div id="examinerRank" class="text-xs font-bold text-emerald-300 mt-0.5">Trade Trainee</div>
+          </div>
+        </div>
+
+        <!-- XP Counter -->
+        <div class="bg-slate-800/90 border border-slate-700 rounded-xl px-3 py-1.5 text-center">
+          <div class="text-[10px] uppercase tracking-wider text-slate-400 leading-none">XP Score</div>
+          <div id="xpScore" class="text-xs sm:text-sm font-extrabold text-amber-400 mt-0.5">0 XP</div>
+        </div>
+
+        <!-- Rule Mastery Counter -->
+        <div class="bg-slate-800/90 border border-slate-700 rounded-xl px-3 py-1.5 text-center">
+          <div class="text-[10px] uppercase tracking-wider text-slate-400 leading-none">Rule Mastery</div>
+          <div id="masteryHeaderBadge" class="text-xs sm:text-sm font-extrabold text-sky-300 mt-0.5">0 / 11</div>
+        </div>
+
+        <!-- Reset Progress Button -->
+        <button id="resetAllProgressBtn" type="button" title="Reset all XP, cases, flashcards, and drill progress" class="bg-slate-800 hover:bg-rose-950/80 text-slate-300 hover:text-rose-200 border border-slate-700 hover:border-rose-800 text-xs font-semibold px-3 py-2 rounded-xl transition">
+          Reset Progress
+        </button>
+      </div>
+    </div>
+
+    <!-- PRIMARY MODULE TABS -->
+    <div class="bg-slate-800/90 border-t border-slate-700/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5 overflow-x-auto">
+          <button id="navTabCases" type="button" onclick="switchMainView('cases')" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-900 shadow-xs transition flex items-center gap-2 whitespace-nowrap">
+            <span>1. LC Examination Cases (4)</span>
+          </button>
+          <button id="navTabCards" type="button" onclick="switchMainView('cards')" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:bg-slate-700/80 transition flex items-center gap-2 whitespace-nowrap">
+            <span>2. Rule Cards (11 Incoterms)</span>
+            <span id="navCardsCountBadge" class="text-[11px] px-1.5 py-0.2 rounded-md bg-slate-700 text-slate-200">0/11</span>
+          </button>
+          <button id="navTabDrill" type="button" onclick="switchMainView('drill')" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:bg-slate-700/80 transition flex items-center gap-2 whitespace-nowrap">
+            <span>3. T/F Drill (8 Qs)</span>
+            <span id="navDrillStreakBadge" class="text-[11px] px-1.5 py-0.2 rounded-md bg-slate-700 text-amber-300">0 🔥</span>
+          </button>
+        </div>
+
+        <div id="contextualHeaderHint" class="hidden lg:flex items-center text-xs text-slate-300">
+          <span class="bg-slate-900/75 px-3 py-1 rounded-lg border border-slate-700">
+            Click any document zone on the right to verify compliance against MT700 &amp; Incoterms® 2020
+          </span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================= -->
+  <!-- VIEW 1: SPLIT-SCREEN LC + INCOTERMS 2020 EXAMINATION DESK               -->
+  <!-- ======================================================================= -->
+  <div id="viewCases" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 flex flex-col gap-5">
+
+    <!-- CASE SELECTOR STRIP -->
+    <div class="flex flex-wrap items-center justify-between gap-2 bg-white p-2.5 rounded-2xl border border-slate-200 shadow-xs">
+      <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0" id="caseTabs">
+        <!-- Populated dynamically -->
+      </div>
+      <div class="text-xs text-slate-500 px-2 font-medium">
+        Tip: Raising false discrepancies on compliant clauses deducts XP!
+      </div>
+    </div>
+
+    <!-- CASE BRIEFING BANNER -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="caseDifficultyBadge" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-800 border border-slate-200">
+            Case 1 • CIP vs. CIF Insurance &amp; Multimodal
+          </span>
+          <span id="caseStatusBadge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">
+            Pending Examination
+          </span>
+        </div>
+        <h2 id="caseTitle" class="text-lg sm:text-xl font-bold text-slate-900">Case 1: CIP vs. CIF Insurance Coverage &amp; Transport Mode</h2>
+        <p id="caseScenario" class="text-xs sm:text-sm text-slate-600 max-w-3xl leading-relaxed">
+          Examine the presented Commercial Invoice, Insurance Policy, and Bill of Lading extract against SWIFT MT700 fields. Verify whether the trade term, insurance cover level, and freight clause comply with Incoterms® 2020 and UCP 600.
+        </p>
+      </div>
+
+      <!-- Examination Progress & Action Buttons -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
+        <div class="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs">
+          <div class="text-slate-500 font-medium">Zones Inspected</div>
+          <div class="font-bold text-slate-900 text-sm mt-0.5"><span id="inspectedCount">0</span> / <span id="totalZonesCount">3</span> Checked</div>
+        </div>
+        <button id="resetCaseBtn" type="button" class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold transition">
+          Reset Case
+        </button>
+        <button id="openDecisionModalBtn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 active:bg-slate-950 text-white text-xs sm:text-sm font-bold shadow-xs transition flex items-center justify-center gap-2">
+          <span>Finalize Audit</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- SPLIT-SCREEN WORKSPACE -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+      <!-- LEFT PANE: SWIFT MT700 DOCUMENTARY CREDIT (5 cols) -->
+      <section class="lg:col-span-5 swift-terminal rounded-2xl overflow-hidden border border-slate-800 flex flex-col">
+        <div class="bg-slate-950 px-4 py-3 border-b border-slate-800 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            <span class="font-mono-swift text-xs font-bold tracking-wider text-slate-200">SWIFT FIN 700 • ISSUE OF DOCUMENTARY CREDIT</span>
+          </div>
+          <span class="text-[11px] font-mono-swift text-slate-400">OPERATIVE</span>
+        </div>
+
+        <div class="p-4 space-y-2.5 font-mono-swift text-xs leading-relaxed max-h-[720px] overflow-y-auto" id="swiftFieldsContainer">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="bg-slate-950/90 px-4 py-2.5 border-t border-slate-800 text-[11px] text-slate-400 flex items-center justify-between">
+          <span>Click any MT700 tag to highlight matching document zone</span>
+          <span class="text-slate-500">INCOTERMS® 2020</span>
+        </div>
+      </section>
+
+      <!-- RIGHT PANE: PRESENTED TRADE DOCUMENTS EXTRACT (7 cols) -->
+      <section class="lg:col-span-7 doc-paper rounded-2xl p-5 sm:p-7 relative">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b-2 border-slate-900">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-widest text-slate-500 block">Presented Documents Package • Examination Extract</span>
+            <h3 id="docPackageHeaderTitle" class="text-lg sm:text-2xl font-extrabold tracking-tight text-slate-900 uppercase">Invoice, Insurance &amp; Transport Extract</h3>
+          </div>
+          <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800 border border-slate-300">
+            Click zones to inspect
+          </span>
+        </div>
+
+        <!-- Interactive Document Zones Container -->
+        <div id="docZonesContainer" class="space-y-4">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Document Footer -->
+        <div class="mt-6 pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between text-[11px] text-slate-400">
+          <span>ICC Incoterms® 2020 &amp; UCP 600 Compliance Examination</span>
+          <span id="docRefFooter" class="font-mono-swift">DOC REF: EXP-2026-101</span>
+        </div>
+      </section>
+    </div>
+
+    <!-- POST-SUBMISSION DOCUMENT AUDIT BREAKDOWN PANEL -->
+    <section id="evaluationResultsPanel" class="hidden bg-white rounded-2xl border-2 border-slate-300 shadow-lg overflow-hidden transition-all">
+      <div id="evalBannerHeader" class="px-5 py-4 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div id="evalVerdictIcon" class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-xl">
+            ✓
+          </div>
+          <div>
+            <h3 id="evalVerdictTitle" class="text-base sm:text-lg font-bold">Document Audit Complete</h3>
+            <p id="evalVerdictSubtitle" class="text-xs text-slate-300">Review your clause-by-clause Incoterms 2020 &amp; UCP 600 audit below.</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="text-right">
+            <div class="text-[10px] uppercase tracking-wider text-slate-400">Accuracy</div>
+            <div id="evalAccuracyScore" class="text-sm font-extrabold text-sky-300">100%</div>
+          </div>
+          <div class="text-right">
+            <div class="text-[10px] uppercase tracking-wider text-slate-400">XP Earned</div>
+            <div id="evalXpEarned" class="text-base font-extrabold text-amber-400">+150 XP</div>
+          </div>
+          <button id="nextCaseBtn" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold transition shadow-xs">
+            Next Case →
+          </button>
+        </div>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-4">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Document Audit Breakdown &amp; Related Incoterms® 2020 Rules</h4>
+        <div id="evalBreakdownList" class="grid grid-cols-1 gap-4">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- VIEW 2: INCOTERMS 2020 MATRIX & FLASHCARDS ("RULE CARDS")               -->
+  <!-- ======================================================================= -->
+  <div id="viewCards" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-5">
+    <!-- Mastery Progress & Filter Bar -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">ICC Incoterms® 2020 Reference Deck</span>
+          <h2 class="text-xl font-bold text-slate-900">All 11 Incoterms® 2020 Rules &amp; LC Examination Traps</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+            Compare transport modes, risk transfer points, insurance obligations (CIP = ICC(A) vs. CIF = ICC(C)), and ISBP 821 C8 invoice rules.
+          </p>
+        </div>
+
+        <!-- Mastery Progress Meter -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 min-w-[240px]">
+          <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+            <span class="text-slate-700">Mastery Progress</span>
+            <span id="cardsProgressText" class="text-emerald-700">0 / 11 Learned (0%)</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+            <div id="cardsProgressBar" class="h-full bg-emerald-600 transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
+        <span class="text-xs font-bold text-slate-500 mr-1">Filter by Mode:</span>
+        <button type="button" onclick="setCardFilter('all')" id="filterBtnAll" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white transition">
+          All Rules (11)
+        </button>
+        <button type="button" onclick="setCardFilter('any')" id="filterBtnAny" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+          Any Mode of Transport (7 Rules)
+        </button>
+        <button type="button" onclick="setCardFilter('sea')" id="filterBtnSea" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+          Sea &amp; Inland Waterway Only (4 Rules)
+        </button>
+      </div>
+    </section>
+
+    <!-- Cards Grid -->
+    <div id="incotermsCardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <!-- Populated dynamically -->
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- VIEW 3: LIGHTNING TRUE / FALSE DRILL                                    -->
+  <!-- ======================================================================= -->
+  <div id="viewDrill" class="hidden flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 space-y-5">
+    <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Rapid-Fire Knowledge Check</span>
+        <h2 class="text-xl font-bold text-slate-900">Lightning True / False Drill</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+          Test your judgment on Incoterms® 2020 updates and UCP 600 / ISBP 821 rules. Earn +15 XP per correct answer and build your streak!
+        </p>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-center">
+          <div class="text-[10px] uppercase font-bold text-slate-400">Drill Streak</div>
+          <div id="drillStreakCounter" class="text-sm font-extrabold text-amber-600">0 🔥</div>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-center">
+          <div class="text-[10px] uppercase font-bold text-slate-400">Progress</div>
+          <div id="drillProgressCounter" class="text-sm font-extrabold text-slate-900">0 / 8</div>
+        </div>
+        <button id="resetDrillBtn" type="button" class="px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition">
+          Reset Drill
+        </button>
+      </div>
+    </section>
+
+    <div id="tfQuestionsList" class="space-y-4">
+      <!-- Populated dynamically -->
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- ZONE INSPECTION MODAL                                                   -->
+  <!-- ======================================================================= -->
+  <div id="zoneInspectModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full border border-slate-200 shadow-2xl overflow-hidden transform transition-all">
+      <div class="bg-slate-900 text-white px-5 py-3.5 flex items-center justify-between">
+        <div>
+          <span id="modalZoneTag" class="text-[11px] font-mono-swift uppercase tracking-wider text-slate-300">Zone Inspection</span>
+          <h4 id="modalZoneTitle" class="text-base font-bold">Document Clause</h4>
+        </div>
+        <button id="closeZoneModalBtn" type="button" class="text-slate-400 hover:text-white p-1 rounded-lg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <!-- Side-by-Side Comparison -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div class="bg-slate-900 text-slate-200 p-3 rounded-xl border border-slate-700">
+            <div class="text-[10px] font-mono-swift uppercase text-emerald-400 font-bold mb-1" id="modalSwiftRefLabel">MT700 Field</div>
+            <div id="modalSwiftRefText" class="font-mono-swift leading-relaxed">Requirement...</div>
+          </div>
+          <div class="bg-slate-50 text-slate-800 p-3 rounded-xl border border-slate-200">
+            <div class="text-[10px] uppercase text-slate-500 font-bold mb-1">Presented Document</div>
+            <div id="modalDocText" class="font-medium leading-relaxed">Clause...</div>
+          </div>
+        </div>
+
+        <!-- Examiner Determination Buttons -->
+        <div class="space-y-2">
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600">Your Examination Determination</label>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button id="markZoneCleanBtn" type="button" class="p-3 rounded-xl border-2 border-slate-200 hover:border-emerald-600 hover:bg-emerald-50/60 text-left transition flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">✓</span>
+              <div>
+                <div class="text-xs font-bold text-slate-900">Complies</div>
+                <div class="text-[11px] text-slate-500">Valid under Incoterms® 2020 &amp; UCP 600</div>
+              </div>
+            </button>
+
+            <button id="markZoneDiscrepantBtn" type="button" class="p-3 rounded-xl border-2 border-slate-200 hover:border-amber-600 hover:bg-amber-50/60 text-left transition flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">!</span>
+              <div>
+                <div class="text-xs font-bold text-slate-900">Flag Discrepancy</div>
+                <div class="text-[11px] text-slate-500">Cite Incoterms / UCP / ISBP ground</div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Discrepancy Reason Dropdown -->
+        <div id="discrepancyReasonBox" class="hidden space-y-2 pt-1">
+          <label for="discrepancyReasonSelect" class="block text-xs font-bold text-amber-900">Select Exact Discrepancy Ground (Article 16 Notice):</label>
+          <select id="discrepancyReasonSelect" class="w-full text-xs border border-amber-300 bg-amber-50/40 rounded-xl p-2.5 text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-amber-500">
+            <!-- Populated dynamically -->
+          </select>
+          <div class="flex justify-end pt-1">
+            <button id="confirmDiscrepancyBtn" type="button" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition">
+              Confirm Discrepancy Flag
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- FINAL DECISION MODAL (CLEAN ACCEPTANCE VS. ART. 16 REFUSAL)             -->
+  <!-- ======================================================================= -->
+  <div id="finalDecisionModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full border border-slate-200 shadow-2xl overflow-hidden">
+      <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-mono-swift uppercase tracking-wider text-slate-300">UCP 600 Art. 14, 15 &amp; 16</span>
+          <h4 class="text-base font-bold">Issue Examination Decision</h4>
+        </div>
+        <button id="closeDecisionModalBtn" type="button" class="text-slate-400 hover:text-white p-1">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <p class="text-xs text-slate-600 leading-relaxed">
+          Confirm your bank's formal determination for this presentation under UCP 600 and Incoterms® 2020:
+        </p>
+
+        <div id="decisionSummaryBanner" class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-700"></div>
+
+        <div class="space-y-2.5">
+          <button id="submitAcceptBtn" type="button" class="w-full p-3.5 rounded-xl border-2 border-emerald-200 bg-emerald-50/50 hover:bg-emerald-100/70 hover:border-emerald-600 text-left transition flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-emerald-600 text-white flex items-center justify-center font-bold shrink-0">✓</div>
+            <div>
+              <div class="text-sm font-bold text-emerald-950">Issue Clean Acceptance</div>
+              <div class="text-xs text-emerald-800">Documents comply on their face; honour/negotiate under Art. 15.</div>
+            </div>
+          </button>
+
+          <button id="submitRefuseBtn" type="button" class="w-full p-3.5 rounded-xl border-2 border-rose-200 bg-rose-50/50 hover:bg-rose-100/70 hover:border-rose-600 text-left transition flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-rose-600 text-white flex items-center justify-center font-bold shrink-0">✕</div>
+            <div>
+              <div class="text-sm font-bold text-rose-950">Issue Article 16 Refusal Notice</div>
+              <div class="text-xs text-rose-800">Reject presentation citing flagged discrepancies.</div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastMessage" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-xl border border-slate-700 items-center gap-2">
+    <span class="text-emerald-400">✓</span>
+    <span id="toastText">Saved!</span>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * DATA: ALL 11 INCOTERMS 2020 RULE CARDS
+     * =========================================================================
+     */
+    const INCOTERMS_CARDS = [
+      {
+        code: 'EXW',
+        name: 'Ex Works',
+        category: 'any',
+        modeLabel: 'Any Mode of Transport',
+        riskTransfer: 'When goods are placed at the disposal of the buyer at the seller\'s premises or another named place (not loaded on collecting vehicle).',
+        costCarriage: 'Buyer bears all costs and risks from seller\'s door onward, including loading onto buyer\'s vehicle.',
+        clearance: 'Export: Buyer | Import: Buyer',
+        insurance: 'No obligation on either seller or buyer.',
+        lcTrap: 'ISBP 821 C8 & LC Pitfall: Under EXW, the buyer handles export clearance and transport, making it difficult for the seller to obtain a Bill of Lading to present under an LC. FCA is strongly preferred for LC transactions.'
+      },
+      {
+        code: 'FCA',
+        name: 'Free Carrier',
+        category: 'any',
+        modeLabel: 'Any Mode of Transport',
+        riskTransfer: 'When goods are delivered to the carrier or another person nominated by the buyer at the seller\'s premises (loaded) or another named place (ready for unloading).',
+        costCarriage: 'Seller pays to named place of delivery; Buyer contracts and pays for main carriage.',
+        clearance: 'Export: Seller | Import: Buyer',
+        insurance: 'No obligation on either seller or buyer.',
+        lcTrap: 'Incoterms® 2020 Art. A6/B6 Update: Buyer and seller may agree that the buyer instructs its carrier to issue an On-Board Bill of Lading to the seller to satisfy LC presentation rules—even though risk transferred earlier at the inland/port terminal!'
+      },
+      {
+        code: 'CPT',
+        name: 'Carriage Paid To',
+        category: 'any',
+        modeLabel: 'Any Mode of Transport',
+        riskTransfer: 'When goods are handed over to the first carrier contracted by the seller (at origin), NOT at the destination.',
+        costCarriage: 'Seller contracts and pays for carriage to the named place of destination (Freight Prepaid).',
+        clearance: 'Export: Seller | Import: Buyer',
+        insurance: 'No obligation on either seller or buyer.',
+        lcTrap: 'Dual Critical Points: Risk transfers to the buyer at origin upon handover to the first carrier, while the seller pays freight to destination. Invoice must state exact named place of destination per ISBP 821 C8.'
+      },
+      {
+        code: 'CIP',
+        name: 'Carriage and Insurance Paid To',
+        category: 'any',
+        modeLabel: 'Any Mode of Transport',
+        riskTransfer: 'When goods are handed over to the first carrier at origin (same risk point as CPT).',
+        costCarriage: 'Seller contracts and pays for carriage to the named place of destination (Freight Prepaid).',
+        clearance: 'Export: Seller | Import: Buyer',
+        insurance: 'Seller MUST obtain MAXIMUM cover complying with Institute Cargo Clauses (A) (All Risks) for at least 110% of CIP value in the currency of the contract.',
+        lcTrap: 'Major 2020 Revision: Incoterms® 2020 upgraded CIP default insurance from ICC (C) to ICC (A) (All Risks), whereas CIF stayed at ICC (C). Presenting an ICC (C) policy under a CIP LC is a valid discrepancy!'
+      },
+      {
+        code: 'DAP',
+        name: 'Delivered at Place',
+        category: 'any',
+        modeLabel: 'Any Mode of Transport',
+        riskTransfer: 'When goods are placed at the disposal of the buyer on the arriving means of transport ready for unloading at the named place of destination.',
+        costCarriage: 'Seller pays all transport costs to the named destination; Buyer bears unloading costs at destination.',
+        clearance: 'Export: Seller | Import: Buyer',
+        insurance: 'No obligation on either seller or buyer.',
+        lcTrap: 'Import Duty Trap: Under DAP, import customs clearance, duties, and VAT belong to the BUYER (Art. B7). A seller cannot add import duty/VAT charges onto a DAP invoice unless authorized by the LC.'
+      },
+      {
+        code: 'DPU',
+        name: 'Delivered at Place Unloaded',
+        category: 'any',
+        modeLabel: 'Any Mode of Transport',
+        riskTransfer: 'Once the goods have been UNLOADED from the arriving means of transport and placed at the disposal of the buyer at the named place of destination.',
+        costCarriage: 'Seller pays all transport costs AND unloading costs at the named place of destination.',
+        clearance: 'Export: Seller | Import: Buyer',
+        insurance: 'No obligation on either seller or buyer.',
+        lcTrap: '2020 Rename: DPU replaced DAT (Delivered at Terminal) in Incoterms® 2020 so the destination can be any named place (not just a terminal). DPU is the ONLY Incoterm requiring the seller to unload goods at destination.'
+      },
+      {
+        code: 'DDP',
+        name: 'Delivered Duty Paid',
+        category: 'any',
+        modeLabel: 'Any Mode of Transport',
+        riskTransfer: 'When goods are placed at the disposal of the buyer on the arriving means of transport ready for unloading at the named place of destination (cleared for import).',
+        costCarriage: 'Maximum seller obligation: Seller pays all transport, export clearance, AND import customs duties/taxes.',
+        clearance: 'Export: Seller | Import: Seller',
+        insurance: 'No obligation on either seller or buyer.',
+        lcTrap: 'LC Examination Check: Under DDP, import duties are already included in the seller\'s obligation. If Field 45A states DDP, the invoice must show the exact DDP named destination per ISBP 821 C8.'
+      },
+      {
+        code: 'FAS',
+        name: 'Free Alongside Ship',
+        category: 'sea',
+        modeLabel: 'Sea & Inland Waterway Only',
+        riskTransfer: 'When goods are placed alongside the vessel (e.g., on a quay or barge) nominated by the buyer at the named port of shipment.',
+        costCarriage: 'Seller pays up to alongside the ship; Buyer pays loading onto vessel and main ocean freight.',
+        clearance: 'Export: Seller | Import: Buyer',
+        insurance: 'No obligation on either seller or buyer.',
+        lcTrap: 'Sea/Inland Waterway Only: Not suitable for containerized cargo handed over at an inland terminal before vessel arrival (use FCA instead).'
+      },
+      {
+        code: 'FOB',
+        name: 'Free On Board',
+        category: 'sea',
+        modeLabel: 'Sea & Inland Waterway Only',
+        riskTransfer: 'When goods are loaded ON BOARD the vessel nominated by the buyer at the named port of shipment.',
+        costCarriage: 'Seller pays all costs up to loading on board (including export clearance); Buyer pays main ocean freight (Freight Collect).',
+        clearance: 'Export: Seller | Import: Buyer',
+        insurance: 'No obligation on either seller or buyer.',
+        lcTrap: 'ISBP 821 C8 vs. ICC Guidance: Although ICC advises using FCA rather than FOB for containerized shipments, if an LC specifies FOB, banks examine documents strictly against the LC—the invoice must state FOB + named port and must not bill extra export clearance fees.'
+      },
+      {
+        code: 'CFR',
+        name: 'Cost and Freight',
+        category: 'sea',
+        modeLabel: 'Sea & Inland Waterway Only',
+        riskTransfer: 'When goods are loaded ON BOARD the vessel at the port of shipment (NOT at the port of destination).',
+        costCarriage: 'Seller contracts and pays for ocean freight to the named port of destination (Freight Prepaid).',
+        clearance: 'Export: Seller | Import: Buyer',
+        insurance: 'No obligation on either seller or buyer (Buyer bears transit risk from loading port).',
+        lcTrap: 'Named Port Precision: Under CFR, the named port in Field 45A is the Port of DESTINATION (e.g., CFR Jebel Ali), whereas risk transfers at the Port of Loading.'
+      },
+      {
+        code: 'CIF',
+        name: 'Cost, Insurance and Freight',
+        category: 'sea',
+        modeLabel: 'Sea & Inland Waterway Only',
+        riskTransfer: 'When goods are loaded ON BOARD the vessel at the port of shipment.',
+        costCarriage: 'Seller contracts and pays for ocean freight to the named port of destination (Freight Prepaid).',
+        clearance: 'Export: Seller | Import: Buyer',
+        insurance: 'Seller must obtain at least MINIMUM cover complying with Institute Cargo Clauses (C) for at least 110% of CIF value.',
+        lcTrap: 'CIF vs. CIP Contrast: Unlike CIP (which requires ICC (A) All Risks under Incoterms® 2020), CIF retains minimum cover under Institute Cargo Clauses (C) unless the LC specifically requires ICC (A).'
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * DATA: 8 LIGHTNING TRUE / FALSE DRILL QUESTIONS
+     * =========================================================================
+     */
+    const TF_QUESTIONS = [
+      {
+        id: 'inc-tf-1',
+        statement: 'Under Incoterms® 2020, CIP requires the seller to obtain maximum insurance cover under Institute Cargo Clauses (A), whereas CIF requires minimum cover under Institute Cargo Clauses (C).',
+        answer: true,
+        citation: 'Incoterms® 2020 CIP Art. A5 vs. CIF Art. A5',
+        explanation: 'TRUE. Incoterms® 2020 raised the default insurance requirement for CIP from ICC (C) to ICC (A) (All Risks), while keeping CIF at minimum cover under ICC (C).'
+      },
+      {
+        id: 'inc-tf-2',
+        statement: 'In Incoterms® 2020, DPU (Delivered at Place Unloaded) replaced DAT and is the only Incoterm under which the seller is responsible for unloading the goods at the destination.',
+        answer: true,
+        citation: 'Incoterms® 2020 DPU Art. A2 / A9',
+        explanation: 'TRUE. DPU replaced DAT (Delivered at Terminal) in 2020 and is the sole rule requiring the seller to deliver the goods unloaded at the named place of destination.'
+      },
+      {
+        id: 'inc-tf-3',
+        statement: 'Under FCA (Incoterms® 2020), the buyer and seller cannot agree to have an On-Board Bill of Lading issued to the seller because risk transfers before loading on board.',
+        answer: false,
+        citation: 'Incoterms® 2020 FCA Art. A6 / B6',
+        explanation: 'FALSE. Incoterms® 2020 introduced a specific FCA option (Art. A6/B6) allowing the buyer and seller to agree that the buyer will instruct its carrier to issue an on-board Bill of Lading to the seller so the seller can satisfy Letter of Credit presentation requirements.'
+      },
+      {
+        id: 'inc-tf-4',
+        statement: 'Under ISBP 821 Paragraph C8, if an LC specifies "FOB Shanghai Port, China (Incoterms 2020)", the commercial invoice complies if it shows "FCA Shanghai Port, China (Incoterms 2020)" because ICC prefers FCA for containers.',
+        answer: false,
+        citation: 'ISBP 821 Paragraph C8 & UCP 600 Art. 14(a)',
+        explanation: 'FALSE. Under ISBP 821 C8, the invoice must reflect the exact trade term and named place/port stated in the credit. Document checkers examine documents on their face against the LC, not commercial suitability.'
+      },
+      {
+        id: 'inc-tf-5',
+        statement: 'Under EXW (Ex Works), the seller is obligated to clear the goods for export and pay export customs duties.',
+        answer: false,
+        citation: 'Incoterms® 2020 EXW Art. A7 / B7',
+        explanation: 'FALSE. EXW is the only Incoterm where export clearance formalities and costs are the BUYER\'s responsibility (under all other 10 rules, export clearance is handled by the seller).'
+      },
+      {
+        id: 'inc-tf-6',
+        statement: 'Under DAP (Delivered at Place), import customs clearance, duties, and destination unloading costs are for the buyer\'s account.',
+        answer: true,
+        citation: 'Incoterms® 2020 DAP Art. B7 & B9',
+        explanation: 'TRUE. Under DAP, the seller delivers the goods on the arriving means of transport ready for unloading; the buyer handles unloading and import customs clearance/duties.'
+      },
+      {
+        id: 'inc-tf-7',
+        statement: 'Under CPT and CIP, the seller\'s risk transfers to the buyer when the goods reach the named place of destination.',
+        answer: false,
+        citation: 'Incoterms® 2020 CPT / CIP Art. A2 & A3',
+        explanation: 'FALSE. CPT and CIP have two different critical points: risk transfers to the buyer at ORIGIN when handed over to the first carrier, whereas the seller pays carriage to the named destination.'
+      },
+      {
+        id: 'inc-tf-8',
+        statement: 'Under UCP 600 Art. 18(b) and ISBP 821 C7, an invoice presented under a FOB credit may include an extra charge for export customs clearance not mentioned in the LC.',
+        answer: false,
+        citation: 'UCP 600 Art. 18(b) & ISBP 821 C7 / FOB Art. A7',
+        explanation: 'FALSE. Under ISBP 821 C7, an invoice must not show charges/costs not stipulated in the credit, and under FOB Art. A7 export clearance costs belong to the seller.'
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * DATA: 4 INTERACTIVE INCOTERMS 2020 + LC TRADE CASES
+     * =========================================================================
+     */
+    const CASES = [
+      {
+        id: 'inc-case-1',
+        shortTitle: 'Case 1: CIP vs. CIF Insurance',
+        difficulty: 'Case 1 • CIP Insurance & Multimodal Rules',
+        title: 'Case 1: CIP vs. CIF Insurance Coverage & Transport Mode (ICC(A) vs. ICC(C))',
+        scenario: 'LC Field 45A specifies CIP HAMBURG PORT, GERMANY (INCOTERMS 2020) for containerized electronics, and Field 46A requires an Insurance Policy covering 110% of CIP value. Inspect the Invoice trade term, the Insurance Policy cover clause, and the B/L freight clause.',
+        docHeaderTitle: 'Invoice, Insurance & B/L Extract',
+        docRef: 'PRESENTATION REF: DE-CIP-2026-01',
+        isCleanPresentation: false,
+        swiftFields: [
+          { tag: ':20:', name: 'Documentary Credit Number', value: 'LC2026DE00710', linkedZone: null },
+          { tag: ':44E:', name: 'Port of Loading', value: 'BUSAN PORT, SOUTH KOREA', linkedZone: 'zone-c1-freight' },
+          { tag: ':44F:', name: 'Port of Discharge', value: 'HAMBURG PORT, GERMANY', linkedZone: 'zone-c1-term' },
+          { tag: ':45A:', name: 'Description of Goods', value: 'INDUSTRIAL PLC AUTOMATION MODULES (2 X 40\' HC CONTAINERS)\nCIP HAMBURG PORT, GERMANY (INCOTERMS 2020)', linkedZone: 'zone-c1-term' },
+          { tag: ':46A:', name: 'Documents Required', value: '+ SIGNED COMMERCIAL INVOICE IN 3 ORIGINALS\n+ FULL SET CLEAN ON BOARD BILL OF LADING\n+ INSURANCE POLICY IN ASSIGNABLE FORM FOR 110 PCT OF CIP VALUE', linkedZone: 'zone-c1-insurance' },
+          { tag: ':47A:', name: 'Additional Conditions', value: '+ INCOTERMS 2020 RULES APPLY', linkedZone: 'zone-c1-insurance' }
+        ],
+        discrepancyOptions: [
+          { id: 'disc-cip-icc-c', label: 'Insurance Policy covers Institute Cargo Clauses (C) instead of Institute Cargo Clauses (A) required under Incoterms® 2020 CIP' },
+          { id: 'disc-cip-container', label: 'CIP cannot be used for port-to-port containerized shipments (must be CIF)' },
+          { id: 'disc-cip-freight-prepaid', label: 'Bill of Lading marked "Freight Prepaid" conflicts with CIP terms' }
+        ],
+        zones: [
+          {
+            id: 'zone-c1-term',
+            label: 'Zone 1 • Commercial Invoice Trade Term & Named Place',
+            swiftRefTag: 'MT700 Field 45A & ISBP 821 C8',
+            swiftRefSnippet: 'CIP HAMBURG PORT, GERMANY (INCOTERMS 2020)',
+            htmlContent: `
+              <div class="text-xs space-y-1">
+                <div class="text-[10px] font-bold uppercase text-slate-400">Commercial Invoice • Trade Term Clause:</div>
+                <div class="font-bold text-slate-900">CIP Hamburg Port, Germany (Incoterms 2020) — Total Value: EUR 240,000.00</div>
+                <div class="text-slate-600">Goods: Industrial PLC Automation Modules in 2 x 40' HC Containers</div>
+              </div>
+            `,
+            isDiscrepant: false,
+            expectedReasonId: null,
+            relatedCode: 'CIP',
+            explanation: 'COMPLIANT (Incoterms® 2020 CIP & ISBP 821 C8): CIP is an "Any Mode / Multimodal" Incoterm and is ideal for containerized cargo (even when the named destination is a port). Moreover, the invoice mirrors Field 45A ("CIP Hamburg Port, Germany (Incoterms 2020)") verbatim as required by ISBP 821 C8.'
+          },
+          {
+            id: 'zone-c1-insurance',
+            label: 'Zone 2 • Insurance Policy Coverage Clause',
+            swiftRefTag: 'MT700 Field 46A & Incoterms® 2020 CIP Art. A5',
+            swiftRefSnippet: 'INSURANCE POLICY IN ASSIGNABLE FORM FOR 110 PCT OF CIP VALUE (INCOTERMS 2020)',
+            htmlContent: `
+              <div class="p-2.5 rounded-lg bg-rose-50/70 border border-rose-300 text-xs space-y-1">
+                <div class="text-[10px] font-bold uppercase text-rose-800">Marine &amp; Multimodal Cargo Insurance Policy:</div>
+                <div class="font-mono-swift font-extrabold text-rose-900">
+                  INSURED VALUE: EUR 264,000.00 (110% OF CIP VALUE)
+                </div>
+                <div class="font-bold text-rose-800">
+                  CONDITIONS: INSTITUTE CARGO CLAUSES (C) — MINIMUM COVER
+                </div>
+              </div>
+            `,
+            isDiscrepant: true,
+            expectedReasonId: 'disc-cip-icc-c',
+            relatedCode: 'CIP',
+            explanation: 'DISCREPANT (Incoterms® 2020 CIP Art. A5 & UCP 600 Art. 28): Under Incoterms® 2020, CIP requires the seller to obtain MAXIMUM insurance cover complying with Institute Cargo Clauses (A) (All Risks)—unlike CIF, which retains minimum cover under ICC (C). Because the LC incorporates Incoterms® 2020 without narrowing insurance cover, presenting an ICC (C) policy is discrepant!'
+          },
+          {
+            id: 'zone-c1-freight',
+            label: 'Zone 3 • Bill of Lading Freight Payment Notation',
+            swiftRefTag: 'Incoterms® 2020 CIP Art. A4 / A9 & ISBP 821 E26',
+            swiftRefSnippet: 'Under CIP, seller contracts and pays carriage to named place of destination',
+            htmlContent: `
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div><span class="font-bold text-slate-700">Bill of Lading Routing:</span> Busan Port → Hamburg Port</div>
+                <div class="px-2.5 py-1 rounded bg-slate-100 text-slate-900 font-mono-swift font-bold border border-slate-300">
+                  FREIGHT PREPAID
+                </div>
+              </div>
+            `,
+            isDiscrepant: false,
+            expectedReasonId: null,
+            relatedCode: 'CIP',
+            explanation: 'COMPLIANT (Incoterms® 2020 CIP Art. A4 & ISBP 821 E26): Under CIP (Carriage and Insurance Paid To), the seller contracts and pays for carriage to the named destination, so "Freight Prepaid" on the Bill of Lading is completely consistent.'
+          }
+        ]
+      },
+      {
+        id: 'inc-case-2',
+        shortTitle: 'Case 2: FCA On-Board B/L',
+        difficulty: 'Case 2 • FCA On-Board B/L & Extra Charges',
+        title: 'Case 2: FCA On-Board Bill of Lading Option & Unpermitted Freight Charge',
+        scenario: 'LC Field 45A specifies FCA ANTWERP TERMINAL, BELGIUM (INCOTERMS 2020) and Field 46A requires a clean on-board ocean Bill of Lading. Examine the on-board B/L notation (Incoterms 2020 Art. A6/B6 option), the invoice breakdown, and the absence of an insurance document.',
+        docHeaderTitle: 'Invoice & Ocean Bill of Lading Extract',
+        docRef: 'PRESENTATION REF: BE-FCA-2026-02',
+        isCleanPresentation: false,
+        swiftFields: [
+          { tag: ':20:', name: 'Documentary Credit Number', value: 'LC2026AE00814', linkedZone: null },
+          { tag: ':32B:', name: 'Currency Code, Amount', value: 'EUR 85,000.00 (MAXIMUM)', linkedZone: 'zone-c2-invoice' },
+          { tag: ':44E:', name: 'Port of Loading', value: 'ANTWERP, BELGIUM', linkedZone: 'zone-c2-onboard' },
+          { tag: ':44F:', name: 'Port of Discharge', value: 'JEBEL ALI, UAE', linkedZone: 'zone-c2-onboard' },
+          { tag: ':45A:', name: 'Description of Goods', value: 'SPECIALTY INDUSTRIAL VALVES & ACTUATORS\nFCA ANTWERP TERMINAL, BELGIUM (INCOTERMS 2020)', linkedZone: 'zone-c2-invoice' },
+          { tag: ':46A:', name: 'Documents Required', value: '+ COMMERCIAL INVOICE IN 2 ORIGINALS\n+ FULL SET CLEAN ON BOARD OCEAN BILL OF LADING MADE OUT TO ORDER AND BLANK ENDORSED', linkedZone: 'zone-c2-onboard' },
+          { tag: ':47A:', name: 'Additional Conditions', value: '+ BUYER HAS INSTRUCTED CARRIER TO ISSUE ON-BOARD B/L TO SELLER PER INCOTERMS 2020 FCA ART. A6/B6', linkedZone: 'zone-c2-onboard' }
+        ],
+        discrepancyOptions: [
+          { id: 'disc-fca-ocean-freight', label: 'Invoice adds "Ocean Freight to Jebel Ali: EUR 3,200" not stipulated in the LC and contrary to FCA terms (UCP 600 Art. 18(b), ISBP 821 C7 & FCA Art. B4)' },
+          { id: 'disc-fca-onboard-bl', label: 'Shipped on Board Bill of Lading conflicts with FCA terminal delivery rule (Incoterms® 2020 FCA Art. A6/B6)' },
+          { id: 'disc-fca-no-insurance', label: 'Missing Insurance Policy/Certificate under FCA terms (Incoterms® 2020 FCA Art. A5/B5)' }
+        ],
+        zones: [
+          {
+            id: 'zone-c2-onboard',
+            label: 'Zone 1 • Ocean Bill of Lading Shipped On-Board Notation',
+            swiftRefTag: 'MT700 Fields 46A & 47A | Incoterms® 2020 FCA Art. A6/B6',
+            swiftRefSnippet: 'FULL SET CLEAN ON BOARD OCEAN B/L | FCA ART. A6/B6 OPTION',
+            htmlContent: `
+              <div class="text-xs space-y-1">
+                <div class="text-[10px] font-bold uppercase text-slate-400">Ocean Bill of Lading • On-Board Notation:</div>
+                <div class="font-mono-swift font-bold text-slate-900">
+                  "SHIPPED ON BOARD VESSEL MV NORDIC STAR AT ANTWERP ON 14 NOV 2026"
+                </div>
+                <div class="text-slate-600">Freight Collect • Clean On Board</div>
+              </div>
+            `,
+            isDiscrepant: false,
+            expectedReasonId: null,
+            relatedCode: 'FCA',
+            explanation: 'COMPLIANT (Incoterms® 2020 FCA Art. A6/B6 & UCP 600 Art. 20): Incoterms® 2020 specifically introduced the FCA on-board Bill of Lading mechanism allowing the buyer to instruct its carrier to issue an on-board B/L to the seller so the seller can meet LC requirements—even though risk transferred earlier at the Antwerp terminal.'
+          },
+          {
+            id: 'zone-c2-invoice',
+            label: 'Zone 2 • Commercial Invoice Price & Freight Breakdown',
+            swiftRefTag: 'MT700 Field 45A | UCP 600 Art. 18(b) & ISBP 821 C7',
+            swiftRefSnippet: 'FCA ANTWERP TERMINAL, BELGIUM (INCOTERMS 2020)',
+            htmlContent: `
+              <div class="p-2.5 rounded-lg bg-rose-50/70 border border-rose-300 text-xs space-y-1">
+                <div class="text-[10px] font-bold uppercase text-rose-800">Commercial Invoice • Charges Breakdown:</div>
+                <div class="text-slate-800">Specialty Industrial Valves &amp; Actuators — FCA Antwerp Terminal: <span class="font-bold">EUR 80,000.00</span></div>
+                <div class="font-bold text-rose-800">Plus: Ocean Freight from Antwerp to Jebel Ali: EUR 3,200.00</div>
+                <div class="font-mono-swift font-extrabold text-rose-950 pt-1 border-t border-rose-200">TOTAL INVOICE AMOUNT: EUR 83,200.00</div>
+              </div>
+            `,
+            isDiscrepant: true,
+            expectedReasonId: 'disc-fca-ocean-freight',
+            relatedCode: 'FCA',
+            explanation: 'DISCREPANT (UCP 600 Art. 18(b), ISBP 821 C7 & Incoterms® 2020 FCA Art. B4): Under ISBP 821 Paragraph C7, a commercial invoice must NOT show charges or costs not stipulated in the credit. Furthermore, under FCA, main ocean carriage from Antwerp to Jebel Ali is the buyer\'s obligation—adding EUR 3,200.00 ocean freight to an FCA invoice is discrepant (even though the total stays below Field 32B\'s EUR 85,000.00 cap).'
+          },
+          {
+            id: 'zone-c2-insurance',
+            label: 'Zone 3 • Insurance Coverage Status (Presentation Checklist)',
+            swiftRefTag: 'MT700 Field 46A & Incoterms® 2020 FCA Art. A5/B5',
+            swiftRefSnippet: 'Field 46A does NOT call for an insurance document',
+            htmlContent: `
+              <div class="text-xs text-slate-700">
+                <span class="font-bold text-slate-900">Insurance Document Status:</span> No insurance policy or certificate presented (not required by Field 46A; buyer arranges own transit cover).
+              </div>
+            `,
+            isDiscrepant: false,
+            expectedReasonId: null,
+            relatedCode: 'FCA',
+            explanation: 'COMPLIANT (Incoterms® 2020 FCA Art. A5/B5 & UCP 600 Art. 14(a)): Under FCA, neither the seller nor the buyer has any obligation to the other to arrange insurance, and Field 46A does not require an insurance document.'
+          }
+        ]
+      },
+      {
+        id: 'inc-case-3',
+        shortTitle: 'Case 3: FOB Container & Export Fee',
+        difficulty: 'Case 3 • FOB Trade Term vs. Extra Export Fee',
+        title: 'Case 3: FOB Containerized Cargo Trap & Export Customs Clearance Fee',
+        scenario: 'LC Field 45A specifies FOB SHANGHAI PORT, CHINA (INCOTERMS 2020) for containerized cargo. Remember that banks examine documents on their face against the LC (ISBP 821 C8), not commercial suitability—but check who pays for export customs clearance under FOB!',
+        docHeaderTitle: 'Commercial Invoice & B/L Extract',
+        docRef: 'PRESENTATION REF: CN-FOB-2026-03',
+        isCleanPresentation: false,
+        swiftFields: [
+          { tag: ':20:', name: 'Documentary Credit Number', value: 'LC2026US00529', linkedZone: null },
+          { tag: ':44E:', name: 'Port of Loading', value: 'SHANGHAI PORT, CHINA', linkedZone: 'zone-c3-term' },
+          { tag: ':44F:', name: 'Port of Discharge', value: 'LOS ANGELES, USA', linkedZone: 'zone-c3-freight' },
+          { tag: ':45A:', name: 'Description of Goods', value: 'COMMERCIAL LED DISPLAY PANELS (1 X 40\' CONTAINER)\nFOB SHANGHAI PORT, CHINA (INCOTERMS 2020)', linkedZone: 'zone-c3-term' },
+          { tag: ':46A:', name: 'Documents Required', value: '+ SIGNED COMMERCIAL INVOICE IN 3 ORIGINALS\n+ FULL SET CLEAN ON BOARD OCEAN BILL OF LADING', linkedZone: 'zone-c3-freight' }
+        ],
+        discrepancyOptions: [
+          { id: 'disc-fob-export-fee', label: 'Invoice adds "Chinese Export Customs Clearance Fee: USD 450.00" — under FOB (Art. A7) & ISBP 821 C7, export clearance is seller\'s cost and not permitted as an extra charge' },
+          { id: 'disc-fob-container-suitability', label: 'FOB cannot be accepted by banks when goods are shipped in containers (must be amended to FCA)' },
+          { id: 'disc-fob-freight-collect', label: 'Bill of Lading showing "Ocean Freight Collect" conflicts with FOB Shanghai Port' }
+        ],
+        zones: [
+          {
+            id: 'zone-c3-term',
+            label: 'Zone 1 • Commercial Invoice Trade Term Statement',
+            swiftRefTag: 'MT700 Field 45A & ISBP 821 C8',
+            swiftRefSnippet: 'FOB SHANGHAI PORT, CHINA (INCOTERMS 2020)',
+            htmlContent: `
+              <div class="text-xs space-y-1">
+                <div class="text-[10px] font-bold uppercase text-slate-400">Commercial Invoice • Trade Term:</div>
+                <div class="font-bold text-slate-900">FOB Shanghai Port, China (Incoterms 2020)</div>
+                <div class="text-slate-600">Goods: Commercial LED Display Panels (1 x 40' Container)</div>
+              </div>
+            `,
+            isDiscrepant: false,
+            expectedReasonId: null,
+            relatedCode: 'FOB',
+            explanation: 'COMPLIANT (ISBP 821 C8 & UCP 600 Art. 14(a)): Even though the ICC advises traders to use FCA rather than FOB for containerized shipments, banks examine documents strictly on their face against the terms of the credit. Because Field 45A specifies "FOB Shanghai Port, China (Incoterms 2020)", stating that exact term on the invoice complies!'
+          },
+          {
+            id: 'zone-c3-freight',
+            label: 'Zone 2 • Bill of Lading Ocean Freight Clause',
+            swiftRefTag: 'Incoterms® 2020 FOB Art. B4 & ISBP 821 E26',
+            swiftRefSnippet: 'Under FOB, buyer contracts and pays for main ocean carriage',
+            htmlContent: `
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div><span class="font-bold text-slate-700">Ocean Bill of Lading:</span> Shanghai Port → Los Angeles</div>
+                <div class="px-2.5 py-1 rounded bg-slate-100 text-slate-900 font-mono-swift font-bold border border-slate-300">
+                  OCEAN FREIGHT COLLECT
+                </div>
+              </div>
+            `,
+            isDiscrepant: false,
+            expectedReasonId: null,
+            relatedCode: 'FOB',
+            explanation: 'COMPLIANT (Incoterms® 2020 FOB Art. B4 & ISBP 821 E26): Under FOB, main ocean freight is paid by the buyer, so "Ocean Freight Collect" on the Bill of Lading aligns with Field 45A.'
+          },
+          {
+            id: 'zone-c3-export-fee',
+            label: 'Zone 3 • Invoice Additional Export Clearance Line Item',
+            swiftRefTag: 'Incoterms® 2020 FOB Art. A7 & ISBP 821 C7',
+            swiftRefSnippet: 'Under FOB, export clearance formalities and costs belong strictly to the Seller',
+            htmlContent: `
+              <div class="p-2.5 rounded-lg bg-rose-50/70 border border-rose-300 text-xs space-y-1">
+                <div class="text-[10px] font-bold uppercase text-rose-800">Commercial Invoice • Itemized Pricing:</div>
+                <div class="text-slate-800">Commercial LED Display Panels (FOB Shanghai Port): <span class="font-bold">USD 64,000.00</span></div>
+                <div class="font-bold text-rose-800">Additional Charge: Chinese Export Customs Clearance Fee: USD 450.00</div>
+                <div class="font-mono-swift font-extrabold text-rose-950 pt-1 border-t border-rose-200">TOTAL DUE: USD 64,450.00</div>
+              </div>
+            `,
+            isDiscrepant: true,
+            expectedReasonId: 'disc-fob-export-fee',
+            relatedCode: 'FOB',
+            explanation: 'DISCREPANT (Incoterms® 2020 FOB Art. A7 & ISBP 821 C7): Under FOB (Art. A7), the seller is obligated to carry out and pay for all export clearance formalities. Adding a separate USD 450.00 export customs clearance fee on top of the FOB price violates both FOB Art. A7 and ISBP 821 C7 (which prohibits charges not stipulated in the credit).'
+          }
+        ]
+      },
+      {
+        id: 'inc-case-4',
+        shortTitle: 'Case 4: DAP vs. DDP Import Duty',
+        difficulty: 'Case 4 • DAP Unloading & Import Duty Trap',
+        title: 'Case 4: DAP vs. DDP Import Duty & Unloading Risk',
+        scenario: 'LC Field 45A specifies DAP RIYADH DRY PORT, SAUDI ARABIA (INCOTERMS 2020). Carefully distinguish DAP from DPU (unloading responsibility) and from DDP (import customs duty & VAT responsibility).',
+        docHeaderTitle: 'Commercial Invoice & Delivery Note Extract',
+        docRef: 'PRESENTATION REF: SA-DAP-2026-04',
+        isCleanPresentation: false,
+        swiftFields: [
+          { tag: ':20:', name: 'Documentary Credit Number', value: 'LC2026SA00392', linkedZone: null },
+          { tag: ':44B:', name: 'Place of Final Destination', value: 'RIYADH DRY PORT, SAUDI ARABIA', linkedZone: 'zone-c4-unloading' },
+          { tag: ':45A:', name: 'Description of Goods', value: 'HEAVY-DUTY HVAC CHILLER UNITS (4 UNITS)\nDAP RIYADH DRY PORT, SAUDI ARABIA (INCOTERMS 2020)', linkedZone: 'zone-c4-term' },
+          { tag: ':46A:', name: 'Documents Required', value: '+ SIGNED COMMERCIAL INVOICE IN 3 ORIGINALS\n+ MULTIMODAL TRANSPORT DOCUMENT CONSIGNED TO APPLICANT\n+ DELIVERY NOTE', linkedZone: 'zone-c4-unloading' }
+        ],
+        discrepancyOptions: [
+          { id: 'disc-dap-import-duty', label: 'Invoice adds "Saudi Import Customs Duty & VAT Paid by Seller: USD 4,800.00" — under DAP (Art. B7) & ISBP 821 C7, import duties belong to Buyer (only DDP includes import duties)' },
+          { id: 'disc-dap-unloading', label: 'Delivery Note stating "unloading costs for Buyer\'s account" violates DAP (seller must unload at destination)' },
+          { id: 'disc-dap-term', label: 'Invoice trade term "DAP Riyadh Dry Port, Saudi Arabia (Incoterms 2020)" fails to match Field 45A' }
+        ],
+        zones: [
+          {
+            id: 'zone-c4-term',
+            label: 'Zone 1 • Commercial Invoice Trade Term Statement',
+            swiftRefTag: 'MT700 Field 45A & ISBP 821 C8',
+            swiftRefSnippet: 'DAP RIYADH DRY PORT, SAUDI ARABIA (INCOTERMS 2020)',
+            htmlContent: `
+              <div class="text-xs space-y-1">
+                <div class="text-[10px] font-bold uppercase text-slate-400">Commercial Invoice • Trade Term:</div>
+                <div class="font-bold text-slate-900">DAP Riyadh Dry Port, Saudi Arabia (Incoterms 2020)</div>
+                <div class="text-slate-600">Goods: Heavy-Duty HVAC Chiller Units (4 Units)</div>
+              </div>
+            `,
+            isDiscrepant: false,
+            expectedReasonId: null,
+            relatedCode: 'DAP',
+            explanation: 'COMPLIANT (ISBP 821 C8): Exact match with the trade term and named place of destination in Field 45A.'
+          },
+          {
+            id: 'zone-c4-unloading',
+            label: 'Zone 2 • Delivery Note Unloading Clause',
+            swiftRefTag: 'Incoterms® 2020 DAP Art. A2 / B9 vs. DPU',
+            swiftRefSnippet: 'Under DAP, seller delivers ready for unloading; unloading is for Buyer\'s account',
+            htmlContent: `
+              <div class="text-xs space-y-1">
+                <div class="text-[10px] font-bold uppercase text-slate-400">Delivery Note • Arrival &amp; Handover Clause:</div>
+                <div class="font-semibold text-slate-800">
+                  "Goods delivered ready for unloading at Riyadh Dry Port; unloading costs for Buyer's account."
+                </div>
+              </div>
+            `,
+            isDiscrepant: false,
+            expectedReasonId: null,
+            relatedCode: 'DAP',
+            explanation: 'COMPLIANT (Incoterms® 2020 DAP Art. A2 & B9): Under DAP (Delivered at Place), the seller delivers when the goods are placed at the disposal of the buyer on the arriving means of transport ready for unloading at the named place of destination—unloading costs are for the buyer\'s account (unlike DPU, where the seller must unload).'
+          },
+          {
+            id: 'zone-c4-duty',
+            label: 'Zone 3 • Invoice Import Duty & VAT Charge',
+            swiftRefTag: 'Incoterms® 2020 DAP Art. B7 vs. DDP & ISBP 821 C7',
+            swiftRefSnippet: 'Under DAP, import clearance, duties & VAT are Buyer\'s obligation (not Seller\'s)',
+            htmlContent: `
+              <div class="p-2.5 rounded-lg bg-rose-50/70 border border-rose-300 text-xs space-y-1">
+                <div class="text-[10px] font-bold uppercase text-rose-800">Commercial Invoice • Totals &amp; Taxes:</div>
+                <div class="text-slate-800">4 Units Heavy-Duty HVAC Chiller Units (DAP Riyadh Dry Port): <span class="font-bold">USD 96,000.00</span></div>
+                <div class="font-bold text-rose-800">Plus: Saudi Import Customs Duty &amp; VAT Paid by Seller: USD 4,800.00</div>
+                <div class="font-mono-swift font-extrabold text-rose-950 pt-1 border-t border-rose-200">TOTAL INVOICE AMOUNT: USD 100,800.00</div>
+              </div>
+            `,
+            isDiscrepant: true,
+            expectedReasonId: 'disc-dap-import-duty',
+            relatedCode: 'DAP',
+            explanation: 'DISCREPANT (Incoterms® 2020 DAP Art. B7 & ISBP 821 C7): Under DAP, import customs clearance, import duties, and VAT belong to the BUYER (only DDP obligates the seller to clear goods for import and pay import duties). Adding USD 4,800.00 of import duty & VAT to a DAP invoice without authorization in the LC is discrepant under ISBP 821 C7.'
+          }
+        ]
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * PERSISTENT STATE (LOCALSTORAGE + IN-MEMORY FALLBACK)
+     * =========================================================================
+     */
+    const STORAGE_KEY = 'incoterms_2020_lc_examiner_v1';
+
+    const state = {
+      activeView: 'cases', // 'cases' | 'cards' | 'drill'
+      currentCaseIndex: 0,
+      xp: 0,
+      completedCases: [],
+      learnedRules: [],
+      cardFilter: 'all', // 'all' | 'any' | 'sea'
+      tfAnswers: {}, // { [qId]: boolean }
+      drillStreak: 0,
+      // Ephemeral per-case examination state
+      zoneAnnotations: {},
+      submitted: false,
+      activeZoneId: null
+    };
+
+    function loadPersistedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (typeof parsed.xp === 'number') state.xp = parsed.xp;
+        if (Array.isArray(parsed.completedCases)) state.completedCases = parsed.completedCases;
+        if (Array.isArray(parsed.learnedRules)) state.learnedRules = parsed.learnedRules;
+        if (parsed.tfAnswers && typeof parsed.tfAnswers === 'object') state.tfAnswers = parsed.tfAnswers;
+        if (typeof parsed.drillStreak === 'number') state.drillStreak = parsed.drillStreak;
+      } catch (e) {
+        // Ignore storage restrictions in sandboxed iframes
+      }
+    }
+
+    function savePersistedState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          xp: state.xp,
+          completedCases: state.completedCases,
+          learnedRules: state.learnedRules,
+          tfAnswers: state.tfAnswers,
+          drillStreak: state.drillStreak
+        }));
+      } catch (e) {
+        // Ignore storage restrictions
+      }
+    }
+
+    /**
+     * =========================================================================
+     * DOM REFERENCES
+     * =========================================================================
+     */
+    const el = {
+      examinerRank: document.getElementById('examinerRank'),
+      xpScore: document.getElementById('xpScore'),
+      masteryHeaderBadge: document.getElementById('masteryHeaderBadge'),
+      navCardsCountBadge: document.getElementById('navCardsCountBadge'),
+      navDrillStreakBadge: document.getElementById('navDrillStreakBadge'),
+      contextualHeaderHint: document.getElementById('contextualHeaderHint'),
+      // Views
+      viewCases: document.getElementById('viewCases'),
+      viewCards: document.getElementById('viewCards'),
+      viewDrill: document.getElementById('viewDrill'),
+      navTabCases: document.getElementById('navTabCases'),
+      navTabCards: document.getElementById('navTabCards'),
+      navTabDrill: document.getElementById('navTabDrill'),
+      // Cases View
+      caseTabs: document.getElementById('caseTabs'),
+      caseDifficultyBadge: document.getElementById('caseDifficultyBadge'),
+      caseStatusBadge: document.getElementById('caseStatusBadge'),
+      caseTitle: document.getElementById('caseTitle'),
+      caseScenario: document.getElementById('caseScenario'),
+      inspectedCount: document.getElementById('inspectedCount'),
+      totalZonesCount: document.getElementById('totalZonesCount'),
+      swiftFieldsContainer: document.getElementById('swiftFieldsContainer'),
+      docPackageHeaderTitle: document.getElementById('docPackageHeaderTitle'),
+      docZonesContainer: document.getElementById('docZonesContainer'),
+      docRefFooter: document.getElementById('docRefFooter'),
+      evaluationResultsPanel: document.getElementById('evaluationResultsPanel'),
+      evalBannerHeader: document.getElementById('evalBannerHeader'),
+      evalVerdictIcon: document.getElementById('evalVerdictIcon'),
+      evalVerdictTitle: document.getElementById('evalVerdictTitle'),
+      evalVerdictSubtitle: document.getElementById('evalVerdictSubtitle'),
+      evalAccuracyScore: document.getElementById('evalAccuracyScore'),
+      evalXpEarned: document.getElementById('evalXpEarned'),
+      evalBreakdownList: document.getElementById('evalBreakdownList'),
+      // Rule Cards View
+      cardsProgressText: document.getElementById('cardsProgressText'),
+      cardsProgressBar: document.getElementById('cardsProgressBar'),
+      incotermsCardsGrid: document.getElementById('incotermsCardsGrid'),
+      // Drill View
+      drillStreakCounter: document.getElementById('drillStreakCounter'),
+      drillProgressCounter: document.getElementById('drillProgressCounter'),
+      tfQuestionsList: document.getElementById('tfQuestionsList'),
+      // Modals
+      zoneInspectModal: document.getElementById('zoneInspectModal'),
+      modalZoneTag: document.getElementById('modalZoneTag'),
+      modalZoneTitle: document.getElementById('modalZoneTitle'),
+      modalSwiftRefLabel: document.getElementById('modalSwiftRefLabel'),
+      modalSwiftRefText: document.getElementById('modalSwiftRefText'),
+      modalDocText: document.getElementById('modalDocText'),
+      discrepancyReasonBox: document.getElementById('discrepancyReasonBox'),
+      discrepancyReasonSelect: document.getElementById('discrepancyReasonSelect'),
+      finalDecisionModal: document.getElementById('finalDecisionModal'),
+      decisionSummaryBanner: document.getElementById('decisionSummaryBanner'),
+      toastMessage: document.getElementById('toastMessage'),
+      toastText: document.getElementById('toastText')
+    };
+
+    /**
+     * =========================================================================
+     * RANK, TOAST & NAVIGATION HELPERS
+     * =========================================================================
+     */
+    function getExaminerRank(xp) {
+      if (xp >= 550) return 'CDCS Master';
+      if (xp >= 300) return 'Senior Trade Specialist';
+      if (xp >= 120) return 'Junior LC Examiner';
+      return 'Trade Trainee';
+    }
+
+    function showToast(message) {
+      el.toastText.textContent = message;
+      el.toastMessage.classList.remove('hidden');
+      el.toastMessage.classList.add('flex');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        el.toastMessage.classList.add('hidden');
+        el.toastMessage.classList.remove('flex');
+      }, 2600);
+    }
+
+    function updateHeaderStats() {
+      const learnedCount = state.learnedRules.length;
+      const totalCards = INCOTERMS_CARDS.length;
+      const pct = Math.round((learnedCount / totalCards) * 100);
+
+      el.xpScore.textContent = `${state.xp} XP`;
+      el.examinerRank.textContent = getExaminerRank(state.xp);
+      el.masteryHeaderBadge.textContent = `${learnedCount} / ${totalCards}`;
+      el.navCardsCountBadge.textContent = `${learnedCount}/${totalCards}`;
+      el.navDrillStreakBadge.textContent = `${state.drillStreak} 🔥`;
+
+      el.cardsProgressText.textContent = `${learnedCount} / ${totalCards} Learned (${pct}%)`;
+      el.cardsProgressBar.style.width = `${pct}%`;
+
+      el.drillStreakCounter.textContent = `${state.drillStreak} 🔥`;
+      el.drillProgressCounter.textContent = `${Object.keys(state.tfAnswers).length} / ${TF_QUESTIONS.length}`;
+    }
+
+    function switchMainView(viewName) {
+      state.activeView = viewName;
+
+      // Hide all views
+      el.viewCases.classList.add('hidden');
+      el.viewCards.classList.add('hidden');
+      el.viewDrill.classList.add('hidden');
+
+      // Reset nav tab classes
+      const inactiveCls = 'px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:bg-slate-700/80 transition flex items-center gap-2 whitespace-nowrap';
+      const activeCls = 'px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-900 shadow-xs transition flex items-center gap-2 whitespace-nowrap';
+
+      el.navTabCases.className = inactiveCls;
+      el.navTabCards.className = inactiveCls;
+      el.navTabDrill.className = inactiveCls;
+
+      if (viewName === 'cases') {
+        el.viewCases.classList.remove('hidden');
+        el.navTabCases.className = activeCls;
+        el.contextualHeaderHint.classList.remove('lg:hidden');
+      } else if (viewName === 'cards') {
+        el.viewCards.classList.remove('hidden');
+        el.navTabCards.className = activeCls;
+        el.contextualHeaderHint.classList.add('lg:hidden');
+        renderIncotermsCards();
+      } else if (viewName === 'drill') {
+        el.viewDrill.classList.remove('hidden');
+        el.navTabDrill.className = activeCls;
+        el.contextualHeaderHint.classList.add('lg:hidden');
+        renderTfQuestions();
+      }
+    }
+
+    function jumpToRuleCard(code) {
+      state.cardFilter = 'all';
+      switchMainView('cards');
+      setTimeout(() => {
+        const cardEl = document.getElementById(`incoterm-card-${code}`);
+        if (cardEl) {
+          cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          cardEl.classList.add('ring-2', 'ring-slate-900');
+          setTimeout(() => cardEl.classList.remove('ring-2', 'ring-slate-900'), 1800);
+        }
+      }, 60);
+    }
+
+    /**
+     * =========================================================================
+     * MODULE 1: LC EXAMINATION CASES
+     * =========================================================================
+     */
+    function renderCaseTabs() {
+      el.caseTabs.innerHTML = CASES.map((c, idx) => {
+        const isActive = idx === state.currentCaseIndex;
+        const isDone = state.completedCases.includes(c.id);
+        return `
+          <button
+            type="button"
+            onclick="selectCase(${idx})"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition flex items-center gap-1.5 border ${
+              isActive
+                ? 'bg-slate-900 text-white border-slate-900 shadow-xs'
+                : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+            }"
+          >
+            <span>${c.shortTitle}</span>
+            ${isDone ? '<span class="text-emerald-500 font-bold">✓</span>' : ''}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCase(index) {
+      state.currentCaseIndex = index;
+      state.zoneAnnotations = {};
+      state.submitted = false;
+      state.activeZoneId = null;
+      el.evaluationResultsPanel.classList.add('hidden');
+      renderCaseTabs();
+      renderCurrentCase();
+    }
+
+    function renderCurrentCase() {
+      const currentCase = CASES[state.currentCaseIndex];
+      el.caseDifficultyBadge.textContent = currentCase.difficulty;
+      el.caseTitle.textContent = currentCase.title;
+      el.caseScenario.textContent = currentCase.scenario;
+      el.docPackageHeaderTitle.textContent = currentCase.docHeaderTitle;
+      el.docRefFooter.textContent = currentCase.docRef;
+      el.totalZonesCount.textContent = currentCase.zones.length;
+
+      if (state.submitted) {
+        el.caseStatusBadge.textContent = 'Audited & Graded';
+        el.caseStatusBadge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+      } else {
+        el.caseStatusBadge.textContent = 'Pending Examination';
+        el.caseStatusBadge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600';
+      }
+
+      // 1. Render SWIFT MT700 Fields
+      el.swiftFieldsContainer.innerHTML = currentCase.swiftFields.map(field => `
+        <div
+          class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-slate-500 transition cursor-pointer group"
+          onclick="highlightLinkedZone('${field.linkedZone || ''}')"
+        >
+          <div class="flex items-center justify-between text-[11px] mb-1">
+            <span class="text-emerald-400 font-bold">${field.tag} ${field.name}</span>
+            ${field.linkedZone ? '<span class="text-[10px] text-slate-500 group-hover:text-slate-200">Compare ↗</span>' : ''}
+          </div>
+          <div class="text-slate-100 whitespace-pre-line">${field.value}</div>
+        </div>
+      `).join('');
+
+      // 2. Render Document Inspection Zones
+      el.inspectedCount.textContent = Object.keys(state.zoneAnnotations).length;
+
+      el.docZonesContainer.innerHTML = currentCase.zones.map(zone => {
+        const annotation = state.zoneAnnotations[zone.id];
+        let zoneStateClass = '';
+        let statusPill = `<span class="pulse-badge text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-800">Inspect Zone</span>`;
+
+        if (!state.submitted) {
+          if (annotation?.status === 'clean') {
+            zoneStateClass = 'marked-clean';
+            statusPill = `<span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">✓ Marked Compliant</span>`;
+          } else if (annotation?.status === 'discrepant') {
+            zoneStateClass = 'marked-discrepant';
+            statusPill = `<span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300">! Discrepancy Flagged</span>`;
+          }
+        } else {
+          const userFlagged = annotation?.status === 'discrepant';
+          if (zone.isDiscrepant && userFlagged) {
+            zoneStateClass = 'eval-correct-disc';
+            statusPill = `<span class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-rose-600 text-white">✓ Valid Discrepancy Caught</span>`;
+          } else if (zone.isDiscrepant && !userFlagged) {
+            zoneStateClass = 'eval-missed-disc';
+            statusPill = `<span class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 border border-rose-400">✕ Missed Discrepancy</span>`;
+          } else if (!zone.isDiscrepant && userFlagged) {
+            zoneStateClass = 'eval-false-positive';
+            statusPill = `<span class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-amber-500 text-white">⚠ False Discrepancy (Complies!)</span>`;
+          } else {
+            zoneStateClass = 'eval-correct-clean';
+            statusPill = `<span class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-emerald-600 text-white">✓ Confirmed Compliant</span>`;
+          }
+        }
+
+        return `
+          <div
+            id="dom-${zone.id}"
+            onclick="openZoneInspectModal('${zone.id}')"
+            class="inspect-zone p-3.5 sm:p-4 bg-white border border-slate-200 ${zoneStateClass}"
+          >
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">${zone.label}</span>
+              ${statusPill}
+            </div>
+            <div>${zone.htmlContent}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function highlightLinkedZone(zoneId) {
+      if (!zoneId) return;
+      const target = document.getElementById(`dom-${zoneId}`);
+      if (!target) return;
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      target.classList.add('zone-active');
+      setTimeout(() => target.classList.remove('zone-active'), 1400);
+    }
+
+    /**
+     * =========================================================================
+     * ZONE INSPECTION MODAL & FINAL DECISION
+     * =========================================================================
+     */
+    function openZoneInspectModal(zoneId) {
+      const currentCase = CASES[state.currentCaseIndex];
+      const zone = currentCase.zones.find(z => z.id === zoneId);
+      if (!zone) return;
+
+      if (state.submitted) {
+        showToast('Case already graded! Review the audit breakdown below or click Reset Case.');
+        return;
+      }
+
+      state.activeZoneId = zoneId;
+      el.modalZoneTag.textContent = zone.swiftRefTag;
+      el.modalZoneTitle.textContent = zone.label;
+      el.modalSwiftRefLabel.textContent = zone.swiftRefTag;
+      el.modalSwiftRefText.textContent = zone.swiftRefSnippet;
+      el.modalDocText.innerHTML = zone.htmlContent;
+
+      el.discrepancyReasonSelect.innerHTML = currentCase.discrepancyOptions.map(opt =>
+        `<option value="${opt.id}">${opt.label}</option>`
+      ).join('');
+
+      const existing = state.zoneAnnotations[zoneId];
+      if (existing?.status === 'discrepant') {
+        el.discrepancyReasonBox.classList.remove('hidden');
+        if (existing.reasonId) el.discrepancyReasonSelect.value = existing.reasonId;
+      } else {
+        el.discrepancyReasonBox.classList.add('hidden');
+      }
+
+      el.zoneInspectModal.classList.remove('hidden');
+      el.zoneInspectModal.classList.add('flex');
+    }
+
+    function closeZoneInspectModal() {
+      el.zoneInspectModal.classList.add('hidden');
+      el.zoneInspectModal.classList.remove('flex');
+      state.activeZoneId = null;
+    }
+
+    document.getElementById('closeZoneModalBtn').addEventListener('click', closeZoneInspectModal);
+
+    document.getElementById('markZoneCleanBtn').addEventListener('click', () => {
+      if (!state.activeZoneId) return;
+      state.zoneAnnotations[state.activeZoneId] = { status: 'clean', reasonId: null };
+      closeZoneInspectModal();
+      renderCurrentCase();
+      showToast('Clause marked Compliant.');
+    });
+
+    document.getElementById('markZoneDiscrepantBtn').addEventListener('click', () => {
+      el.discrepancyReasonBox.classList.remove('hidden');
+    });
+
+    document.getElementById('confirmDiscrepancyBtn').addEventListener('click', () => {
+      if (!state.activeZoneId) return;
+      const reasonId = el.discrepancyReasonSelect.value;
+      state.zoneAnnotations[state.activeZoneId] = { status: 'discrepant', reasonId };
+      closeZoneInspectModal();
+      renderCurrentCase();
+      showToast('Discrepancy flagged for Article 16 notice.');
+    });
+
+    document.getElementById('openDecisionModalBtn').addEventListener('click', () => {
+      if (state.submitted) {
+        el.evaluationResultsPanel.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+      const flaggedCount = Object.values(state.zoneAnnotations).filter(a => a.status === 'discrepant').length;
+      el.decisionSummaryBanner.innerHTML = flaggedCount === 0
+        ? `You flagged <strong>0 discrepancies</strong>. Select <strong>Issue Clean Acceptance</strong> if all clauses comply.`
+        : `You flagged <strong>${flaggedCount} discrepanc${flaggedCount === 1 ? 'y' : 'ies'}</strong>. Select <strong>Issue Article 16 Refusal Notice</strong> if the presentation is discrepant.`;
+
+      el.finalDecisionModal.classList.remove('hidden');
+      el.finalDecisionModal.classList.add('flex');
+    });
+
+    document.getElementById('closeDecisionModalBtn').addEventListener('click', () => {
+      el.finalDecisionModal.classList.add('hidden');
+      el.finalDecisionModal.classList.remove('flex');
+    });
+
+    document.getElementById('submitAcceptBtn').addEventListener('click', () => evaluateSubmission('accept'));
+    document.getElementById('submitRefuseBtn').addEventListener('click', () => evaluateSubmission('refuse'));
+
+    function evaluateSubmission(decision) {
+      el.finalDecisionModal.classList.add('hidden');
+      el.finalDecisionModal.classList.remove('flex');
+
+      const currentCase = CASES[state.currentCaseIndex];
+      state.submitted = true;
+
+      let earnedXp = 0;
+      let correctZones = 0;
+      let truePositives = 0;
+      let falsePositives = 0;
+      let missedDiscrepancies = 0;
+
+      currentCase.zones.forEach(zone => {
+        const ann = state.zoneAnnotations[zone.id];
+        const userFlagged = ann?.status === 'discrepant';
+
+        if (zone.isDiscrepant && userFlagged) {
+          truePositives++;
+          correctZones++;
+          earnedXp += 50;
+          if (ann.reasonId === zone.expectedReasonId) {
+            earnedXp += 25;
+          }
+        } else if (zone.isDiscrepant && !userFlagged) {
+          missedDiscrepancies++;
+        } else if (!zone.isDiscrepant && userFlagged) {
+          falsePositives++;
+          earnedXp -= 25; // False-positive penalty
+        } else {
+          correctZones++;
+          earnedXp += 25;
+        }
+      });
+
+      const decisionCorrect =
+        (currentCase.isCleanPresentation && decision === 'accept') ||
+        (!currentCase.isCleanPresentation && decision === 'refuse');
+
+      const accuracyPct = Math.round((correctZones / currentCase.zones.length) * 100);
+      el.evalAccuracyScore.textContent = `${accuracyPct}%`;
+
+      if (decisionCorrect && falsePositives === 0 && missedDiscrepancies === 0) {
+        earnedXp += 50;
+        if (!state.completedCases.includes(currentCase.id)) {
+          state.completedCases.push(currentCase.id);
+        }
+        el.evalBannerHeader.className = 'px-5 py-4 bg-emerald-900 text-white flex flex-wrap items-center justify-between gap-3';
+        el.evalVerdictIcon.textContent = '★';
+        el.evalVerdictTitle.textContent = 'Flawless Incoterms® 2020 & UCP 600 Audit!';
+        el.evalVerdictSubtitle.textContent = '100% accuracy — zero missed discrepancies and zero false positives.';
+      } else {
+        el.evalBannerHeader.className = 'px-5 py-4 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-3';
+        el.evalVerdictIcon.textContent = '!';
+        el.evalVerdictTitle.textContent = decisionCorrect
+          ? 'Decision Correct, Clause Audit Needs Refinement'
+          : 'Incorrect Presentation Decision';
+        el.evalVerdictSubtitle.textContent = `Caught: ${truePositives} • Missed: ${missedDiscrepancies} • False Positives: ${falsePositives} (-25 XP each).`;
+      }
+
+      earnedXp = Math.max(10, earnedXp);
+      state.xp += earnedXp;
+      el.evalXpEarned.textContent = `+${earnedXp} XP`;
+
+      savePersistedState();
+      updateHeaderStats();
+      renderCaseTabs();
+      renderCurrentCase();
+      renderEvaluationBreakdown(currentCase);
+
+      el.evaluationResultsPanel.classList.remove('hidden');
+      el.evaluationResultsPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderEvaluationBreakdown(currentCase) {
+      el.evalBreakdownList.innerHTML = currentCase.zones.map(zone => {
+        const ann = state.zoneAnnotations[zone.id];
+        const userFlagged = ann?.status === 'discrepant';
+        const relatedRule = INCOTERMS_CARDS.find(r => r.code === zone.relatedCode);
+
+        let badgeHtml = '';
+        let cardBorder = 'border-slate-200';
+        if (zone.isDiscrepant && userFlagged) {
+          badgeHtml = '<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800">✓ Valid Discrepancy Caught</span>';
+          cardBorder = 'border-emerald-300 bg-emerald-50/30';
+        } else if (zone.isDiscrepant && !userFlagged) {
+          badgeHtml = '<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-rose-100 text-rose-800">✕ Missed Discrepancy</span>';
+          cardBorder = 'border-rose-300 bg-rose-50/30';
+        } else if (!zone.isDiscrepant && userFlagged) {
+          badgeHtml = '<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-800">⚠ False Positive (-25 XP)</span>';
+          cardBorder = 'border-amber-300 bg-amber-50/30';
+        } else {
+          badgeHtml = '<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700">✓ Confirmed Compliant</span>';
+        }
+
+        return `
+          <div class="rounded-xl border ${cardBorder} p-4 flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-extrabold text-slate-900">${zone.label}</span>
+                ${badgeHtml}
+              </div>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${zone.explanation}</p>
+            </div>
+
+            ${relatedRule ? `
+              <div class="pt-2.5 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
+                <span class="text-[11px] font-mono-swift font-bold text-slate-600">
+                  Related Incoterm® 2020 Rule: <span class="text-slate-900">${relatedRule.code} (${relatedRule.name})</span>
+                </span>
+                <button
+                  type="button"
+                  onclick="jumpToRuleCard('${relatedRule.code}')"
+                  class="text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white transition"
+                >
+                  Open ${relatedRule.code} Rule Card ↗
+                </button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    /**
+     * =========================================================================
+     * MODULE 2: INCOTERMS 2020 MATRIX & FLASHCARDS ("RULE CARDS")
+     * =========================================================================
+     */
+    function setCardFilter(filterType) {
+      state.cardFilter = filterType;
+      const activeBtn = 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white transition';
+      const inactiveBtn = 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition';
+
+      document.getElementById('filterBtnAll').className = filterType === 'all' ? activeBtn : inactiveBtn;
+      document.getElementById('filterBtnAny').className = filterType === 'any' ? activeBtn : inactiveBtn;
+      document.getElementById('filterBtnSea').className = filterType === 'sea' ? activeBtn : inactiveBtn;
+
+      renderIncotermsCards();
+    }
+
+    function toggleRuleLearned(code) {
+      const idx = state.learnedRules.indexOf(code);
+      if (idx > -1) {
+        state.learnedRules.splice(idx, 1);
+        showToast(`${code} unmarked from learned rules.`);
+      } else {
+        state.learnedRules.push(code);
+        state.xp += 15;
+        showToast(`${code} marked as learned! (+15 XP)`);
+      }
+      savePersistedState();
+      updateHeaderStats();
+      renderIncotermsCards();
+    }
+
+    function renderIncotermsCards() {
+      const filtered = INCOTERMS_CARDS.filter(card => {
+        if (state.cardFilter === 'all') return true;
+        return card.category === state.cardFilter;
+      });
+
+      el.incotermsCardsGrid.innerHTML = filtered.map(card => {
+        const isLearned = state.learnedRules.includes(card.code);
+        const isSea = card.category === 'sea';
+        const isInsuranceHighlight = card.code === 'CIP' || card.code === 'CIF';
+
+        return `
+          <div
+            id="incoterm-card-${card.code}"
+            class="bg-white rounded-2xl border-2 ${isLearned ? 'border-emerald-500' : 'border-slate-200'} p-5 shadow-xs flex flex-col justify-between gap-4 transition-all"
+          >
+            <div class="space-y-3">
+              <!-- Card Top Header -->
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <span class="font-mono-swift text-base font-extrabold px-3 py-1 rounded-xl bg-slate-900 text-white">
+                    ${card.code}
+                  </span>
+                  <div>
+                    <h3 class="text-base font-bold text-slate-900 leading-tight">${card.name}</h3>
+                    <span class="inline-block mt-0.5 text-[11px] font-semibold px-2 py-0.5 rounded-md ${
+                      isSea ? 'bg-sky-50 text-sky-800 border border-sky-200' : 'bg-slate-100 text-slate-700 border border-slate-200'
+                    }">
+                      ${card.modeLabel}
+                    </span>
+                  </div>
+                </div>
+
+                <!-- I Learned This Rule Checkbox -->
+                <label class="inline-flex items-center gap-2 cursor-pointer select-none px-3 py-1.5 rounded-xl border text-xs font-bold transition ${
+                  isLearned
+                    ? 'bg-emerald-50 border-emerald-300 text-emerald-800'
+                    : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
+                }">
+                  <input
+                    type="checkbox"
+                    class="w-4 h-4 accent-emerald-600 rounded"
+                    ${isLearned ? 'checked' : ''}
+                    onchange="toggleRuleLearned('${card.code}')"
+                  />
+                  <span>I Learned This Rule</span>
+                </label>
+              </div>
+
+              <!-- Structured Rule Grid -->
+              <div class="space-y-2 text-xs">
+                <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                  <span class="font-bold text-slate-900 block mb-0.5">Risk Transfer Point:</span>
+                  <span class="text-slate-700 leading-relaxed">${card.riskTransfer}</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                    <span class="font-bold text-slate-900 block mb-0.5">Cost &amp; Carriage:</span>
+                    <span class="text-slate-700 leading-relaxed">${card.costCarriage}</span>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                    <span class="font-bold text-slate-900 block mb-0.5">Customs Clearance:</span>
+                    <span class="text-slate-700 font-medium">${card.clearance}</span>
+                  </div>
+                </div>
+
+                <div class="p-2.5 rounded-xl ${isInsuranceHighlight ? 'bg-emerald-50/70 border border-emerald-200' : 'bg-slate-50 border border-slate-100'}">
+                  <span class="font-bold ${isInsuranceHighlight ? 'text-emerald-900' : 'text-slate-900'} block mb-0.5">Insurance Obligation:</span>
+                  <span class="${isInsuranceHighlight ? 'text-emerald-900 font-medium' : 'text-slate-700'} leading-relaxed">${card.insurance}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- LC Examination Trap Footer -->
+            <div class="text-xs text-amber-950 bg-amber-50/90 border border-amber-200 px-3.5 py-2.5 rounded-xl leading-relaxed">
+              <span class="font-extrabold uppercase tracking-wider text-[10px] text-amber-800 block mb-0.5">LC Examination Trap (ISBP 821 C8):</span>
+              ${card.lcTrap}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /**
+     * =========================================================================
+     * MODULE 3: LIGHTNING TRUE / FALSE DRILL
+     * =========================================================================
+     */
+    function answerTfQuestion(qId, userChoice) {
+      if (state.tfAnswers[qId] !== undefined) return;
+      const q = TF_QUESTIONS.find(item => item.id === qId);
+      if (!q) return;
+
+      state.tfAnswers[qId] = userChoice;
+      if (userChoice === q.answer) {
+        state.xp += 15;
+        state.drillStreak += 1;
+        showToast('Correct! (+15 XP)');
+      } else {
+        state.drillStreak = 0;
+        showToast('Incorrect — review the rule breakdown!');
+      }
+
+      savePersistedState();
+      updateHeaderStats();
+      renderTfQuestions();
+    }
+
+    function renderTfQuestions() {
+      el.tfQuestionsList.innerHTML = TF_QUESTIONS.map((q, idx) => {
+        const userAns = state.tfAnswers[q.id];
+        const hasAnswered = userAns !== undefined;
+        const isCorrect = userAns === q.answer;
+
+        return `
+          <div class="bg-white rounded-2xl border-2 ${
+            !hasAnswered ? 'border-slate-200' : isCorrect ? 'border-emerald-400 bg-emerald-50/20' : 'border-rose-300 bg-rose-50/20'
+          } p-4 sm:p-5 space-y-3 shadow-xs">
+            <p class="text-xs sm:text-sm font-semibold text-slate-900 leading-relaxed">
+              <span class="font-mono-swift font-extrabold text-slate-500 mr-1.5">Q${idx + 1}.</span>${q.statement}
+            </p>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                ${hasAnswered ? 'disabled' : ''}
+                onclick="answerTfQuestion('${q.id}', true)"
+                class="px-4 py-1.5 rounded-xl text-xs font-bold border transition ${
+                  !hasAnswered
+                    ? 'border-slate-300 bg-slate-50 hover:bg-emerald-50 hover:border-emerald-600 text-slate-800'
+                    : q.answer === true
+                      ? 'bg-emerald-600 text-white border-emerald-600'
+                      : userAns === true
+                        ? 'bg-rose-600 text-white border-rose-600'
+                        : 'bg-slate-100 text-slate-400 border-slate-200'
+                }"
+              >
+                TRUE
+              </button>
+              <button
+                type="button"
+                ${hasAnswered ? 'disabled' : ''}
+                onclick="answerTfQuestion('${q.id}', false)"
+                class="px-4 py-1.5 rounded-xl text-xs font-bold border transition ${
+                  !hasAnswered
+                    ? 'border-slate-300 bg-slate-50 hover:bg-rose-50 hover:border-rose-600 text-slate-800'
+                    : q.answer === false
+                      ? 'bg-emerald-600 text-white border-emerald-600'
+                      : userAns === false
+                        ? 'bg-rose-600 text-white border-rose-600'
+                        : 'bg-slate-100 text-slate-400 border-slate-200'
+                }"
+              >
+                FALSE
+              </button>
+
+              ${hasAnswered ? `
+                <span class="text-xs font-bold ${isCorrect ? 'text-emerald-700' : 'text-rose-700'} sm:ml-auto">
+                  ${isCorrect ? '✓ Correct (+15 XP)' : '✕ Incorrect'} • ${q.citation}
+                </span>
+              ` : ''}
+            </div>
+
+            ${hasAnswered ? `
+              <div class="text-xs text-slate-700 bg-slate-50 border border-slate-200 rounded-xl p-3 leading-relaxed">
+                ${q.explanation}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    /**
+     * =========================================================================
+     * EVENT LISTENERS & RESET CONTROLS
+     * =========================================================================
+     */
+    document.getElementById('resetCaseBtn').addEventListener('click', () => {
+      selectCase(state.currentCaseIndex);
+      showToast('Current case workspace reset.');
+    });
+
+    document.getElementById('nextCaseBtn').addEventListener('click', () => {
+      const nextIdx = (state.currentCaseIndex + 1) % CASES.length;
+      selectCase(nextIdx);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('resetDrillBtn').addEventListener('click', () => {
+      state.tfAnswers = {};
+      state.drillStreak = 0;
+      savePersistedState();
+      updateHeaderStats();
+      renderTfQuestions();
+      showToast('True/False drill reset.');
+    });
+
+    document.getElementById('resetAllProgressBtn').addEventListener('click', () => {
+      state.xp = 0;
+      state.completedCases = [];
+      state.learnedRules = [];
+      state.tfAnswers = {};
+      state.drillStreak = 0;
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+      updateHeaderStats();
+      selectCase(0);
+      renderIncotermsCards();
+      renderTfQuestions();
+      showToast('All simulator progress has been reset.');
+    });
+
+    // Initialize Simulator on Window Load
+    window.onload = function () {
+      loadPersistedState();
+      updateHeaderStats();
+      renderCaseTabs();
+      renderCurrentCase();
+      renderIncotermsCards();
+      renderTfQuestions();
+    };
+  </script>
+</body>
+</html>
