@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LC Document Examiner: UCP 600 & ISBP 821 Simulator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    .font-mono-swift {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    /* Realistic paper card texture & subtle shadow */
+    .invoice-paper {
+      background: linear-gradient(180deg, #ffffff 0%, #fcfdfe 100%);
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+      border: 1px solid #cbd5e1;
+    }
+    .swift-terminal {
+      background: #0f172a;
+      color: #e2e8f0;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.25);
+    }
+    /* Interactive Inspect Zones */
+    .inspect-zone {
+      position: relative;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      border: 2px dashed transparent;
+      border-radius: 0.5rem;
+      cursor: pointer;
+    }
+    .inspect-zone:hover {
+      background-color: rgba(59, 130, 246, 0.06);
+      border-color: #60a5fa;
+    }
+    .inspect-zone.zone-active {
+      background-color: rgba(59, 130, 246, 0.1);
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+    .inspect-zone.marked-clean {
+      border: 2px solid #10b981;
+      background-color: rgba(16, 185, 129, 0.05);
+    }
+    .inspect-zone.marked-discrepant {
+      border: 2px solid #f59e0b;
+      background-color: rgba(245, 158, 11, 0.07);
+    }
+    /* Post-submission evaluation states */
+    .inspect-zone.eval-correct-clean {
+      border: 2px solid #059669;
+      background-color: rgba(16, 185, 129, 0.12);
+    }
+    .inspect-zone.eval-correct-disc {
+      border: 2px solid #dc2626;
+      background-color: rgba(239, 68, 68, 0.12);
+    }
+    .inspect-zone.eval-missed-disc {
+      border: 2px dashed #dc2626;
+      background-color: rgba(239, 68, 68, 0.14);
+    }
+    .inspect-zone.eval-false-positive {
+      border: 2px dashed #d97706;
+      background-color: rgba(245, 158, 11, 0.15);
+    }
+    @keyframes subtlePulse {
+      0%, 100% { transform: scale(1); opacity: 0.95; }
+      50% { transform: scale(1.06); opacity: 1; }
+    }
+    .pulse-badge {
+      animation: subtlePulse 2.6s infinite ease-in-out;
+    }
+    /* Custom scrollbar for SWIFT & document panes */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP BANKING DESK HEADER -->
+  <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand & Title -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shadow-inner font-bold text-lg tracking-tight">
+          LC
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight text-white">LC Document Examiner</h1>
+            <span class="hidden sm:inline-block text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-400/30">
+              UCP 600 &amp; ISBP 821
+            </span>
+          </div>
+          <p class="text-xs text-slate-400">Trade Finance Documentary Credit Examination Desk</p>
+        </div>
+      </div>
+
+      <!-- Examiner Stats & Learned Rules Button -->
+      <div class="flex items-center gap-2 sm:gap-4 flex-wrap">
+        <!-- Rank Pill -->
+        <div class="bg-slate-800/90 border border-slate-700 rounded-xl px-3 py-1.5 flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <div>
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 leading-none">Examiner Rank</div>
+            <div id="examinerRank" class="text-xs font-bold text-emerald-300 mt-0.5">Junior Checker</div>
+          </div>
+        </div>
+
+        <!-- XP Counter -->
+        <div class="bg-slate-800/90 border border-slate-700 rounded-xl px-3 py-1.5 text-center">
+          <div class="text-[10px] uppercase tracking-wider text-slate-400 leading-none">XP Score</div>
+          <div id="xpScore" class="text-xs sm:text-sm font-extrabold text-amber-400 mt-0.5">0 XP</div>
+        </div>
+
+        <!-- Streak Counter -->
+        <div class="bg-slate-800/90 border border-slate-700 rounded-xl px-3 py-1.5 text-center">
+          <div class="text-[10px] uppercase tracking-wider text-slate-400 leading-none">Streak</div>
+          <div id="streakCount" class="text-xs sm:text-sm font-extrabold text-sky-400 mt-0.5">0 🔥</div>
+        </div>
+
+        <!-- Rulebook / Flashcards Modal Trigger -->
+        <button id="openRulesBtn" type="button" class="bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition flex items-center gap-2 shadow-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+          <span>Rule Cards</span>
+          <span id="learnedCounterBadge" class="bg-indigo-900 text-indigo-200 text-[11px] font-bold px-1.5 py-0.5 rounded-md">0/8</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- CASE SELECTOR BAR -->
+    <div class="bg-slate-800/75 border-t border-slate-700/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-col md:flex-row md:items-center justify-between gap-2.5">
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0" id="caseTabs">
+          <!-- Populated dynamically by JS -->
+        </div>
+        <div class="flex items-center gap-2 text-xs text-slate-300">
+          <span class="inline-flex items-center gap-1 bg-slate-900/70 px-2.5 py-1 rounded-lg border border-slate-700">
+            <span class="text-blue-400 font-semibold">Tip:</span> Click any highlighted zone on the Invoice to inspect &amp; verify against the MT700 LC.
+          </span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN EXAMINATION WORKSPACE -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 flex flex-col gap-5">
+
+    <!-- CASE BRIEFING BANNER -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="caseDifficultyBadge" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">
+            Level 1 • Standard Examination
+          </span>
+          <span id="caseStatusBadge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">
+            Pending Examination
+          </span>
+        </div>
+        <h2 id="caseTitle" class="text-lg sm:text-xl font-bold text-slate-900">Case 1: The Treviso &amp; Padua Letterhead Check</h2>
+        <p id="caseScenario" class="text-xs sm:text-sm text-slate-600 max-w-3xl leading-relaxed">
+          You are the document checker at the Nominated Bank. Examine the presented Commercial Invoice against SWIFT MT700 fields. Beware of false discrepancies—rejecting compliant documents violates UCP 600!
+        </p>
+      </div>
+
+      <!-- Examination Progress & Primary Action Controls -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
+        <div class="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs">
+          <div class="text-slate-500 font-medium">Zones Inspected</div>
+          <div class="font-bold text-slate-800 text-sm mt-0.5"><span id="inspectedCount">0</span> / <span id="totalZonesCount">5</span> Checked</div>
+        </div>
+        <button id="resetCaseBtn" type="button" class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold transition">
+          Reset Case
+        </button>
+        <button id="openDecisionModalBtn" type="button" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center justify-center gap-2">
+          <span>Submit Examination Decision</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- SPLIT-SCREEN EXAMINATION DESK -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+      <!-- LEFT PANE: SWIFT MT700 DOCUMENTARY CREDIT (5 cols on lg) -->
+      <section class="lg:col-span-5 swift-terminal rounded-2xl overflow-hidden border border-slate-800 flex flex-col">
+        <div class="bg-slate-950 px-4 py-3 border-b border-slate-800 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            <span class="font-mono-swift text-xs font-bold tracking-wider text-emerald-400">SWIFT FIN 700 • ISSUE OF A DOCUMENTARY CREDIT</span>
+          </div>
+          <span class="text-[11px] font-mono-swift text-slate-400">OPERATIVE</span>
+        </div>
+
+        <div class="p-4 space-y-2.5 font-mono-swift text-xs leading-relaxed max-h-[680px] overflow-y-auto" id="swiftFieldsContainer">
+          <!-- Populated dynamically by JS -->
+        </div>
+
+        <div class="bg-slate-950/90 px-4 py-2.5 border-t border-slate-800 text-[11px] text-slate-400 flex items-center justify-between">
+          <span>Click any MT700 tag to highlight matching invoice zone</span>
+          <span class="text-slate-500">UCP 600 LATEST VERSION</span>
+        </div>
+      </section>
+
+      <!-- RIGHT PANE: PRESENTED COMMERCIAL INVOICE (7 cols on lg) -->
+      <section class="lg:col-span-7 invoice-paper rounded-2xl p-5 sm:p-7 relative">
+        <!-- Document Top Ribbon -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b-2 border-slate-800">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400 block">Presented Document • 1 of 1</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 uppercase">Commercial Invoice</h3>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-200">
+              Click zones below to verify
+            </span>
+          </div>
+        </div>
+
+        <!-- Interactive Invoice Zones Container -->
+        <div id="invoiceZonesContainer" class="space-y-4">
+          <!-- Populated dynamically by JS -->
+        </div>
+
+        <!-- Subtle Document Footer -->
+        <div class="mt-6 pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between text-[11px] text-slate-400">
+          <span>E. &amp; O.E. — Presented under Documentary Credit</span>
+          <span id="invoiceRefFooter" class="font-mono-swift">REF: INV-2026-001</span>
+        </div>
+      </section>
+    </div>
+
+    <!-- POST-SUBMISSION EVALUATION & UCP 600 / ISBP 821 FEEDBACK PANEL -->
+    <section id="evaluationResultsPanel" class="hidden bg-white rounded-2xl border-2 border-slate-300 shadow-lg overflow-hidden transition-all">
+      <div id="evalBannerHeader" class="px-5 py-4 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div id="evalVerdictIcon" class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-xl">
+            ✓
+          </div>
+          <div>
+            <h3 id="evalVerdictTitle" class="text-base sm:text-lg font-bold">Examination Complete</h3>
+            <p id="evalVerdictSubtitle" class="text-xs text-slate-300">Review your clause-by-clause UCP 600 &amp; ISBP 821 audit below.</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="text-right">
+            <div class="text-[10px] uppercase tracking-wider text-slate-400">Case XP Earned</div>
+            <div id="evalXpEarned" class="text-base font-extrabold text-amber-400">+150 XP</div>
+          </div>
+          <button id="nextCaseBtn" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold transition shadow">
+            Next Case →
+          </button>
+        </div>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-4">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Clause-by-Clause UCP 600 &amp; ISBP 821 Audit Breakdown</h4>
+        <div id="evalBreakdownList" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Populated dynamically after submission -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ZONE INSPECTION MODAL / POPOVER -->
+  <div id="zoneInspectModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full border border-slate-200 shadow-2xl overflow-hidden transform transition-all">
+      <div class="bg-slate-900 text-white px-5 py-3.5 flex items-center justify-between">
+        <div>
+          <span id="modalZoneTag" class="text-[11px] font-mono-swift uppercase tracking-wider text-blue-300">Zone Inspection</span>
+          <h4 id="modalZoneTitle" class="text-base font-bold">Letterhead &amp; Issuer Address</h4>
+        </div>
+        <button id="closeZoneModalBtn" type="button" class="text-slate-400 hover:text-white p-1 rounded-lg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <!-- Comparison Box -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div class="bg-slate-900 text-slate-200 p-3 rounded-xl border border-slate-700">
+            <div class="text-[10px] font-mono-swift uppercase text-emerald-400 font-bold mb-1" id="modalSwiftRefLabel">MT700 Field 59</div>
+            <div id="modalSwiftRefText" class="font-mono-swift leading-relaxed">VALLORA CUCINE S.R.L...</div>
+          </div>
+          <div class="bg-slate-50 text-slate-800 p-3 rounded-xl border border-slate-200">
+            <div class="text-[10px] uppercase text-blue-600 font-bold mb-1">Invoice Presentation</div>
+            <div id="modalInvoiceText" class="font-medium leading-relaxed">Vallora Cucine S.r.l...</div>
+          </div>
+        </div>
+
+        <!-- Examiner Determination Buttons -->
+        <div class="space-y-2">
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600">Your Examination Determination</label>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button id="markZoneCleanBtn" type="button" class="p-3 rounded-xl border-2 border-slate-200 hover:border-emerald-500 hover:bg-emerald-50/60 text-left transition flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">✓</span>
+              <div>
+                <div class="text-xs font-bold text-slate-900">Complies</div>
+                <div class="text-[11px] text-slate-500">Acceptable under UCP 600 / ISBP 821</div>
+              </div>
+            </button>
+
+            <button id="markZoneDiscrepantBtn" type="button" class="p-3 rounded-xl border-2 border-slate-200 hover:border-amber-500 hover:bg-amber-50/60 text-left transition flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">!</span>
+              <div>
+                <div class="text-xs font-bold text-slate-900">Flag Discrepancy</div>
+                <div class="text-[11px] text-slate-500">Cite UCP 600 / ISBP 821 ground</div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Discrepancy Reason Selector (shown when Flag Discrepancy is clicked) -->
+        <div id="discrepancyReasonBox" class="hidden space-y-2 pt-1">
+          <label for="discrepancyReasonSelect" class="block text-xs font-bold text-amber-800">Select Exact Discrepancy Ground (Article 16 Notice):</label>
+          <select id="discrepancyReasonSelect" class="w-full text-xs border border-amber-300 bg-amber-50/40 rounded-xl p-2.5 text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-amber-500">
+            <!-- Populated dynamically -->
+          </select>
+          <div class="flex justify-end pt-1">
+            <button id="confirmDiscrepancyBtn" type="button" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition">
+              Confirm Discrepancy Flag
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FINAL DECISION MODAL (ACCEPT VS REFUSE ART. 16) -->
+  <div id="finalDecisionModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full border border-slate-200 shadow-2xl overflow-hidden">
+      <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-mono-swift uppercase tracking-wider text-blue-300">UCP 600 Art. 14 &amp; Art. 16</span>
+          <h4 class="text-base font-bold">Final Presentation Decision</h4>
+        </div>
+        <button id="closeDecisionModalBtn" type="button" class="text-slate-400 hover:text-white p-1">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <p class="text-xs text-slate-600 leading-relaxed">
+          Based on your examination of the Commercial Invoice against the MT700 Documentary Credit, what formal action will your bank take?
+        </p>
+
+        <div id="decisionSummaryBanner" class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-700">
+          <!-- Shows how many discrepancies the user flagged -->
+        </div>
+
+        <div class="space-y-2.5">
+          <button id="submitAcceptBtn" type="button" class="w-full p-3.5 rounded-xl border-2 border-emerald-200 bg-emerald-50/50 hover:bg-emerald-100/70 hover:border-emerald-500 text-left transition flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-emerald-600 text-white flex items-center justify-center font-bold shrink-0">✓</div>
+            <div>
+              <div class="text-sm font-bold text-emerald-950">Accept Presentation (Complying)</div>
+              <div class="text-xs text-emerald-800">Honour / negotiate documents under UCP 600 Art. 15.</div>
+            </div>
+          </button>
+
+          <button id="submitRefuseBtn" type="button" class="w-full p-3.5 rounded-xl border-2 border-rose-200 bg-rose-50/50 hover:bg-rose-100/70 hover:border-rose-500 text-left transition flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-rose-600 text-white flex items-center justify-center font-bold shrink-0">✕</div>
+            <div>
+              <div class="text-sm font-bold text-rose-950">Refuse Documents (Article 16 Notice)</div>
+              <div class="text-xs text-rose-800">Issue single notice of refusal stating valid discrepancies.</div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEARNED RULES & FLASHCARDS DRAWER / MODAL -->
+  <div id="rulesLibraryModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[88vh] flex flex-col border border-slate-200 shadow-2xl overflow-hidden">
+      <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between shrink-0">
+        <div>
+          <span class="text-[11px] uppercase tracking-wider text-indigo-300 font-bold">Interactive Study Deck</span>
+          <h3 class="text-lg font-bold">UCP 600 &amp; ISBP 821 Rule Flashcards</h3>
+        </div>
+        <div class="flex items-center gap-3">
+          <span id="modalMasteryProgress" class="text-xs font-bold bg-indigo-500/20 text-indigo-200 border border-indigo-400/30 px-3 py-1 rounded-full">
+            0 / 8 Mastered
+          </span>
+          <button id="closeRulesModalBtn" type="button" class="text-slate-400 hover:text-white p-1">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4 bg-slate-50 flex-1" id="flashcardsContainer">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastMessage" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-xl border border-slate-700 items-center gap-2">
+    <span id="toastIcon" class="text-emerald-400">✓</span>
+    <span id="toastText">Saved!</span>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * DATA: UCP 600 & ISBP 821 RULE FLASHCARDS (PERSISTENT SESSION TRACKING)
+     * =========================================================================
+     */
+    const RULE_FLASHCARDS = [
+      {
+        id: 'ucp-14j',
+        citation: 'UCP 600 Art. 14(j) & ISBP 821 A1(b)',
+        title: 'Beneficiary & Applicant Addresses',
+        prompt: 'Must the beneficiary\'s address on the invoice match Field 59 word-for-word?',
+        rule: 'No. Addresses of the beneficiary and applicant need not be identical to those stated in the credit, provided they are within the SAME COUNTRY as the respective addresses in the credit. Contact details (phone, fax, email) are disregarded.',
+        trapNote: 'Trap: Raising a discrepancy because a supplier moved from Treviso to Padua (both in Italy) is a FALSE discrepancy.'
+      },
+      {
+        id: 'isbp-c2b',
+        citation: 'ISBP 821 Paragraph C2(b)',
+        title: 'Beneficiary Name Change ("Formerly Known As")',
+        prompt: 'How can a beneficiary invoice when its legal name has changed after LC issuance?',
+        rule: 'When the beneficiary\'s name has changed and the credit still reflects the former name, the invoice may be issued in the new company\'s name provided it indicates "formerly known as [credit beneficiary name]" or words of similar effect.',
+        trapNote: 'Compliance: "Vallora Professional S.r.l. (formerly known as Vallora Cucine S.r.l.)" strictly complies.'
+      },
+      {
+        id: 'isbp-c2a',
+        citation: 'UCP 600 Art. 18(a)(iv) & ISBP 821 C2(a)',
+        title: 'Unsigned Commercial Invoices',
+        prompt: 'Does a commercial invoice require a signature or stamp to comply under UCP 600?',
+        rule: 'No. Under UCP 600 sub-article 18(a)(iv), a commercial invoice need NOT be signed or dated unless the credit expressly stipulates that the invoice must be signed.',
+        trapNote: 'Trap: Never reject an unsigned commercial invoice unless Field 46A or 47A explicitly mandates a signature.'
+      },
+      {
+        id: 'ucp-18a-iii',
+        citation: 'UCP 600 Art. 18(a)(iii)',
+        title: 'Invoice Currency Requirement',
+        prompt: 'Can a commercial invoice be issued in a different currency from the Documentary Credit?',
+        rule: 'No. Under sub-article 18(a)(iii), a commercial invoice MUST be made out in the same currency as the credit. Even if exchange rates are shown, the billing currency must match Field 32B.',
+        trapNote: 'Discrepancy: Credit in EUR (Field 32B) vs. Invoice billed in USD or CHF is an immediate refusal ground.'
+      },
+      {
+        id: 'isbp-a19c',
+        citation: 'ISBP 821 Paragraph A19(c) & UCP 600 Art. 18(a)(i)',
+        title: '"Third Party Documents Acceptable" Myth',
+        prompt: 'Does "third party documents acceptable" allow a third party to issue the commercial invoice?',
+        rule: 'No! ISBP 821 Paragraph A19(c) warns against using undefined expressions like "third party documents acceptable". Under UCP 600 Art. 18(a)(i), the commercial invoice must appear to have been issued by the beneficiary (except under Art. 38 transferred credits).',
+        trapNote: 'Exam Distinction: ISBP A19 merely lists discouraged undefined terms—it does NOT authorize third-party invoices.'
+      },
+      {
+        id: 'ucp-38h',
+        citation: 'UCP 600 Art. 38(h)',
+        title: 'Transferred Credit Invoice Substitution',
+        prompt: 'Who may substitute an invoice under a Transferred Credit?',
+        rule: 'Under UCP 600 sub-article 38(h), the FIRST beneficiary has the right to substitute its own invoice (and draft) for those of the second beneficiary, for an amount not exceeding the original credit amount.',
+        trapNote: 'Note: In a non-transferred credit, an unrelated supplier cannot issue the commercial invoice in place of the beneficiary.'
+      },
+      {
+        id: 'ucp-18c',
+        citation: 'UCP 600 Art. 18(c) vs. Art. 14(e)',
+        title: 'Description of Goods on Invoice',
+        prompt: 'How closely must the invoice goods description match Field 45A of the LC?',
+        rule: 'Under Art. 18(c), the description of the goods, services, or performance in a commercial invoice MUST CORRESPOND with that appearing in the credit (unlike other documents under Art. 14(e), which may use general terms).',
+        trapNote: 'Discrepancy: Omitting critical technical specs or model grades stated in Field 45A makes the invoice discrepant.'
+      },
+      {
+        id: 'ucp-18b',
+        citation: 'UCP 600 Art. 18(b) & Art. 30',
+        title: 'Invoice Amount Exceeding Credit Amount',
+        prompt: 'May a nominated bank accept an invoice issued for an amount in excess of the LC?',
+        rule: 'Under Art. 18(b), a nominated bank acting on its nomination may accept a commercial invoice issued for an amount in excess of the amount permitted by the credit, PROVIDED it has not honoured or negotiated for an amount in excess of the credit.',
+        trapNote: 'Nuance: However, if the beneficiary draws/claims an amount exceeding the credit balance (over-drawing), it is discrepant unless Art. 30(b) 5% quantity tolerance applies within the credit amount.'
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * DATA: 4 INTERACTIVE LC EXAMINATION CASES
+     * =========================================================================
+     */
+    const CASES = [
+      {
+        id: 'case-1',
+        shortTitle: 'Case 1: Vallora Letterhead & Name',
+        difficulty: 'Level 1 • Compliance vs. False Discrepancy',
+        title: 'Case 1: The Treviso & Padua Letterhead Check',
+        scenario: 'Beneficiary Vallora Cucine S.r.l. underwent a corporate rebranding and relocated its billing office from Treviso to Padua, Italy. Examine the invoice carefully—remember, raising a false discrepancy on compliant clauses penalizes your score!',
+        invoiceRef: 'INV-IT-2026-884',
+        isCleanPresentation: true,
+        swiftFields: [
+          { tag: ':20:', name: 'Documentary Credit Number', value: 'LC2026IT00491', linkedZone: null },
+          { tag: ':31C:', name: 'Date of Issue', value: '261101 (01 NOV 2026)', linkedZone: 'zone-date' },
+          { tag: ':31D:', name: 'Date and Place of Expiry', value: '261220 ITALY', linkedZone: 'zone-date' },
+          { tag: ':50:', name: 'Applicant', value: 'NORDIC HOSPITALITY GROUP AB\nSVEAVAGEN 42, STOCKHOLM, SWEDEN', linkedZone: 'zone-applicant' },
+          { tag: ':59:', name: 'Beneficiary', value: 'VALLORA CUCINE S.R.L.\nVIA DEI MULINI 18, TREVISO, ITALY', linkedZone: 'zone-letterhead' },
+          { tag: ':32B:', name: 'Currency Code, Amount', value: 'EUR 145,000.00', linkedZone: 'zone-amount' },
+          { tag: ':44E:', name: 'Port of Loading', value: 'GENOA PORT, ITALY', linkedZone: null },
+          { tag: ':44F:', name: 'Port of Discharge', value: 'GOTHENBURG PORT, SWEDEN', linkedZone: null },
+          { tag: ':44C:', name: 'Latest Date of Shipment', value: '261210 (10 DEC 2026)', linkedZone: 'zone-date' },
+          { tag: ':45A:', name: 'Description of Goods', value: 'COMMERCIAL STAINLESS STEEL INDUCTION RANGES, MODEL VC-900 PRO (20 UNITS) AS PER PROFORMA INVOICE PF-77', linkedZone: 'zone-goods' },
+          { tag: ':46A:', name: 'Documents Required', value: '+ COMMERCIAL INVOICE IN 1 ORIGINAL AND 2 COPIES\n+ FULL SET CLEAN ON BOARD BILL OF LADING', linkedZone: 'zone-signature' },
+          { tag: ':47A:', name: 'Additional Conditions', value: '+ ALL DOCUMENTS MUST INDICATE LC NUMBER LC2026IT00491', linkedZone: 'zone-signature' }
+        ],
+        discrepancyOptions: [
+          { id: 'disc-diff-city', label: 'Beneficiary address shows Padua instead of Treviso (UCP 600 Art. 14(j))' },
+          { id: 'disc-name-change', label: 'Beneficiary name differs from Field 59 despite "formerly known as" (ISBP 821 C2(b))' },
+          { id: 'disc-unsigned', label: 'Commercial Invoice is not signed or stamped by Beneficiary (UCP 600 Art. 18(a)(iv))' },
+          { id: 'disc-goods', label: 'Description of goods does not correspond with Field 45A (UCP 600 Art. 18(c))' },
+          { id: 'disc-currency', label: 'Invoice currency differs from Field 32B (UCP 600 Art. 18(a)(iii))' }
+        ],
+        zones: [
+          {
+            id: 'zone-letterhead',
+            label: 'Letterhead: Issuer Name & Address',
+            swiftRefTag: 'MT700 Field 59 (Beneficiary)',
+            swiftRefSnippet: 'VALLORA CUCINE S.R.L., VIA DEI MULINI 18, TREVISO, ITALY',
+            htmlContent: `
+              <div class="text-base sm:text-lg font-extrabold text-slate-900">VALLORA PROFESSIONAL S.R.L.</div>
+              <div class="text-xs font-semibold text-indigo-700 italic">(formerly known as Vallora Cucine S.r.l.)</div>
+              <div class="text-xs text-slate-600 mt-1">Viale Europa 4, 35129 Padua, Italy • Tel: +39 049 555 0192</div>
+            `,
+            isDiscrepant: false,
+            expectedReasonId: null,
+            ruleId: 'isbp-c2b',
+            explanation: 'COMPLIANT (UCP 600 Art. 14(j) & ISBP 821 C2(b)): Two tricky compliance rules apply here! First, under ISBP 821 C2(b), a beneficiary that changed its name may issue the invoice in its new name if it states "formerly known as [credit beneficiary name]". Second, under UCP 600 Art. 14(j), a different city/street address (Padua vs. Treviso) is acceptable because it is in the SAME COUNTRY (Italy).'
+          },
+          {
+            id: 'zone-date',
+            label: 'Invoice Date & LC Reference',
+            swiftRefTag: 'MT700 Fields 20, 31C & 31D',
+            swiftRefSnippet: 'LC2026IT00491 | Issue: 01 NOV 2026 | Expiry: 20 DEC 2026',
+            htmlContent: `
+              <div class="flex flex-wrap justify-between gap-2 text-xs">
+                <div><span class="font-bold text-slate-700">Invoice No:</span> INV-IT-2026-884</div>
+                <div><span class="font-bold text-slate-700">Invoice Date:</span> 28 November 2026</div>
+                <div><span class="font-bold text-slate-700">Documentary Credit Ref:</span> LC2026IT00491</div>
+              </div>
+            `,
+            isDiscrepant: false,
+            expectedReasonId: null,
+            ruleId: 'ucp-14j',
+            explanation: 'COMPLIANT (ISBP 821 C1 & Field 47A): The invoice is dated after the LC issuance date (01 Nov 2026) and prior to expiry (20 Dec 2026), and properly quotes LC number LC2026IT00491 as required by Field 47A.'
+          },
+          {
+            id: 'zone-applicant',
+            label: 'Billed To (Applicant Details)',
+            swiftRefTag: 'MT700 Field 50 (Applicant)',
+            swiftRefSnippet: 'NORDIC HOSPITALITY GROUP AB, SVEAVAGEN 42, STOCKHOLM, SWEDEN',
+            htmlContent: `
+              <div class="text-[11px] font-bold uppercase text-slate-400">Billed To / Applicant:</div>
+              <div class="text-xs font-bold text-slate-800">NORDIC HOSPITALITY GROUP AB</div>
+              <div class="text-xs text-slate-600">Stockholm, Sweden</div>
+            `,
+            isDiscrepant: false,
+            expectedReasonId: null,
+            ruleId: 'ucp-14j',
+            explanation: 'COMPLIANT (UCP 600 Art. 18(a)(ii) & Art. 14(j)): Made out in the name of the applicant. Omitting the street address while retaining the city and country (Stockholm, Sweden) complies under Art. 14(j).'
+          },
+          {
+            id: 'zone-goods',
+            label: 'Goods Description & Quantity',
+            swiftRefTag: 'MT700 Field 45A (Description of Goods)',
+            swiftRefSnippet: 'COMMERCIAL STAINLESS STEEL INDUCTION RANGES, MODEL VC-900 PRO (20 UNITS) AS PER PROFORMA INVOICE PF-77',
+            htmlContent: `
+              <div class="text-xs font-semibold text-slate-800">
+                20 Units — Commercial Stainless Steel Induction Ranges, Model VC-900 Pro (As per Proforma Invoice PF-77)
+              </div>
+              <div class="text-[11px] text-slate-500 mt-0.5">Unit Price: EUR 7,250.00 • Trade Term: FOB Genoa Port</div>
+            `,
+            isDiscrepant: false,
+            expectedReasonId: null,
+            ruleId: 'ucp-18c',
+            explanation: 'COMPLIANT (UCP 600 Art. 18(c)): The description of goods corresponds accurately with Field 45A of the credit.'
+          },
+          {
+            id: 'zone-amount',
+            label: 'Currency, Total & Signature Block',
+            swiftRefTag: 'MT700 Field 32B & Field 46A',
+            swiftRefSnippet: 'EUR 145,000.00 | Commercial Invoice in 1 Original and 2 Copies (No signature required)',
+            htmlContent: `
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="text-xs text-slate-500 italic">[Issued electronically — Unsigned]</div>
+                <div class="text-sm font-extrabold text-slate-900">TOTAL AMOUNT: EUR 145,000.00</div>
+              </div>
+            `,
+            isDiscrepant: false,
+            expectedReasonId: null,
+            ruleId: 'isbp-c2a',
+            explanation: 'COMPLIANT (UCP 600 Art. 18(a)(iii)-(iv) & ISBP 821 C2(a)): Billed in EUR matching Field 32B, within credit amount, and under UCP 600 Art. 18(a)(iv) a commercial invoice does NOT need to be signed unless expressly required by the LC.'
+          }
+        ]
+      },
+      {
+        id: 'case-2',
+        shortTitle: 'Case 2: The Geneva Branch Trap',
+        difficulty: 'Level 2 • Cross-Border Address & Currency',
+        title: 'Case 2: The Geneva Branch & Currency Mismatch',
+        scenario: 'Vallora Cucine S.r.l. issues an invoice from its Swiss sales subsidiary in Geneva and bills in CHF with an EUR equivalent footnote. Identify every genuine UCP 600 discrepancy without falling for compliant clauses.',
+        invoiceRef: 'INV-CH-2026-109',
+        isCleanPresentation: false,
+        swiftFields: [
+          { tag: ':20:', name: 'Documentary Credit Number', value: 'LC2026IT00518', linkedZone: null },
+          { tag: ':31C:', name: 'Date of Issue', value: '261105 (05 NOV 2026)', linkedZone: 'zone-date' },
+          { tag: ':50:', name: 'Applicant', value: 'NORDIC HOSPITALITY GROUP AB\nSVEAVAGEN 42, STOCKHOLM, SWEDEN', linkedZone: 'zone-applicant' },
+          { tag: ':59:', name: 'Beneficiary', value: 'VALLORA CUCINE S.R.L.\nVIA DEI MULINI 18, TREVISO, ITALY', linkedZone: 'zone-letterhead' },
+          { tag: ':32B:', name: 'Currency Code, Amount', value: 'EUR 80,000.00', linkedZone: 'zone-amount' },
+          { tag: ':45A:', name: 'Description of Goods', value: 'COMMERCIAL ESPRESSO & STEAM UNITS, MODEL BARISTA-X (10 SETS)', linkedZone: 'zone-goods' },
+          { tag: ':46A:', name: 'Documents Required', value: '+ SIGNED COMMERCIAL INVOICE IN 1 ORIGINAL', linkedZone: 'zone-amount' }
+        ],
+        discrepancyOptions: [
+          { id: 'disc-diff-country', label: 'Beneficiary address is in a different country (Switzerland vs. Italy) — UCP 600 Art. 14(j)' },
+          { id: 'disc-currency-mismatch', label: 'Invoice currency (CHF) differs from Credit currency (EUR) — UCP 600 Art. 18(a)(iii)' },
+          { id: 'disc-applicant-partial', label: 'Applicant address omits street name — UCP 600 Art. 14(j)' },
+          { id: 'disc-goods-mismatch', label: 'Goods description fails to correspond with Field 45A — UCP 600 Art. 18(c)' }
+        ],
+        zones: [
+          {
+            id: 'zone-letterhead',
+            label: 'Letterhead: Beneficiary Address',
+            swiftRefTag: 'MT700 Field 59 (Beneficiary)',
+            swiftRefSnippet: 'VALLORA CUCINE S.R.L., VIA DEI MULINI 18, TREVISO, ITALY',
+            htmlContent: `
+              <div class="text-base sm:text-lg font-extrabold text-slate-900">VALLORA CUCINE S.R.L.</div>
+              <div class="text-xs text-rose-700 font-semibold mt-0.5">Rue du Rhône 65, 1204 Geneva, Switzerland</div>
+            `,
+            isDiscrepant: true,
+            expectedReasonId: 'disc-diff-country',
+            ruleId: 'ucp-14j',
+            explanation: 'DISCREPANT (UCP 600 Art. 14(j)): Unlike Case 1 (Padua, Italy), the letterhead here shows Geneva, SWITZERLAND whereas Field 59 states Treviso, ITALY. Under Art. 14(j), the beneficiary\'s address must be within the SAME COUNTRY as stated in the credit.'
+          },
+          {
+            id: 'zone-applicant',
+            label: 'Billed To (Applicant)',
+            swiftRefTag: 'MT700 Field 50 (Applicant)',
+            swiftRefSnippet: 'NORDIC HOSPITALITY GROUP AB, SVEAVAGEN 42, STOCKHOLM, SWEDEN',
+            htmlContent: `
+              <div class="text-[11px] font-bold uppercase text-slate-400">Billed To:</div>
+              <div class="text-xs font-bold text-slate-800">NORDIC HOSPITALITY GROUP AB, SWEDEN</div>
+            `,
+            isDiscrepant: false,
+            expectedReasonId: null,
+            ruleId: 'ucp-14j',
+            explanation: 'COMPLIANT (UCP 600 Art. 14(j)): Showing the applicant\'s name and country (Sweden) without street details does not conflict with Field 50.'
+          },
+          {
+            id: 'zone-goods',
+            label: 'Goods Description',
+            swiftRefTag: 'MT700 Field 45A',
+            swiftRefSnippet: 'COMMERCIAL ESPRESSO & STEAM UNITS, MODEL BARISTA-X (10 SETS)',
+            htmlContent: `
+              <div class="text-xs font-semibold text-slate-800">
+                10 Sets — Commercial Espresso &amp; Steam Units, Model Barista-X
+              </div>
+            `,
+            isDiscrepant: false,
+            expectedReasonId: null,
+            ruleId: 'ucp-18c',
+            explanation: 'COMPLIANT (UCP 600 Art. 18(c)): Exact correspondence with Field 45A.'
+          },
+          {
+            id: 'zone-amount',
+            label: 'Currency, Total & Signature',
+            swiftRefTag: 'MT700 Field 32B & Field 46A',
+            swiftRefSnippet: 'Currency & Amount: EUR 80,000.00 | Signed Commercial Invoice',
+            htmlContent: `
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="text-xs font-semibold text-slate-700">Signed: <span class="italic font-serif">M. Rossi</span> (Export Mgr)</div>
+                <div class="text-right">
+                  <div class="text-sm font-extrabold text-slate-900">TOTAL DUE: CHF 75,200.00</div>
+                  <div class="text-[11px] text-slate-500">(Equivalent to EUR 80,000.00 @ 0.94)</div>
+                </div>
+              </div>
+            `,
+            isDiscrepant: true,
+            expectedReasonId: 'disc-currency-mismatch',
+            ruleId: 'ucp-18a-iii',
+            explanation: 'DISCREPANT (UCP 600 Art. 18(a)(iii)): A commercial invoice MUST be issued in the same currency as the credit (EUR). Billing in CHF with an EUR footnote violates sub-article 18(a)(iii). (Note: The signature itself complies with Field 46A.)'
+          }
+        ]
+      },
+      {
+        id: 'case-3',
+        shortTitle: 'Case 3: Third-Party & ISBP A19',
+        difficulty: 'Level 2 • Third-Party Issuer Trap',
+        title: 'Case 3: "Third Party Documents Acceptable" & Invoice Issuer',
+        scenario: 'Field 47A of this non-transferable LC contains the clause "THIRD PARTY DOCUMENTS ACCEPTABLE". An unrelated manufacturer (Alpine Metalworks AG) issues the Commercial Invoice directly instead of the Beneficiary. Determine whether this complies!',
+        invoiceRef: 'INV-ALP-2026-332',
+        isCleanPresentation: false,
+        swiftFields: [
+          { tag: ':40A:', name: 'Form of Documentary Credit', value: 'IRREVOCABLE (NOT TRANSFERABLE)', linkedZone: 'zone-letterhead' },
+          { tag: ':20:', name: 'Documentary Credit Number', value: 'LC2026DE00912', linkedZone: null },
+          { tag: ':50:', name: 'Applicant', value: 'RHEINLAND GASTRO GMBH, COLOGNE, GERMANY', linkedZone: 'zone-applicant' },
+          { tag: ':59:', name: 'Beneficiary', value: 'EUROTRADE SUPPLY LTD, DUBLIN, IRELAND', linkedZone: 'zone-letterhead' },
+          { tag: ':32B:', name: 'Currency Code, Amount', value: 'EUR 60,000.00', linkedZone: 'zone-amount' },
+          { tag: ':45A:', name: 'Description of Goods', value: 'MODULAR COLD ROOM PANELS, 120MM POLYURETHANE (500 SQM)', linkedZone: 'zone-goods' },
+          { tag: ':47A:', name: 'Additional Conditions', value: '+ THIRD PARTY DOCUMENTS ACCEPTABLE', linkedZone: 'zone-letterhead' }
+        ],
+        discrepancyOptions: [
+          { id: 'disc-third-party-inv', label: 'Commercial Invoice not issued by Beneficiary; ISBP 821 A19(c) does not override Art. 18(a)(i)' },
+          { id: 'disc-art38-sub', label: 'Improper invoice substitution under a non-transferred credit (UCP 600 Art. 38(h))' },
+          { id: 'disc-applicant', label: 'Applicant name mismatch (UCP 600 Art. 18(a)(ii))' },
+          { id: 'disc-amount', label: 'Invoice amount exceeds credit amount (UCP 600 Art. 18(b))' }
+        ],
+        zones: [
+          {
+            id: 'zone-letterhead',
+            label: 'Letterhead: Third-Party Issuer',
+            swiftRefTag: 'MT700 Fields 40A, 59 & 47A',
+            swiftRefSnippet: 'Beneficiary: EUROTRADE SUPPLY LTD, DUBLIN | 47A: THIRD PARTY DOCUMENTS ACCEPTABLE',
+            htmlContent: `
+              <div class="text-base sm:text-lg font-extrabold text-slate-900">ALPINE METALWORKS AG</div>
+              <div class="text-xs text-slate-600">Industriestrasse 19, Linz, Austria</div>
+              <div class="text-[11px] text-amber-800 font-semibold mt-1">Issued on behalf of / for account of Eurotrade Supply Ltd</div>
+            `,
+            isDiscrepant: true,
+            expectedReasonId: 'disc-third-party-inv',
+            ruleId: 'isbp-a19c',
+            explanation: 'DISCREPANT (UCP 600 Art. 18(a)(i) & ISBP 821 A19(c)): ISBP 821 Paragraph A19(c) lists "third party documents acceptable" as an undefined expression that banks discourage—it does NOT authorize a third party to issue the commercial invoice! Under UCP 600 Art. 18(a)(i), the invoice must appear to be issued by the Beneficiary (Eurotrade Supply Ltd), except under a transferred credit (Art. 38(h)).'
+          },
+          {
+            id: 'zone-applicant',
+            label: 'Billed To (Applicant)',
+            swiftRefTag: 'MT700 Field 50 (Applicant)',
+            swiftRefSnippet: 'RHEINLAND GASTRO GMBH, COLOGNE, GERMANY',
+            htmlContent: `
+              <div class="text-[11px] font-bold uppercase text-slate-400">Billed To:</div>
+              <div class="text-xs font-bold text-slate-800">RHEINLAND GASTRO GMBH, COLOGNE, GERMANY</div>
+            `,
+            isDiscrepant: false,
+            expectedReasonId: null,
+            ruleId: 'ucp-14j',
+            explanation: 'COMPLIANT (UCP 600 Art. 18(a)(ii)): Properly made out in the name of the applicant.'
+          },
+          {
+            id: 'zone-goods',
+            label: 'Goods Description',
+            swiftRefTag: 'MT700 Field 45A',
+            swiftRefSnippet: 'MODULAR COLD ROOM PANELS, 120MM POLYURETHANE (500 SQM)',
+            htmlContent: `
+              <div class="text-xs font-semibold text-slate-800">
+                Modular Cold Room Panels, 120mm Polyurethane (500 SQM)
+              </div>
+            `,
+            isDiscrepant: false,
+            expectedReasonId: null,
+            ruleId: 'ucp-18c',
+            explanation: 'COMPLIANT (UCP 600 Art. 18(c)): Corresponds exactly with Field 45A.'
+          },
+          {
+            id: 'zone-amount',
+            label: 'Currency & Amount',
+            swiftRefTag: 'MT700 Field 32B',
+            swiftRefSnippet: 'EUR 60,000.00',
+            htmlContent: `
+              <div class="text-sm font-extrabold text-slate-900 text-right">TOTAL: EUR 60,000.00</div>
+            `,
+            isDiscrepant: false,
+            expectedReasonId: null,
+            ruleId: 'ucp-18a-iii',
+            explanation: 'COMPLIANT (UCP 600 Art. 18(a)(iii)): Currency and amount match Field 32B.'
+          }
+        ]
+      },
+      {
+        id: 'case-4',
+        shortTitle: 'Case 4: Goods Spec & Over-Drawing',
+        difficulty: 'Level 3 • Senior Examiner Challenge',
+        title: 'Case 4: Goods Correspondence & Over-Drawing Trap',
+        scenario: 'Senior Examiner Audit: Inspect the invoice goods description against Field 45A (watch out for general descriptions permissible on transport docs under Art. 14(e) vs. strict invoice rules under Art. 18(c)) and check the drawn amount.',
+        invoiceRef: 'INV-UK-2026-704',
+        isCleanPresentation: false,
+        swiftFields: [
+          { tag: ':20:', name: 'Documentary Credit Number', value: 'LC2026UK00771', linkedZone: null },
+          { tag: ':50:', name: 'Applicant', value: 'GULF MARITIME CATERING WLL, MANAMA, BAHRAIN', linkedZone: 'zone-applicant' },
+          { tag: ':59:', name: 'Beneficiary', value: 'THAMES GALLEY EQUIPMENT PLC, LONDON, UNITED KINGDOM', linkedZone: 'zone-letterhead' },
+          { tag: ':32B:', name: 'Currency Code, Amount', value: 'USD 50,000.00 (MAXIMUM)', linkedZone: 'zone-amount' },
+          { tag: ':39A:', name: 'Percentage Credit Amount Tolerance', value: '00/00 (NOT ALLOWED)', linkedZone: 'zone-amount' },
+          { tag: ':45A:', name: 'Description of Goods', value: 'MARINE GRADE 316L STAINLESS CONVECTION OVENS, 440V/60HZ, MODEL MG-44 (10 UNITS)', linkedZone: 'zone-goods' }
+        ],
+        discrepancyOptions: [
+          { id: 'disc-goods-general', label: 'Goods description on invoice omits critical specs (316L, 440V/60Hz, Model MG-44) — UCP 600 Art. 18(c)' },
+          { id: 'disc-overdrawn', label: 'Invoice amount (USD 52,500.00) exceeds LC amount with 0% tolerance — UCP 600 Art. 18(b) & 39A' },
+          { id: 'disc-beneficiary-addr', label: 'Beneficiary street address omitted — UCP 600 Art. 14(j)' },
+          { id: 'disc-applicant-addr', label: 'Applicant address incomplete — UCP 600 Art. 14(j)' }
+        ],
+        zones: [
+          {
+            id: 'zone-letterhead',
+            label: 'Letterhead: Beneficiary',
+            swiftRefTag: 'MT700 Field 59',
+            swiftRefSnippet: 'THAMES GALLEY EQUIPMENT PLC, LONDON, UNITED KINGDOM',
+            htmlContent: `
+              <div class="text-base sm:text-lg font-extrabold text-slate-900">THAMES GALLEY EQUIPMENT PLC</div>
+              <div class="text-xs text-slate-600">Canary Wharf, London, United Kingdom</div>
+            `,
+            isDiscrepant: false,
+            expectedReasonId: null,
+            ruleId: 'ucp-14j',
+            explanation: 'COMPLIANT (UCP 600 Art. 14(j)): Beneficiary name and location (London, United Kingdom) match Field 59.'
+          },
+          {
+            id: 'zone-applicant',
+            label: 'Billed To (Applicant)',
+            swiftRefTag: 'MT700 Field 50',
+            swiftRefSnippet: 'GULF MARITIME CATERING WLL, MANAMA, BAHRAIN',
+            htmlContent: `
+              <div class="text-[11px] font-bold uppercase text-slate-400">Billed To:</div>
+              <div class="text-xs font-bold text-slate-800">GULF MARITIME CATERING WLL, MANAMA, BAHRAIN</div>
+            `,
+            isDiscrepant: false,
+            expectedReasonId: null,
+            ruleId: 'ucp-14j',
+            explanation: 'COMPLIANT (UCP 600 Art. 18(a)(ii)): Matches applicant in Field 50.'
+          },
+          {
+            id: 'zone-goods',
+            label: 'Description of Goods',
+            swiftRefTag: 'MT700 Field 45A',
+            swiftRefSnippet: 'MARINE GRADE 316L STAINLESS CONVECTION OVENS, 440V/60HZ, MODEL MG-44 (10 UNITS)',
+            htmlContent: `
+              <div class="text-xs font-semibold text-slate-800">
+                10 Units — Kitchen Convection Ovens
+              </div>
+              <div class="text-[11px] text-slate-500 mt-0.5">Packed in 10 wooden crates</div>
+            `,
+            isDiscrepant: true,
+            expectedReasonId: 'disc-goods-general',
+            ruleId: 'ucp-18c',
+            explanation: 'DISCREPANT (UCP 600 Art. 18(c)): While a Bill of Lading or Packing List may describe goods in general terms not conflicting with the credit (Art. 14(e)), a COMMERCIAL INVOICE must correspond with the description in Field 45A. Omitting "Marine Grade 316L", "440V/60Hz", and "Model MG-44" fails Art. 18(c).'
+          },
+          {
+            id: 'zone-amount',
+            label: 'Currency & Drawn Amount',
+            swiftRefTag: 'MT700 Fields 32B & 39A',
+            swiftRefSnippet: 'USD 50,000.00 (MAXIMUM) | Tolerance: 00/00',
+            htmlContent: `
+              <div class="flex flex-wrap justify-between items-center gap-2">
+                <div class="text-xs text-slate-600">10 Units @ USD 5,250.00 / unit</div>
+                <div class="text-sm font-extrabold text-slate-900">TOTAL DRAWN: USD 52,500.00</div>
+              </div>
+            `,
+            isDiscrepant: true,
+            expectedReasonId: 'disc-overdrawn',
+            ruleId: 'ucp-18b',
+            explanation: 'DISCREPANT (UCP 600 Art. 18(b) & Field 39A): The invoice is drawn for USD 52,500.00, exceeding the credit amount of USD 50,000.00 where Field 39A prohibits any positive tolerance (00/00).'
+          }
+        ]
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * APPLICATION STATE
+     * =========================================================================
+     */
+    const state = {
+      currentCaseIndex: 0,
+      xp: 0,
+      streak: 0,
+      completedCases: new Set(),
+      learnedRules: new Set(), // Stores ruleId strings
+      // Per-case user annotations: { [zoneId]: { status: 'clean' | 'discrepant', reasonId: string | null } }
+      zoneAnnotations: {},
+      submitted: false,
+      activeZoneId: null
+    };
+
+    /**
+     * =========================================================================
+     * DOM ELEMENT REFERENCES
+     * =========================================================================
+     */
+    const el = {
+      examinerRank: document.getElementById('examinerRank'),
+      xpScore: document.getElementById('xpScore'),
+      streakCount: document.getElementById('streakCount'),
+      learnedCounterBadge: document.getElementById('learnedCounterBadge'),
+      caseTabs: document.getElementById('caseTabs'),
+      caseDifficultyBadge: document.getElementById('caseDifficultyBadge'),
+      caseStatusBadge: document.getElementById('caseStatusBadge'),
+      caseTitle: document.getElementById('caseTitle'),
+      caseScenario: document.getElementById('caseScenario'),
+      inspectedCount: document.getElementById('inspectedCount'),
+      totalZonesCount: document.getElementById('totalZonesCount'),
+      swiftFieldsContainer: document.getElementById('swiftFieldsContainer'),
+      invoiceZonesContainer: document.getElementById('invoiceZonesContainer'),
+      invoiceRefFooter: document.getElementById('invoiceRefFooter'),
+      evaluationResultsPanel: document.getElementById('evaluationResultsPanel'),
+      evalBannerHeader: document.getElementById('evalBannerHeader'),
+      evalVerdictIcon: document.getElementById('evalVerdictIcon'),
+      evalVerdictTitle: document.getElementById('evalVerdictTitle'),
+      evalVerdictSubtitle: document.getElementById('evalVerdictSubtitle'),
+      evalXpEarned: document.getElementById('evalXpEarned'),
+      evalBreakdownList: document.getElementById('evalBreakdownList'),
+      // Modals
+      zoneInspectModal: document.getElementById('zoneInspectModal'),
+      modalZoneTag: document.getElementById('modalZoneTag'),
+      modalZoneTitle: document.getElementById('modalZoneTitle'),
+      modalSwiftRefLabel: document.getElementById('modalSwiftRefLabel'),
+      modalSwiftRefText: document.getElementById('modalSwiftRefText'),
+      modalInvoiceText: document.getElementById('modalInvoiceText'),
+      discrepancyReasonBox: document.getElementById('discrepancyReasonBox'),
+      discrepancyReasonSelect: document.getElementById('discrepancyReasonSelect'),
+      finalDecisionModal: document.getElementById('finalDecisionModal'),
+      decisionSummaryBanner: document.getElementById('decisionSummaryBanner'),
+      rulesLibraryModal: document.getElementById('rulesLibraryModal'),
+      modalMasteryProgress: document.getElementById('modalMasteryProgress'),
+      flashcardsContainer: document.getElementById('flashcardsContainer'),
+      toastMessage: document.getElementById('toastMessage'),
+      toastText: document.getElementById('toastText')
+    };
+
+    /**
+     * =========================================================================
+     * HELPER FUNCTIONS: RANK, TOAST & PERSISTENCE
+     * =========================================================================
+     */
+    function getExaminerRank(xp) {
+      if (xp >= 500) return 'CDCS Master Examiner';
+      if (xp >= 250) return 'Senior Trade Checker';
+      if (xp >= 100) return 'Associate Examiner';
+      return 'Junior Checker';
+    }
+
+    function showToast(message) {
+      el.toastText.textContent = message;
+      el.toastMessage.classList.remove('hidden');
+      el.toastMessage.classList.add('flex');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        el.toastMessage.classList.add('hidden');
+        el.toastMessage.classList.remove('flex');
+      }, 2600);
+    }
+
+    function updateHeaderStats() {
+      el.xpScore.textContent = `${state.xp} XP`;
+      el.streakCount.textContent = `${state.streak} 🔥`;
+      el.examinerRank.textContent = getExaminerRank(state.xp);
+      el.learnedCounterBadge.textContent = `${state.learnedRules.size}/${RULE_FLASHCARDS.length}`;
+      el.modalMasteryProgress.textContent = `${state.learnedRules.size} / ${RULE_FLASHCARDS.length} Mastered`;
+    }
+
+    /**
+     * =========================================================================
+     * RENDER CASE TABS & CURRENT CASE WORKSPACE
+     * =========================================================================
+     */
+    function renderCaseTabs() {
+      el.caseTabs.innerHTML = CASES.map((c, idx) => {
+        const isActive = idx === state.currentCaseIndex;
+        const isDone = state.completedCases.has(c.id);
+        return `
+          <button
+            type="button"
+            onclick="selectCase(${idx})"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition flex items-center gap-1.5 border ${
+              isActive
+                ? 'bg-blue-600 text-white border-blue-500 shadow-xs'
+                : 'bg-slate-900/60 text-slate-300 border-slate-700 hover:bg-slate-700/70'
+            }"
+          >
+            <span>${c.shortTitle}</span>
+            ${isDone ? '<span class="text-emerald-300 font-bold">✓</span>' : ''}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCase(index) {
+      state.currentCaseIndex = index;
+      state.zoneAnnotations = {};
+      state.submitted = false;
+      state.activeZoneId = null;
+      el.evaluationResultsPanel.classList.add('hidden');
+      renderCaseTabs();
+      renderCurrentCase();
+    }
+
+    function renderCurrentCase() {
+      const currentCase = CASES[state.currentCaseIndex];
+      el.caseDifficultyBadge.textContent = currentCase.difficulty;
+      el.caseTitle.textContent = currentCase.title;
+      el.caseScenario.textContent = currentCase.scenario;
+      el.invoiceRefFooter.textContent = `REF: ${currentCase.invoiceRef}`;
+      el.totalZonesCount.textContent = currentCase.zones.length;
+
+      if (state.submitted) {
+        el.caseStatusBadge.textContent = 'Audited & Graded';
+        el.caseStatusBadge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+      } else {
+        el.caseStatusBadge.textContent = 'Pending Examination';
+        el.caseStatusBadge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600';
+      }
+
+      // 1. Render SWIFT MT700 Fields
+      el.swiftFieldsContainer.innerHTML = currentCase.swiftFields.map(field => `
+        <div
+          class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-blue-500/60 transition cursor-pointer group"
+          onclick="highlightLinkedZone('${field.linkedZone || ''}')"
+        >
+          <div class="flex items-center justify-between text-[11px] mb-1">
+            <span class="text-blue-400 font-bold">${field.tag} ${field.name}</span>
+            ${field.linkedZone ? '<span class="text-[10px] text-slate-500 group-hover:text-blue-300">Compare ↗</span>' : ''}
+          </div>
+          <div class="text-slate-100 whitespace-pre-line">${field.value}</div>
+        </div>
+      `).join('');
+
+      // 2. Render Invoice Interactive Zones
+      const inspectedCount = Object.keys(state.zoneAnnotations).length;
+      el.inspectedCount.textContent = inspectedCount;
+
+      el.invoiceZonesContainer.innerHTML = currentCase.zones.map(zone => {
+        const annotation = state.zoneAnnotations[zone.id];
+        let zoneStateClass = '';
+        let statusPill = `<span class="pulse-badge text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 border border-blue-200">Inspect</span>`;
+
+        if (!state.submitted) {
+          if (annotation?.status === 'clean') {
+            zoneStateClass = 'marked-clean';
+            statusPill = `<span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">✓ Marked Compliant</span>`;
+          } else if (annotation?.status === 'discrepant') {
+            zoneStateClass = 'marked-discrepant';
+            statusPill = `<span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300">! Discrepancy Flagged</span>`;
+          }
+        } else {
+          // Post-submission visual grading
+          const userFlagged = annotation?.status === 'discrepant';
+          if (zone.isDiscrepant && userFlagged) {
+            zoneStateClass = 'eval-correct-disc';
+            statusPill = `<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-rose-600 text-white">✓ Valid Discrepancy Caught</span>`;
+          } else if (zone.isDiscrepant && !userFlagged) {
+            zoneStateClass = 'eval-missed-disc';
+            statusPill = `<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 border border-rose-400">✕ Missed Discrepancy</span>`;
+          } else if (!zone.isDiscrepant && userFlagged) {
+            zoneStateClass = 'eval-false-positive';
+            statusPill = `<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-amber-500 text-white">⚠ False Discrepancy (Complies!)</span>`;
+          } else {
+            zoneStateClass = 'eval-correct-clean';
+            statusPill = `<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-600 text-white">✓ Confirmed Compliant</span>`;
+          }
+        }
+
+        return `
+          <div
+            id="dom-${zone.id}"
+            onclick="openZoneInspectModal('${zone.id}')"
+            class="inspect-zone p-3.5 sm:p-4 bg-slate-50/70 border border-slate-200/90 ${zoneStateClass}"
+          >
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">${zone.label}</span>
+              ${statusPill}
+            </div>
+            <div>${zone.htmlContent}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function highlightLinkedZone(zoneId) {
+      if (!zoneId) return;
+      const target = document.getElementById(`dom-${zoneId}`);
+      if (!target) return;
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      target.classList.add('zone-active');
+      setTimeout(() => target.classList.remove('zone-active'), 1400);
+    }
+
+    /**
+     * =========================================================================
+     * ZONE INSPECTION MODAL LOGIC
+     * =========================================================================
+     */
+    function openZoneInspectModal(zoneId) {
+      const currentCase = CASES[state.currentCaseIndex];
+      const zone = currentCase.zones.find(z => z.id === zoneId);
+      if (!zone) return;
+
+      if (state.submitted) {
+        showToast('Case already submitted! Review the audit breakdown below or click Reset Case.');
+        return;
+      }
+
+      state.activeZoneId = zoneId;
+      el.modalZoneTag.textContent = zone.swiftRefTag;
+      el.modalZoneTitle.textContent = zone.label;
+      el.modalSwiftRefLabel.textContent = zone.swiftRefTag;
+      el.modalSwiftRefText.textContent = zone.swiftRefSnippet;
+      el.modalInvoiceText.innerHTML = zone.htmlContent;
+
+      // Populate discrepancy options for this case
+      el.discrepancyReasonSelect.innerHTML = currentCase.discrepancyOptions.map(opt =>
+        `<option value="${opt.id}">${opt.label}</option>`
+      ).join('');
+
+      const existing = state.zoneAnnotations[zoneId];
+      if (existing?.status === 'discrepant') {
+        el.discrepancyReasonBox.classList.remove('hidden');
+        if (existing.reasonId) el.discrepancyReasonSelect.value = existing.reasonId;
+      } else {
+        el.discrepancyReasonBox.classList.add('hidden');
+      }
+
+      el.zoneInspectModal.classList.remove('hidden');
+      el.zoneInspectModal.classList.add('flex');
+    }
+
+    function closeZoneInspectModal() {
+      el.zoneInspectModal.classList.add('hidden');
+      el.zoneInspectModal.classList.remove('flex');
+      state.activeZoneId = null;
+    }
+
+    document.getElementById('closeZoneModalBtn').addEventListener('click', closeZoneInspectModal);
+
+    document.getElementById('markZoneCleanBtn').addEventListener('click', () => {
+      if (!state.activeZoneId) return;
+      state.zoneAnnotations[state.activeZoneId] = { status: 'clean', reasonId: null };
+      closeZoneInspectModal();
+      renderCurrentCase();
+      showToast('Zone marked as Compliant under UCP 600 / ISBP 821.');
+    });
+
+    document.getElementById('markZoneDiscrepantBtn').addEventListener('click', () => {
+      el.discrepancyReasonBox.classList.remove('hidden');
+    });
+
+    document.getElementById('confirmDiscrepancyBtn').addEventListener('click', () => {
+      if (!state.activeZoneId) return;
+      const reasonId = el.discrepancyReasonSelect.value;
+      state.zoneAnnotations[state.activeZoneId] = { status: 'discrepant', reasonId };
+      closeZoneInspectModal();
+      renderCurrentCase();
+      showToast('Discrepancy flagged for Article 16 notice.');
+    });
+
+    /**
+     * =========================================================================
+     * FINAL DECISION & SCORING ENGINE
+     * =========================================================================
+     */
+    document.getElementById('openDecisionModalBtn').addEventListener('click', () => {
+      if (state.submitted) {
+        el.evaluationResultsPanel.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+      const flaggedCount = Object.values(state.zoneAnnotations).filter(a => a.status === 'discrepant').length;
+      el.decisionSummaryBanner.innerHTML = flaggedCount === 0
+        ? `You have flagged <strong>0 discrepancies</strong> across the invoice. If all clauses comply, select <strong>Accept Presentation</strong>.`
+        : `You have flagged <strong>${flaggedCount} discrepanc${flaggedCount === 1 ? 'y' : 'ies'}</strong>. Select <strong>Refuse Documents (Article 16 Notice)</strong> if you believe the presentation is discrepant.`;
+
+      el.finalDecisionModal.classList.remove('hidden');
+      el.finalDecisionModal.classList.add('flex');
+    });
+
+    document.getElementById('closeDecisionModalBtn').addEventListener('click', () => {
+      el.finalDecisionModal.classList.add('hidden');
+      el.finalDecisionModal.classList.remove('flex');
+    });
+
+    document.getElementById('submitAcceptBtn').addEventListener('click', () => evaluateSubmission('accept'));
+    document.getElementById('submitRefuseBtn').addEventListener('click', () => evaluateSubmission('refuse'));
+
+    function evaluateSubmission(decision) {
+      el.finalDecisionModal.classList.add('hidden');
+      el.finalDecisionModal.classList.remove('flex');
+
+      const currentCase = CASES[state.currentCaseIndex];
+      state.submitted = true;
+
+      let earnedXp = 0;
+      let truePositives = 0;
+      let falsePositives = 0;
+      let missedDiscrepancies = 0;
+
+      currentCase.zones.forEach(zone => {
+        const ann = state.zoneAnnotations[zone.id];
+        const userFlagged = ann?.status === 'discrepant';
+
+        if (zone.isDiscrepant && userFlagged) {
+          truePositives++;
+          earnedXp += 50;
+          if (ann.reasonId === zone.expectedReasonId) {
+            earnedXp += 25; // Exact UCP/ISBP citation bonus
+          }
+        } else if (zone.isDiscrepant && !userFlagged) {
+          missedDiscrepancies++;
+        } else if (!zone.isDiscrepant && userFlagged) {
+          falsePositives++;
+          earnedXp -= 25; // Penalty for raising false discrepancy
+        } else {
+          // Correctly left compliant
+          earnedXp += 20;
+        }
+      });
+
+      const decisionCorrect =
+        (currentCase.isCleanPresentation && decision === 'accept') ||
+        (!currentCase.isCleanPresentation && decision === 'refuse');
+
+      if (decisionCorrect && falsePositives === 0 && missedDiscrepancies === 0) {
+        earnedXp += 60;
+        state.streak += 1;
+        state.completedCases.add(currentCase.id);
+        el.evalBannerHeader.className = 'px-5 py-4 bg-emerald-900 text-white flex flex-wrap items-center justify-between gap-3';
+        el.evalVerdictIcon.textContent = '★';
+        el.evalVerdictTitle.textContent = 'Flawless UCP 600 & ISBP 821 Examination!';
+        el.evalVerdictSubtitle.textContent = currentCase.isCleanPresentation
+          ? 'You properly honoured a clean presentation without raising false discrepancies.'
+          : 'You caught every valid discrepancy and issued a rock-solid Article 16 refusal.';
+      } else {
+        state.streak = 0;
+        el.evalBannerHeader.className = 'px-5 py-4 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-3';
+        el.evalVerdictIcon.textContent = '!';
+        el.evalVerdictTitle.textContent = decisionCorrect
+          ? 'Decision Right, Clause Audit Needs Refinement'
+          : 'Incorrect Presentation Decision';
+        el.evalVerdictSubtitle.textContent = `Caught: ${truePositives} • Missed: ${missedDiscrepancies} • False Discrepancies: ${falsePositives}. Review the rules below.`;
+      }
+
+      earnedXp = Math.max(10, earnedXp);
+      state.xp += earnedXp;
+      el.evalXpEarned.textContent = `+${earnedXp} XP`;
+
+      updateHeaderStats();
+      renderCaseTabs();
+      renderCurrentCase();
+      renderEvaluationBreakdown(currentCase);
+
+      el.evaluationResultsPanel.classList.remove('hidden');
+      el.evaluationResultsPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderEvaluationBreakdown(currentCase) {
+      el.evalBreakdownList.innerHTML = currentCase.zones.map(zone => {
+        const ann = state.zoneAnnotations[zone.id];
+        const userFlagged = ann?.status === 'discrepant';
+        const isLearned = state.learnedRules.has(zone.ruleId);
+        const ruleObj = RULE_FLASHCARDS.find(r => r.id === zone.ruleId);
+
+        let badgeHtml = '';
+        let cardBorder = 'border-slate-200';
+        if (zone.isDiscrepant && userFlagged) {
+          badgeHtml = '<span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800">✓ Caught Discrepancy</span>';
+          cardBorder = 'border-emerald-300 bg-emerald-50/30';
+        } else if (zone.isDiscrepant && !userFlagged) {
+          badgeHtml = '<span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-rose-100 text-rose-800">✕ Missed Discrepancy</span>';
+          cardBorder = 'border-rose-300 bg-rose-50/30';
+        } else if (!zone.isDiscrepant && userFlagged) {
+          badgeHtml = '<span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-100 text-amber-800">⚠ False Discrepancy</span>';
+          cardBorder = 'border-amber-300 bg-amber-50/30';
+        } else {
+          badgeHtml = '<span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">✓ Properly Accepted</span>';
+        }
+
+        return `
+          <div class="rounded-xl border ${cardBorder} p-4 flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-extrabold text-slate-900">${zone.label}</span>
+                ${badgeHtml}
+              </div>
+              <p class="text-xs text-slate-700 leading-relaxed">${zone.explanation}</p>
+            </div>
+
+            ${ruleObj ? `
+              <div class="pt-2 border-t border-slate-200/80 flex items-center justify-between gap-2">
+                <span class="text-[11px] font-mono-swift font-semibold text-indigo-700">${ruleObj.citation}</span>
+                <button
+                  type="button"
+                  onclick="toggleRuleLearned('${ruleObj.id}', true)"
+                  class="text-xs font-bold px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 ${
+                    isLearned
+                      ? 'bg-emerald-600 text-white'
+                      : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200'
+                  }"
+                >
+                  <span>${isLearned ? '✓ Rule Learned' : '+ I Learned This Rule'}</span>
+                </button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    /**
+     * =========================================================================
+     * LEARNED RULES FLASHCARD DRAWER & SELF-ASSESSMENT TOGGLE
+     * =========================================================================
+     */
+    function toggleRuleLearned(ruleId, refreshAuditPanel = false) {
+      if (state.learnedRules.has(ruleId)) {
+        state.learnedRules.delete(ruleId);
+        showToast('Rule unmarked from mastered deck.');
+      } else {
+        state.learnedRules.add(ruleId);
+        state.xp += 15;
+        showToast('Rule marked as learned! (+15 XP)');
+      }
+      updateHeaderStats();
+      renderFlashcards();
+      if (refreshAuditPanel && state.submitted) {
+        renderEvaluationBreakdown(CASES[state.currentCaseIndex]);
+      }
+    }
+
+    function renderFlashcards() {
+      el.flashcardsContainer.innerHTML = RULE_FLASHCARDS.map(card => {
+        const isLearned = state.learnedRules.has(card.id);
+        return `
+          <div class="bg-white rounded-2xl border-2 ${isLearned ? 'border-emerald-400' : 'border-slate-200'} p-4 sm:p-5 shadow-xs transition">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-mono-swift font-bold px-2.5 py-0.5 rounded-md bg-slate-900 text-emerald-300">
+                ${card.citation}
+              </span>
+              <label class="inline-flex items-center gap-2 cursor-pointer select-none px-3 py-1 rounded-xl border text-xs font-bold transition ${
+                isLearned
+                  ? 'bg-emerald-50 border-emerald-300 text-emerald-800'
+                  : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-indigo-50'
+              }">
+                <input
+                  type="checkbox"
+                  class="w-4 h-4 accent-emerald-600 rounded"
+                  ${isLearned ? 'checked' : ''}
+                  onchange="toggleRuleLearned('${card.id}', true)"
+                />
+                <span>I Learned This Rule</span>
+              </label>
+            </div>
+
+            <h4 class="text-sm sm:text-base font-bold text-slate-900 mb-1">${card.title}</h4>
+            <p class="text-xs font-semibold text-indigo-700 mb-2">Q: ${card.prompt}</p>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed bg-slate-50 p-3 rounded-xl border border-slate-100">
+              ${card.rule}
+            </p>
+            <div class="mt-2.5 text-[11px] font-medium text-amber-800 bg-amber-50/80 border border-amber-200/80 px-3 py-1.5 rounded-lg">
+              ${card.trapNote}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('openRulesBtn').addEventListener('click', () => {
+      renderFlashcards();
+      el.rulesLibraryModal.classList.remove('hidden');
+      el.rulesLibraryModal.classList.add('flex');
+    });
+
+    document.getElementById('closeRulesModalBtn').addEventListener('click', () => {
+      el.rulesLibraryModal.classList.add('hidden');
+      el.rulesLibraryModal.classList.remove('flex');
+    });
+
+    document.getElementById('resetCaseBtn').addEventListener('click', () => {
+      selectCase(state.currentCaseIndex);
+      showToast('Case workspace reset.');
+    });
+
+    document.getElementById('nextCaseBtn').addEventListener('click', () => {
+      const nextIdx = (state.currentCaseIndex + 1) % CASES.length;
+      selectCase(nextIdx);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Initialize Simulator on Window Load
+    window.onload = function () {
+      updateHeaderStats();
+      renderCaseTabs();
+      renderCurrentCase();
+    };
+  </script>
+</body>
+</html>
