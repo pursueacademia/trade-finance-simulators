@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ISBP 821 Invoice Simulator</title>
+<meta name="claude:search" content="A gamified practice page for ISBP 821 Invoices (Mini Study Guide 03, paragraphs C1–C15). Learners examine fictional commercial invoices against MT700 extracts, decide compliant or discrepant and pick the ground from a short list, flip flashcards on titles, descriptions, trade terms, tolerances and instalments, and answer a true/false drill. It tracks XP, a daily learning streak and progress, in navy and gold.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Lato:wght@400;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: a calm, exam-serious practice desk
+   IDEA a bank's document examination desk: MT700 on the left, the presented document on the right, a decision slip below
+   PICTURE the live case itself (credit terminal + paper document), large at the top of each view
+   COLOUR Pursue Academia guide covers: navy #1c3157 dominant, gold #c9962f accent, white paper; green/red only for verdicts
+   TYPE Lora (guide titles) + Lato (guide body) + JetBrains Mono for SWIFT fields
+   LAYOUT laptop: header band, tabs, two-column desk with decision slip under it; phone: stacked credit, document, decision */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1626);--ink:light-dark(#16233d,#e6ebf3);--soft:light-dark(#55627a,#a8b3c6);
+--navy:#1c3157;--navy2:light-dark(#243c69,#1a2a48);--gold:#c9962f;--goldInk:light-dark(#8a6418,#e0b45a);
+--line:light-dark(#d9dee7,#2a3854);--tint:light-dark(#f2f4f8,#152038);--paper:light-dark(#ffffff,#f4f1e8);--paperInk:#1b2436;
+--ok:light-dark(#1f7a4d,#4fc08a);--okBg:light-dark(#e7f5ee,#0f2e22);--bad:light-dark(#b3261e,#ff7b72);--badBg:light-dark(#fbeceb,#3a1513)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Lato,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lora,Georgia,serif;line-height:1.1;letter-spacing:-.01em;margin:0}
+button,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+header{background:var(--navy);color:#fff}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;padding-block:22px 18px}
+.kick{color:var(--gold);font-weight:700;font-size:14px}
+header h1{font-size:clamp(26px,3.4vw,38px);margin-top:4px}
+.sub{color:#c8d1e2;font-size:15px;margin-top:6px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:8px 12px;min-width:118px}
+.stat b{display:block;font-size:22px;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:#c8d1e2}
+.week{display:flex;gap:4px;margin-top:6px}
+.week i{width:14px;height:14px;border-radius:4px;background:rgba(255,255,255,.15);display:block}
+.week i.on{background:var(--gold)}
+.week i.today{outline:2px solid #fff;outline-offset:1px}
+.goal{height:6px;border-radius:3px;background:rgba(255,255,255,.15);margin-top:8px;overflow:hidden}
+.goal i{display:block;height:100%;background:var(--gold);width:0;transition:width .4s}
+a.promo{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;background:rgba(201,150,47,.14);border:1px solid rgba(201,150,47,.55);border-radius:12px;padding:10px 14px;margin-bottom:14px;color:#fff;text-decoration:none;font-size:15px}
+a.promo b{color:var(--gold)}
+a.promo span.cta{background:var(--gold);color:#16233d;font-weight:900;border-radius:999px;padding:6px 14px;white-space:nowrap}
+a.promo:hover span.cta{background:#e0b45a}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:14px}
+nav button{background:transparent;color:#dfe5f0;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:9px 16px;min-height:44px;font-weight:700;font-size:15px}
+nav button[aria-selected=true]{background:#fff;color:var(--navy);border-color:#fff}
+nav small{font-weight:400;opacity:.8;margin-left:6px}
+main{padding-block:24px 48px}
+.view[hidden]{display:none}
+.sets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.setb{text-align:left;background:var(--tint);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--ink);min-height:44px}
+.setb[aria-pressed=true]{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy);background:light-dark(#fff,#1c2a48)}
+.setb b{display:block;font-size:15px}
+.setb span{font-size:13px;color:var(--soft)}
+.bar{height:5px;border-radius:3px;background:var(--line);margin-top:7px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold)}
+.casehead{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+.casehead h2{font-size:clamp(22px,2.4vw,28px)}
+.dots{display:flex;gap:6px}
+.dots button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;font-size:14px}
+.dots button.cur{border:2px solid var(--navy);color:var(--navy)}
+:root[data-theme=dark] .dots button.cur{border-color:var(--gold);color:var(--gold)}
+.dots button.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.dots button.no{background:var(--bad);color:#fff;border-color:var(--bad)}
+.brief{color:var(--soft);margin:0 0 14px;max-width:75ch}
+.desk{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;align-items:stretch}
+.swift{background:#0f1b33;color:#dfe6f2;border-radius:14px;padding:16px;font:14px/1.5 'JetBrains Mono',monospace}
+.swift h3{font:700 13px Lato,sans-serif;color:var(--gold);margin-bottom:10px}
+.fld{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px solid rgba(255,255,255,.08)}
+.fld .t{color:var(--gold)}
+.fld .n{display:block;color:#93a3bf;font-size:12px;font-family:Lato,sans-serif}
+.fld .v{white-space:pre-wrap;overflow-wrap:anywhere}
+.paper{background:var(--paper);color:var(--paperInk);border:1px solid #cfd5df;border-radius:6px;padding:20px 22px;box-shadow:0 10px 24px -12px rgba(20,30,60,.35);position:relative}
+.paper .dt{font:700 13px Lato,sans-serif;color:#6b7487;margin-bottom:8px}
+.paper h4{font:700 18px Lora,serif;margin:0 0 4px;color:#1c3157}
+.paper .lh{font-weight:900;color:#1c3157;border-bottom:2px solid #1c3157;padding-bottom:6px;margin-bottom:10px}
+.paper p{margin:6px 0}
+.paper table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+.paper td,.paper th{border:1px solid #d5dae3;padding:5px 7px;text-align:left;vertical-align:top}
+.paper td.r{text-align:right;white-space:nowrap}
+.paper .mono{font-family:'JetBrains Mono',monospace;font-size:13px}
+.paper .sig{margin-top:12px;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between}
+.paper .scrawl{font:italic 600 20px Lora,serif;color:#24407a}
+.paper .stamp{display:inline-block;border:2px solid #9b2c2c;color:#9b2c2c;border-radius:8px;padding:3px 8px;font:700 12px Lato,sans-serif;transform:rotate(-4deg)}
+.paper .box{border:1px dashed #9aa4b5;border-radius:4px;padding:8px;min-height:44px;font-size:13px;color:#6b7487}
+.paper s{color:#9b2c2c}
+.paper .hand{font:italic 600 15px Lora,serif;color:#24407a}
+.pres{margin-top:10px;font-size:14px;background:var(--tint);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.slip{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--tint)}
+.slip h3{font-size:19px;margin-bottom:10px}
+.choice{display:flex;gap:10px;flex-wrap:wrap}
+.choice button{flex:1 1 200px;min-height:48px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:900;font-size:16px}
+.choice button[aria-pressed=true].c{border-color:var(--ok);background:var(--okBg);color:var(--ok)}
+.choice button[aria-pressed=true].d{border-color:var(--bad);background:var(--badBg);color:var(--bad)}
+label.lab{display:block;font-weight:700;margin:14px 0 6px}
+select{width:100%;font-size:16px;min-height:46px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.go{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{min-height:46px;padding:10px 20px;border-radius:10px;border:0;background:var(--navy);color:#fff;font-weight:900}
+:root[data-theme=dark] .btn{background:var(--gold);color:#16233d}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.hint{font-size:14px;color:var(--soft)}
+.fb{margin-top:16px;border-radius:14px;padding:16px 18px;border:1px solid}
+.fb.ok{background:var(--okBg);border-color:var(--ok)}
+.fb.no{background:var(--badBg);border-color:var(--bad)}
+.fb h3{font-size:20px;margin-bottom:6px}
+.fb.ok h3{color:var(--ok)}.fb.no h3{color:var(--bad)}
+.fb p{margin:6px 0}
+.ref{display:inline-block;font-size:13px;font-weight:700;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:2px 10px;margin:4px 6px 0 0}
+.tip{margin-top:8px;padding:8px 12px;border-left:3px solid var(--gold);background:var(--bg);border-radius:0 8px 8px 0;font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+.card .face{padding:16px;flex:1;min-height:190px;cursor:pointer;border:0;background:transparent;text-align:left;color:var(--ink);display:block;width:100%}
+.card .front{background:var(--navy);color:#fff}
+.card .face small{display:block;font-weight:700;font-size:13px;color:var(--gold)}
+.card .front h3{font-size:21px;margin:6px 0 8px;color:#fff}
+.card .front p{margin:0;color:#d4dbe8;font-size:15px}
+.card .back ul{margin:6px 0 0;padding-left:18px;font-size:15px}
+.card .back li{margin:3px 0}
+.card .foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;border-top:1px solid var(--line);font-size:14px}
+.card.learned{border-color:var(--ok)}
+.chk{display:flex;align-items:center;gap:8px;font-weight:700;min-height:44px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--ok)}
+.flip{background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;color:var(--ink);min-height:36px}
+.cfilter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.cfilter button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 14px;min-height:40px;font-weight:700}
+.cfilter button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tfhead{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:14px}
+.tfq{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px}
+.tfq .num{font:700 20px Lora,serif;color:var(--goldInk);grid-row:span 3}
+.tfq .st{font-size:17px;font-weight:700}
+.tfb{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.tfb button{min-width:110px;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:900}
+.tfb button.right{border-color:var(--ok);background:var(--okBg);color:var(--ok)}
+.tfb button.wrong{border-color:var(--bad);background:var(--badBg);color:var(--bad)}
+.tfx{font-size:15px;margin-top:8px}
+.tfq.ok{border-color:var(--ok)}.tfq.no{border-color:var(--bad)}
+.rep{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.tile{border:1px solid var(--line);border-radius:14px;padding:16px}
+.tile b{display:block;font:700 clamp(28px,3.4vw,40px) Lora,serif;color:var(--navy);font-variant-numeric:tabular-nums}
+:root[data-theme=dark] .tile b{color:var(--gold)}
+.tile span{color:var(--soft);font-size:15px}
+.rows{display:grid;gap:10px;margin-bottom:22px}
+.prow{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) auto;gap:12px;align-items:center}
+.prow .bar{height:10px;margin:0}
+.prow em{font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+.miss{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.reset{margin-top:26px;border-top:1px solid var(--line);padding-top:18px}
+.confirm[hidden]{display:none}
+.confirm{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;margin-left:8px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(calc(100% + 40px));visibility:hidden;background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;transition:transform .3s;z-index:9;box-shadow:0 8px 20px rgba(0,0,0,.25);max-width:92vw}
+.toast.show{transform:translateX(-50%) translateY(0);visibility:visible}
+footer{border-top:1px solid var(--line);padding-block:18px 28px;font-size:14px;color:var(--soft)}
+@media(max-width:900px){.sets{grid-template-columns:repeat(2,minmax(0,1fr))}.desk{grid-template-columns:minmax(0,1fr)}.top{grid-template-columns:minmax(0,1fr)}.stats{justify-content:flex-start}}
+@media(max-width:600px){.stat{min-width:0;flex:1 1 40%}.rep{grid-template-columns:minmax(0,1fr)}.prow{grid-template-columns:minmax(0,1fr) auto}.prow .bar{grid-column:1/-1;grid-row:2}.paper{padding:16px}.paper table{font-size:13px}.paper{overflow-x:auto}.paper td.r{white-space:normal}.paper td,.paper th{padding:4px 5px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="kick">ISBP 821 Mini Study Guide No. 03 · Pursue Academia</div>
+        <h1>Invoice practice desk</h1>
+        <div class="sub">Title, description, price, trade terms and tolerances · C1–C15 · examine, decide, revise</div>
+      </div>
+      <div class="stats" aria-live="polite">
+        <div class="stat"><b id="sXp">0</b><span id="sRank">Trainee</span></div>
+        <div class="stat"><b id="sStreak">0 days</b><span>Learning streak</span><div class="week" id="sWeek"></div></div>
+        <div class="stat"><b id="sGoal">0 / 10</b><span>Today's goal</span><div class="goal"><i id="sGoalBar"></i></div></div>
+        <div class="stat"><b id="sMastery">0%</b><span>Guide mastery</span></div>
+      </div>
+    </div>
+    <a class="promo" href="https://nas.com/pursue/challenges/get-ready-for-cdcs-in-100-days/home" target="_blank" rel="noopener"><span>Get more practical guides and simulation exercises from <b>Get Ready for CDCS in 100 Days</b>, the Pursue Academia study roadmap.</span><span class="cta">Join the 100-day challenge →</span></a>
+    <nav role="tablist" aria-label="Sections">
+      <button role="tab" id="tab-sim" data-v="sim">Examination simulator<small id="nSim">0/20</small></button>
+      <button role="tab" id="tab-cards" data-v="cards">Flashcards<small id="nCards">0/12</small></button>
+      <button role="tab" id="tab-tf" data-v="tf">True or false<small id="nTf">0/15</small></button>
+      <button role="tab" id="tab-rep" data-v="rep">My progress</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="view" id="v-sim" aria-labelledby="tab-sim">
+    <div class="sets" id="sets"></div>
+    <div class="casehead"><h2 id="cTitle"></h2><div class="dots" id="dots"></div></div>
+    <p class="brief" id="cBrief"></p>
+    <div class="desk">
+      <div class="swift"><h3>MT700 extract · fictional credit</h3><div id="cLc"></div></div>
+      <div><div class="paper" id="cDoc"></div><div class="pres" id="cPres"></div></div>
+    </div>
+    <div class="slip" id="slip">
+      <h3>Your examination decision</h3>
+      <div class="choice">
+        <button class="c" id="bC" aria-pressed="false">Compliant: honour</button>
+        <button class="d" id="bD" aria-pressed="false">Discrepant: refuse</button>
+      </div>
+      <div id="gWrap" hidden>
+        <label class="lab" for="gSel" id="gLab">Ground for refusal (UCP 600 Article 16 notice)</label>
+        <select id="gSel"></select>
+      </div>
+      <div class="go">
+        <button class="btn" id="bSubmit" disabled>Submit decision</button>
+        <span class="hint" id="hint">First attempt earns XP: 20 for the right decision, 10 more for the right ground.</span>
+      </div>
+    </div>
+    <div id="fb"></div>
+  </section>
+
+  <section class="view" id="v-cards" aria-labelledby="tab-cards" hidden>
+    <div class="cfilter" id="cf">
+      <button data-f="all" aria-pressed="true">All cards</button>
+      <button data-f="todo" aria-pressed="false">Still to learn</button>
+      <button data-f="done" aria-pressed="false">Learned</button>
+      <span class="hint">Tap a card to turn it over. Tick "I learned this" once you can explain it without looking. +10 XP each.</span>
+    </div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section class="view" id="v-tf" aria-labelledby="tab-tf" hidden>
+    <div class="tfhead">
+      <h2>Lightning true or false</h2>
+      <div class="hint">Answer streak <b id="tfStreak">0</b> · best <b id="tfBest">0</b> · +15 XP per correct first answer</div>
+    </div>
+    <div id="tfList"></div>
+  </section>
+
+  <section class="view" id="v-rep" aria-labelledby="tab-rep" hidden>
+    <h2 style="margin-bottom:14px">My progress on Guide 03</h2>
+    <div class="rep" id="repTiles"></div>
+    <div class="rows" id="repRows"></div>
+    <h3 style="margin-bottom:10px">Review your misses</h3>
+    <div id="repMiss"></div>
+    <div class="go"><button class="btn ghost" id="bCopy">Copy progress summary</button></div>
+    <div class="reset">
+      <button class="btn ghost" id="bReset">Reset all progress</button>
+      <span class="confirm" id="resetAsk" hidden>Clear XP, answers, cards and streak on this device? <button class="btn" id="bResetYes">Yes, reset</button><button class="btn ghost" id="bResetNo">Cancel</button></span>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">All credits, parties and documents are fictional. Paragraph numbers follow ISBP 821 Section C (C1–C15) as used in Mini Guide 03; check exact wording and sub-paragraph letters in your copy of ICC Publication No. 821 and UCP 600. Prepared for Pursue Academia trainees; not an ICC publication. Progress is saved in this browser only. More guides and simulations: <a href="https://nas.com/pursue/challenges/get-ready-for-cdcs-in-100-days/home" target="_blank" rel="noopener">Get Ready for CDCS in 100 Days</a>.</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* ---------------- DATA: grounds (each set shows only its own 6) ---------------- */
+const GROUPS=[['All',[
+ ['g-title','Provisional or pro-forma invoice presented (C1(a))'],
+ ['g-commercial','Title does not include the word "commercial" (C1(b))'],
+ ['g-country','Beneficiary\'s address is in a different country from the credit (C2, UCP Art. 14(j))'],
+ ['g-issuer','Invoice appears to be issued by a party other than the beneficiary (C2, UCP Art. 18(a)(i))'],
+ ['g-unsigned','Invoice is not signed or dated (C10)'],
+ ['g-taxtitle','Tax invoice presented when the credit did not ask for one (C1(a))'],
+ ['g-mirror','Description is not a word-for-word copy of field 45A (C3)'],
+ ['g-general','Description in general terms; identifying details missing (C3, UCP Art. 18(c))'],
+ ['g-category','Additional data indicates a different nature or category of goods (C5)'],
+ ['g-order','Order reference conflicts with the credit (C3)'],
+ ['g-spread','Description split across different parts of the invoice (C3)'],
+ ['g-repeat','Full credit description repeated on a partial-shipment invoice (C4)'],
+ ['g-deduction','Deduction required by the credit not shown (C6(d))'],
+ ['g-source','Trade-term source omitted or different from the credit (C8)'],
+ ['g-charges','Charges added outside the trade-term value (C9)'],
+ ['g-overamount','Invoice value exceeds the credit amount (C7, UCP Art. 18(b))'],
+ ['g-sourceadd','Invoice adds an Incoterms source not stated in the credit (C8)'],
+ ['g-unitprice','Unit price differs from the credit (C6(b))'],
+ ['g-notcalled','Goods not called for by the credit shown on the invoice (C12(b))'],
+ ['g-over','Quantity exceeds the credit quantity (C12(a), C13)'],
+ ['g-units','±5% quantity tolerance used for goods stated in packing units (C13(b))'],
+ ['g-conflict','Totals conflict with data in other documents (C11, UCP Art. 14(d))'],
+ ['g-instal','Credit ceased under Art. 32 after a missed instalment (C15)'],
+ ['g-partial','Partial shipment not allowed (C4, UCP Art. 31)']]]];
+const GLABEL={};GROUPS.forEach(g=>g[1].forEach(o=>GLABEL[o[0]]=o[1]));
+
+const F=(t,n,v)=>({t,n,v});
+const C20=F(':20:','Credit number','GRB/LC/26/1184');
+const C59=F(':59:','Beneficiary','VALLORA CUCINE S.R.L.\nVIA DEI MULINI 18, 31100 TREVISO, ITALY');
+const C50=F(':50:','Applicant','DUNECREST HOSPITALITY SUPPLIES LLC\nMUSSAFAH, ABU DHABI, UAE');
+const C32=F(':32B:','Amount','EUR280800,00');
+const C45=F(':45A:','Goods','400 UNITS COMMERCIAL CONVECTION OVENS,\nSTAINLESS STEEL, MODEL VC-60, AT EUR 780.00\nPER UNIT, AS PER PURCHASE ORDER NO.\nDH/PO/2026/077 DATED 12 JANUARY 2026,\nCIF KHALIFA PORT INCOTERMS 2020');
+const C46=F(':46A:','Documents required','1. COMMERCIAL INVOICE IN 3 COPIES');
+const C47=F(':47A:','Additional conditions','INVOICE MUST SHOW DEDUCTION OF 10 PCT OF\nINVOICE VALUE BEING ADVANCE PAYMENT\nALREADY RECEIVED BY THE BENEFICIARY.');
+const OVEN='Commercial convection ovens, stainless steel, Model VC-60';
+
+/* Invoice renderer: defaults reproduce the compliant invoice of the guide */
+const INV=o=>{o=Object.assign({title:'COMMERCIAL INVOICE',seller:'VALLORA CUCINE S.R.L.',addr:'Via dei Mulini 18, 31100 Treviso, Italy',no:'VC/EX/26/0412',date:'22 April 2026',buyer:'DUNECREST HOSPITALITY SUPPLIES LLC<br>Mussafah, Abu Dhabi, UAE',lc:'GRB/LC/26/1184',order:'DH/PO/2026/077 dtd 12 Jan 2026',
+ rows:[['400 units',OVEN,'EUR 780.00','EUR 312,000.00']],terms:'CIF Khalifa Port Incoterms 2020',
+ tail:[['Less 10% advance payment received','EUR 31,200.00'],['<b>Amount due under the credit</b>','<b>EUR 280,800.00</b>']],packing:'400 cartons · Gross / net weight: 38,400 kg / 34,000 kg',sig:'(no signature)'},o);
+ return `<div class="dt">Invoice presented</div><div class="lh">${o.seller} · ${o.addr}</div><h4>${o.title}</h4>
+<p class="mono" style="font-size:13px">No. ${o.no} · Date: ${o.date} · L/C No. ${o.lc}</p>
+<p style="font-size:14px"><b>Buyer:</b> ${o.buyer}${o.order?`<br><b>Order:</b> ${o.order}`:''}</p>
+<table><tr><th>Qty</th><th>Description</th><th class="r">Unit price</th><th class="r">Amount</th></tr>${o.rows.map(r=>`<tr><td style="white-space:nowrap">${r[0]}</td><td>${r[1]}</td><td class="r">${r[2]}</td><td class="r">${r[3]}</td></tr>`).join('')}
+${o.terms?`<tr><td></td><td colspan="2"><b>Terms of delivery:</b> ${o.terms}</td><td></td></tr>`:''}
+${o.tail.map(t=>`<tr><td></td><td colspan="2">${t[0]}</td><td class="r">${t[1]}</td></tr>`).join('')}</table>
+${o.packing?`<p style="font-size:14px"><b>Packing:</b> ${o.packing}</p>`:''}${o.extra||''}<p class="hint" style="color:#6b7487;font-size:13px">${o.sig}</p>`};
+
+/* ---------------- DATA: 4 sets x 5 cases ---------------- */
+const SETS=[
+{id:'s1',name:'Set 1',topic:'Title and issuer',paras:'C1, C2, C10 · UCP Art. 14(j), 18(a)',grounds:['g-taxtitle','g-title','g-commercial','g-country','g-unsigned','g-issuer'],cases:[
+ {id:'i1',title:'A tax invoice for "invoice"',brief:'The credit asks simply for an "invoice". The beneficiary\'s accounting system prints "Tax Invoice", with no signature and no date.',
+  lc:[C20,C59,F(':46A:','Documents required','1. INVOICE IN 3 COPIES')],
+  doc:INV({title:'TAX INVOICE',date:'(none)'}),
+  pres:'Presented: 1 original + 2 copies. The credit does not ask for a signed or dated invoice.',
+  ans:'C',g:null,refs:['ISBP C1(a)','ISBP C10','UCP Art. 18(a)(iv)'],
+  why:'"Invoice" with no further description is met by any type of invoice (commercial, tax, customs, final, consular), except provisional or pro-forma. An invoice also need not be signed or dated unless the credit asks for that.',
+  tip:'"An unsigned, undated invoice is discrepant" is a trap answer. Drafts, transport and insurance documents must be dated; invoices need not be.'},
+ {id:'i2',title:'The pro-forma',brief:'The beneficiary reuses its quotation layout. Everything else agrees with the credit.',
+  lc:[C20,C59,C46],
+  doc:INV({title:'PRO-FORMA INVOICE'}),
+  pres:'Presented: 1 original + 2 copies.',
+  ans:'D',g:'g-title',refs:['ISBP C1(a)'],
+  why:'A pro-forma invoice is an offer or quotation, not a claim for goods shipped. Provisional and pro-forma invoices do not satisfy a credit requirement for an invoice unless the credit itself calls for them.',
+  tip:'Commodity credits sometimes call for a "provisional invoice" on purpose. Then that is exactly what must be presented.'},
+ {id:'i3',title:'"Invoice" for VAT purposes',brief:'The credit calls for a commercial invoice. The document is headed "Invoice" with a VAT statement.',
+  lc:[C20,C59,C46],
+  doc:INV({title:'INVOICE',extra:'<p class="mono" style="font-size:12px">Issued for VAT purposes · Italian VAT no. IT04588120265 (fictional) · Non-taxable export (Art. 8 DPR 633/72)</p>'}),
+  pres:'Presented: 1 original + 2 copies.',
+  ans:'C',g:null,refs:['ISBP C1(b)'],
+  why:'A document titled "invoice" satisfies a requirement for a "commercial invoice", even when it also says it is issued for tax purposes. The word "commercial" need not appear.',
+  tip:'The exam likes this direction because candidates expect the word "commercial" to be essential.'},
+ {id:'i4',title:'An address in Geneva',brief:'The invoice is printed on the beneficiary\'s sales-office letterhead.',
+  lc:[C20,C59,C46],
+  doc:INV({addr:'Rue du Lac 9, 1204 Geneva, Switzerland'}),
+  pres:'Presented: 1 original + 2 copies. Field 59 gives an address in Treviso, Italy.',
+  ans:'D',g:'g-country',refs:['ISBP C2','UCP Art. 14(j)'],
+  why:'The beneficiary\'s address on a document need not match field 59, but it must be in the same country as the address stated in the credit. Geneva is in Switzerland; the credit says Italy.',
+  tip:'Padua, Italy, or simply "Treviso" would have been fine. Contact details given with the address are disregarded.'},
+ {id:'i5',title:'A new company name',brief:'Before shipment the beneficiary renamed itself. The credit was not amended.',
+  lc:[C20,C59,C46],
+  doc:INV({seller:'VALLORA PROFESSIONAL S.R.L.'}),
+  pres:'Letterhead shows only "Vallora Professional S.r.l." with no other reference. The draft reads the same.',
+  ans:'D',g:'g-issuer',refs:['ISBP C2(b)','UCP Art. 18(a)(i)'],
+  why:'On its face the invoice is issued by a company not named in the credit. A new name is acceptable only if the invoice links it to the credit name, for example "Vallora Professional S.r.l. (formerly known as Vallora Cucine S.r.l.)". No amendment is needed, but the link is.',
+  tip:'The draft needs the same link (B8(b), Mini Guide 02).'}
+]},
+{id:'s2',name:'Set 2',topic:'Goods description',paras:'C3–C5 · UCP Art. 18(c)',grounds:['g-mirror','g-general','g-spread','g-category','g-repeat','g-order'],cases:[
+ {id:'i6',title:'Description spread across the page',brief:'The invoice layout splits the 45A description between the order box, the line item and the delivery terms.',
+  lc:[C20,C45],
+  doc:INV({rows:[['400 units','Commercial convection ovens, stainless steel, Model VC-60','EUR 780.00','EUR 312,000.00']]}),
+  pres:'Order box: DH/PO/2026/077 dtd 12 Jan 2026 · line item · "Terms of delivery" box. The words are in a different order from 45A.',
+  ans:'C',g:null,refs:['ISBP C3','UCP Art. 18(c)'],
+  why:'The description must correspond with the credit, not mirror it. It may appear in several places on the invoice. Read together, the order box, the line item and the delivery terms give a description that corresponds with field 45A.',
+  tip:'"Correspond, not mirror" is not the same as "general terms allowed". Identifying elements must still be there.'},
+ {id:'i7',title:'Just "convection ovens"',brief:'The invoice uses the short description that appears on the bill of lading.',
+  lc:[C20,C45],
+  doc:INV({rows:[['400 units','Convection ovens','EUR 780.00','EUR 312,000.00']],order:''}),
+  pres:'The bill of lading describes the goods as "kitchen equipment".',
+  ans:'D',g:'g-general',refs:['ISBP C3','UCP Art. 18(c)','UCP Art. 14(e)'],
+  why:'Other documents may describe the goods in general terms (Art. 14(e)), so the B/L is fine. The invoice may not: it drops "commercial", "stainless steel", "Model VC-60" and the order reference, so it does not correspond with 45A.',
+  tip:'When a question asks whether a general description is acceptable, first ask: on which document?'},
+ {id:'i8',title:'"Reconditioned"',brief:'One extra adjective has crept into the line item.',
+  lc:[C20,C45],
+  doc:INV({rows:[['400 units','Reconditioned commercial convection ovens, stainless steel, Model VC-60','EUR 780.00','EUR 312,000.00']]}),
+  pres:'Everything else agrees with the credit.',
+  ans:'D',g:'g-category',refs:['ISBP C5'],
+  why:'Additional data is allowed only if it does not suggest a different nature, classification or category of goods. "Reconditioned" ovens are not the new ovens the credit describes.',
+  tip:'Ask: would a buyer who ordered the 45A goods be getting something different? Watch "used", "refurbished", "imitation", "-look", "type".'},
+ {id:'i9',title:'Serial numbers and colour',brief:'The invoice adds identifying details the credit does not mention.',
+  lc:[C20,C45],
+  doc:INV({rows:[['400 units','Commercial convection ovens, stainless steel, Model VC-60<br><span style="font-size:13px">Serial nos. VC60-2604-001 to 400 · Colour: brushed steel · HS code 8419.81</span>','EUR 780.00','EUR 312,000.00']]}),
+  pres:'Packing list and B/L agree with the invoice totals.',
+  ans:'C',g:null,refs:['ISBP C5','ISBP C3'],
+  why:'Serial numbers, colour and an HS code only identify the goods more precisely. They do not change their nature or category, so the extra data is acceptable.',
+  tip:'Extra description of the goods is fine. Extra goods are not (C12).'},
+ {id:'i10',title:'The wrong purchase order',brief:'The order reference on the invoice is one digit off from the credit.',
+  lc:[C20,C45],
+  doc:INV({order:'DH/PO/2026/071 dtd 12 Jan 2026'}),
+  pres:'Description, price and trade term otherwise agree with 45A.',
+  ans:'D',g:'g-order',refs:['ISBP C3','ISBP A23'],
+  why:'An order or contract number stated in 45A is part of the goods description. A different order number identifies a different contract, so the description does not correspond. This is not a harmless typing error under A23, because it changes the reference.',
+  tip:'Order date and order number both count. Check them like a model number.'}
+]},
+{id:'s3',name:'Set 3',topic:'Price, deductions, trade terms and charges',paras:'C6–C9 · UCP Art. 18(b)',grounds:['g-overamount','g-deduction','g-sourceadd','g-source','g-unitprice','g-charges'],cases:[
+ {id:'i11',title:'Where is the advance payment?',brief:'The beneficiary draws the correct net amount but leaves the deduction off the invoice.',
+  lc:[C20,C32,C45,C47],
+  doc:INV({tail:[['<b>Total value</b>','<b>EUR 312,000.00</b>']]}),
+  pres:'Draft drawn for EUR 280,800.00 (the value less 10%).',
+  ans:'D',g:'g-deduction',refs:['ISBP C6(d)'],
+  why:'Field 47A requires the invoice to show the 10% advance-payment deduction. The invoice must show it, even though the draft claims the right net amount.',
+  tip:'The requirement is about what the invoice shows, not only what is drawn.'},
+ {id:'i12',title:'CIF, but which Incoterms?',brief:'The delivery terms drop the source of the trade term.',
+  lc:[C20,C45,C47],
+  doc:INV({terms:'CIF Khalifa Port'}),
+  pres:'All other data as in the credit.',
+  ans:'D',g:'g-source',refs:['ISBP C8'],
+  why:'When the credit states the source of the trade term ("Incoterms 2020"), the invoice must show the same source. "CIF Khalifa Port" or "CIF Khalifa Port Incoterms" is not enough.',
+  tip:'Check three words: the term, the named place and the source.'},
+ {id:'i13',title:'A source the credit did not mention',brief:'This credit states the trade term without a source. The invoice adds one.',
+  lc:[F(':20:','Credit number','GRB/LC/26/1210'),F(':45A:','Goods','400 UNITS COMMERCIAL CONVECTION OVENS,\nSTAINLESS STEEL, MODEL VC-60,\nAT EUR 780.00 PER UNIT,\nCIF KHALIFA PORT'),F(':32B:','Amount','EUR312000,00')],
+  doc:INV({lc:'GRB/LC/26/1210',order:'',tail:[['<b>Total value</b>','<b>EUR 312,000.00</b>']]}),
+  pres:'No deduction is required under this credit.',
+  ans:'C',g:null,refs:['ISBP C8'],
+  why:'Where the credit gives the trade term without a source, the invoice may add one, such as "Incoterms 2020". Adding a source is not a conflict.',
+  tip:'The rule only runs one way: if the credit has the source, the invoice needs it; if the credit lacks it, the invoice may add it.'},
+ {id:'i14',title:'Freight on top of CIF',brief:'The invoice shows the CIF value, then adds freight and a documentation fee.',
+  lc:[C20,C32,C45,C47],
+  doc:INV({tail:[['Ocean freight','EUR 9,400.00'],['Bank and documentation charges','EUR 150.00'],['Total','EUR 321,550.00'],['Less 10% advance payment received','EUR 32,155.00'],['<b>Amount due</b>','<b>EUR 289,395.00</b>']]}),
+  pres:'Draft drawn for EUR 289,395.00.',
+  ans:'D',g:'g-charges',refs:['ISBP C9','ISBP C6'],
+  why:'Under CIF, freight and insurance are already part of the price. Costs such as freight and documentation must sit within the value shown against the trade term, not on top of it. The amount due also exceeds the credit amount.',
+  tip:'A breakdown that adds up to the CIF value (FOB + freight + insurance = CIF) is generally accepted. A charge billed in addition to the CIF value is not.'},
+ {id:'i15',title:'Gross value above the credit amount',brief:'The goods are worth more than the credit amount. The invoice deducts the advance and claims the balance.',
+  lc:[C20,C32,C45,C47],
+  doc:INV({}),
+  pres:'Draft drawn for EUR 280,800.00. Packing list and B/L show 400 cartons, 38,400 kg gross.',
+  ans:'C',g:null,refs:['ISBP C6','ISBP C7','UCP Art. 18(b)'],
+  why:'Unit price as stated (C6(b)), currency EUR (C6(c)), required deduction shown (C6(d)), trade term with source (C8). The gross value of EUR 312,000 exceeds field 32B, but the amount claimed, EUR 280,800, does not.',
+  tip:'"The invoice total can never exceed the credit amount" is a trap. Deductions (C7) and Art. 18(b) both allow it, provided the bank does not honour more than the credit.'}
+]},
+{id:'s4',name:'Set 4',topic:'Quantity, tolerance, extra goods and instalments',paras:'C11–C15 · UCP Art. 30–32',grounds:['g-over','g-notcalled','g-partial','g-units','g-conflict','g-instal'],cases:[
+ {id:'i16',title:'Free spare gaskets',brief:'The beneficiary adds a goodwill gesture to the invoice at no charge.',
+  lc:[C20,C45,C47],
+  doc:INV({rows:[['400 units',OVEN,'EUR 780.00','EUR 312,000.00'],['10 pcs','Spare door gaskets','—','FREE OF CHARGE']]}),
+  pres:'The credit does not mention spare parts.',
+  ans:'D',g:'g-notcalled',refs:['ISBP C12(b)'],
+  why:'An invoice must not show goods, services or performance not called for by the credit, even when stated to be free of charge. Extra goods can cause customs and licensing problems for the applicant.',
+  tip:'If the parties want free items shipped, 45A should say so, e.g. "plus 10 spare door gaskets free of charge".'},
+ {id:'i17',title:'Bulk urea, 5% more',brief:'A bulk fertiliser credit. The beneficiary loads a little more than the stated quantity.',
+  lc:[F(':20:','Credit number','GRB/LC/26/1302'),F(':32B:','Amount','USD2152500,00'),F(':43P:','Partial shipments','ALLOWED'),F(':45A:','Goods','5,000 MT UREA 46% N, IN BULK,\nAT USD 410.00 PER MT, CFR JEBEL ALI\nINCOTERMS 2020')],
+  doc:INV({seller:'ADRIA AGRO TRADING S.R.L.',addr:'Via Marittima 2, Ravenna, Italy',no:'AAT/26/0088',lc:'GRB/LC/26/1302',order:'',rows:[['5,240 MT','Urea 46% N, in bulk','USD 410.00','USD 2,148,400.00']],terms:'CFR Jebel Ali Incoterms 2020',tail:[['<b>Total</b>','<b>USD 2,148,400.00</b>']],packing:'In bulk · 5,240 MT'}),
+  pres:'B/L and weight certificate show 5,240 MT. Beneficiary in this credit: Adria Agro Trading S.r.l.',
+  ans:'C',g:null,refs:['ISBP C13','UCP Art. 30(b)'],
+  why:'For bulk goods with no "about" and no fixed quantity, ±5% applies: 4,750 to 5,250 MT. 5,240 MT is within range, and USD 2,148,400 does not exceed the credit amount of USD 2,152,500.',
+  tip:'Two checks every time: quantity within ±5%, and amount not above the credit amount.'},
+ {id:'i18',title:'60 more cartons',brief:'A canned-food credit stated in cartons. The beneficiary ships 3% more, within the credit amount.',
+  lc:[F(':20:','Credit number','GRB/LC/26/1318'),F(':32B:','Amount','EUR98000,00'),F(':45A:','Goods','2,000 CARTONS CANNED TUNA IN OLIVE OIL,\n48 X 160 G PER CARTON, FOB GENOA\nINCOTERMS 2020')],
+  doc:INV({seller:'MARE NOSTRO CONSERVE S.P.A.',addr:'Via del Porto 11, Genoa, Italy',no:'MNC/26/301',lc:'GRB/LC/26/1318',order:'',rows:[['2,060 cartons','Canned tuna in olive oil, 48 x 160 g per carton','EUR 47.50','EUR 97,850.00']],terms:'FOB Genoa Incoterms 2020',tail:[['<b>Total</b>','<b>EUR 97,850.00</b>']],packing:'2,060 cartons'}),
+  pres:'Packing list and B/L show 2,060 cartons.',
+  ans:'D',g:'g-units',refs:['ISBP C13(b)','ISBP C12(a)','UCP Art. 30(b)'],
+  why:'The ±5% quantity tolerance does not apply when the quantity is stated in packing units or individual items. 2,000 cartons means 2,000 cartons; the extra 60 are an over-shipment, even though the amount is within the credit.',
+  tip:'Before using 5%, ask: is it units, items or packages? Is the quantity fixed? Does the credit say "about" (then 10%)?'},
+ {id:'i19',title:'Two different gross weights',brief:'The invoice shows a gross weight that the transport document does not.',
+  lc:[C20,C45,C47],
+  doc:INV({packing:'400 cartons · Gross / net weight: <b>38,900 kg</b> / 34,000 kg'}),
+  pres:'Packing list and bill of lading both show 400 cartons, gross weight 38,400 kg.',
+  ans:'D',g:'g-conflict',refs:['ISBP C11','UCP Art. 14(d)'],
+  why:'Totals of quantity, weight or measurement on the invoice must not conflict with the same data in other documents. 38,900 kg against 38,400 kg is a conflict of like-for-like data.',
+  tip:'Compare like with like. Gross weight on one document and net weight on another is not a conflict.'},
+ {id:'i20',title:'The missed April shipment',brief:'A shipment schedule with latest dates. Nothing was shipped in April. The May quantity is shipped on time.',
+  lc:[C20,F(':43P:','Partial shipments','ALLOWED'),C45,F(':47A:','Additional conditions','GOODS TO BE SHIPPED:\n150 UNITS NOT LATER THAN 31 MARCH 2026\n150 UNITS NOT LATER THAN 30 APRIL 2026\n100 UNITS NOT LATER THAN 31 MAY 2026\n+ INVOICE MUST SHOW 10 PCT ADVANCE DEDUCTION')],
+  doc:INV({no:'VC/EX/26/0530',date:'14 May 2026',rows:[['100 units',OVEN+'<br><span style="font-size:13px">Credit covers 400 units; this shipment: 100 units</span>','EUR 780.00','EUR 78,000.00']],tail:[['Less 10% advance payment received','EUR 7,800.00'],['<b>Amount due under the credit</b>','<b>EUR 70,200.00</b>']],packing:'100 cartons · Gross / net weight: 9,600 kg / 8,500 kg'}),
+  pres:'150 units shipped 18 MAR 2026 and paid. No April shipment. 100 units shipped 12 MAY 2026, presented 15 MAY 2026.',
+  ans:'C',g:null,refs:['ISBP C15(b)','ISBP C4','UCP Art. 32'],
+  why:'A schedule of latest dates only ("not later than") is not an instalment schedule, so Art. 32 does not apply and the credit did not cease when April was missed. The May shipment of 100 units by 31 May complies, and the invoice repeats the full description and shows what was shipped (C4).',
+  tip:'Given periods ("in April", "between 1 and 30 April") = Art. 32 instalments; a missed one stops the credit. Latest dates = no Art. 32.'}
+]}
+];
+const CASES=SETS.flatMap(s=>s.cases.map(c=>Object.assign(c,{set:s.id})));
+
+/* ---------------- DATA: flashcards ---------------- */
+const CARDS=[
+ {id:'f1',p:'C1',t:'Title of the invoice',q:'"Invoice" or "commercial invoice": what satisfies each?',a:['"Invoice": any type (commercial, tax, customs, final, consular).','Never provisional or pro-forma, unless the credit calls for them.','"Commercial invoice": a document titled "invoice" is enough, even with a tax statement.','Content counts more than title (A39).']},
+ {id:'f2',p:'C2 · Art. 18(a), 14(j)',t:'Issuer, applicant, address',q:'Who issues it, to whom, and where?',a:['Issued by the beneficiary (or second beneficiary after transfer).','Made out in the name of the applicant; any box will do (A17(b)).','Address may differ from field 59 but must be in the same country.','New name only with "formerly known as" the credit name; no amendment needed.']},
+ {id:'f3',p:'C3 · Art. 18(c)',t:'Correspond, not mirror',q:'How closely must the description follow 45A?',a:['It must correspond; no word-for-word copy needed.','It may be spread across the invoice and read together.','No general terms: the invoice is the one document that cannot shorten the description.','Order and contract references in 45A are part of the description.']},
+ {id:'f4',p:'C4',t:'What was actually shipped',q:'Partial shipment: what does the invoice show?',a:['The goods actually shipped, delivered or provided.','It may repeat the full credit description, then state what was shipped.','If several types are listed and one is shipped, show that one (or the list plus what was shipped).','If 43P prohibits partials, an invoice for less is discrepant, subject to C13–C14.']},
+ {id:'f5',p:'C5',t:'Additional data',q:'When does extra detail become a discrepancy?',a:['Serial numbers, colours, HS codes, batch numbers: fine.','Not fine if it suggests a different nature, classification or category.','Trap words: used, second-hand, reconditioned, refurbished, imitation, replica, -look, type.']},
+ {id:'f6',p:'C6–C7 · Art. 18(b)',t:'Value, unit price, currency, deductions',q:'Which money items must match?',a:['Value of goods shipped; unit price as stated in the credit; credit currency.','A deduction required by the credit must be shown (C6(d)).','Other deductions (advance, discount) may be shown even if the credit is silent (C7).','Gross may exceed the credit amount if the amount claimed does not.']},
+ {id:'f7',p:'C8',t:'Trade term and source',q:'CIF, the named place and "Incoterms 2020"',a:['If 45A states a trade term, the invoice shows it.','Credit states a source → the invoice shows the same source.','Credit states no source → the invoice may add one.','"CIF Khalifa Port" fails when the credit says "… Incoterms 2020".']},
+ {id:'f8',p:'C9–C10',t:'Charges, signature and date',q:'Freight on top? Signed? Dated?',a:['Freight, insurance and documentation costs sit within the trade-term value.','A breakdown that adds up to the CIF value is generally accepted; extra charges on top are not.','An invoice need not be signed or dated unless the credit says so.','A required certification on the invoice needs a signature (A3–A5).']},
+ {id:'f9',p:'C11–C12',t:'Totals and goods not called for',q:'What must agree, and what must not appear?',a:['Totals of quantity, weight and measurement must not conflict with other documents.','No over-shipment beyond the Art. 30(b) tolerance.','No goods, services or performance not called for, even free of charge.','Samples, spares and advertising material count as goods not called for.']},
+ {id:'f10',p:'C13 · Art. 30(a)–(b)',t:'Quantity tolerance',q:'When does ±5% apply?',a:['"About" or "approximately" → ±10% on that item.','Bulk quantity, not fixed → ±5%, amount not exceeded.','Units, items, packing units, or a fixed quantity → no tolerance.','The credit amount always caps the claim.']},
+ {id:'f11',p:'C14 · Art. 30(c)',t:'Up to 5% less on amount',q:'When does a smaller invoice still count as full shipment?',a:['No quantity stated, partials prohibited: up to 5% less than the credit amount = full shipment (C14).','Art. 30(c): up to 5% less if the full quantity is shipped and the unit price is not reduced.','Not where the credit states its own tolerance or uses "about".','USD 500,000 credit → USD 475,000 is the lowest full-shipment invoice.']},
+ {id:'f12',p:'C15 · Art. 32',t:'Instalments',q:'Given periods or latest dates?',a:['Given periods with start and end dates ("in March", "between 1 and 31 March") = instalment schedule.','Missed instalment: credit ceases for that and every later instalment (Art. 32).','Latest dates only ("by 31 March") = not an instalment schedule; Art. 32 does not apply.','Partials allowed: any number of shipments within each period or by each date.']}
+];
+
+/* ---------------- DATA: true / false ---------------- */
+const TF=[
+ {id:'t1',s:'A credit that calls for a "commercial invoice" is satisfied by a document titled simply "Invoice".',a:true,r:'ISBP C1(b)',x:'The word "commercial" need not appear, even if the invoice also says it is issued for tax purposes.'},
+ {id:'t2',s:'A pro-forma invoice satisfies a credit that calls for "invoice", because it is a type of invoice.',a:false,r:'ISBP C1(a)',x:'Provisional and pro-forma invoices are excluded unless the credit calls for them.'},
+ {id:'t3',s:'The beneficiary\'s address on the invoice must be exactly the address in field 59.',a:false,r:'UCP Art. 14(j), ISBP C2',x:'It may differ, but it must be in the same country as the address stated in the credit.'},
+ {id:'t4',s:'Like the bill of lading, the invoice may describe the goods in general terms not conflicting with the credit.',a:false,r:'UCP Art. 14(e), 18(c), ISBP C3',x:'Only documents other than the invoice may use general terms. The invoice description must correspond with the credit.'},
+ {id:'t5',s:'An invoice that adds serial numbers and a colour to the 45A description is discrepant.',a:false,r:'ISBP C5',x:'Extra identifying data is fine. It becomes a discrepancy only if it suggests a different nature, classification or category of goods.'},
+ {id:'t6',s:'An invoice may show a deduction for an advance payment even if the credit does not mention one.',a:true,r:'ISBP C7',x:'Deductions for advance payment, discount and the like may appear even when the credit is silent.'},
+ {id:'t7',s:'If 45A says "CFR Mombasa Incoterms 2020", an invoice showing "CFR Mombasa" complies.',a:false,r:'ISBP C8',x:'When the credit states the source, the invoice must show the same source.'},
+ {id:'t8',s:'If 45A says "FOB Chattogram", the invoice may show "FOB Chattogram Incoterms 2020".',a:true,r:'ISBP C8',x:'Where the credit states no source, the invoice may add one.'},
+ {id:'t9',s:'Under a CIF credit, the invoice may add the insurance premium as a separate charge on top of the CIF value.',a:false,r:'ISBP C9',x:'Insurance and freight are part of the CIF price; such costs must be within the value shown against the trade term.'},
+ {id:'t10',s:'Free samples shown on the invoice are acceptable because they do not change the amount claimed.',a:false,r:'ISBP C12(b)',x:'Goods not called for are not permitted, even when stated to be free of charge.'},
+ {id:'t11',s:'A credit for 10,000 MT of wheat (no "about") allows an invoice for 10,450 MT if the amount stays within the credit.',a:true,r:'ISBP C13, UCP Art. 30(b)',x:'Bulk quantity: ±5% gives up to 10,500 MT, provided the amount claimed does not exceed the credit amount.'},
+ {id:'t12',s:'A credit for "2,000 cartons" allows 2,060 cartons under the 5% quantity tolerance.',a:false,r:'ISBP C13(b)',x:'The ±5% tolerance does not apply to quantities stated in packing units or individual items.'},
+ {id:'t13',s:'"About" before the quantity in a credit allows a tolerance of 10% more or less on that quantity.',a:true,r:'UCP Art. 30(a)',x:'"About" or "approximately" gives ±10% on the quantity, amount or unit price it qualifies.'},
+ {id:'t14',s:'For a USD 500,000 credit with no quantity stated and partial shipments prohibited, an invoice for USD 470,000 counts as a full shipment.',a:false,r:'ISBP C14',x:'Up to 5% less is allowed: the lowest full-shipment invoice is USD 475,000.'},
+ {id:'t15',s:'"150 units by 31 March, 150 units by 30 April" is an instalment schedule under UCP 600 Article 32.',a:false,r:'ISBP C15(b)',x:'Latest dates only are not an instalment schedule. Art. 32 needs given periods with a start and an end date.'}
+];
+
+/* ---------------- STATE ---------------- */
+const KEY='isbp821_g03_invoice_v1';
+const GOAL=10;
+const blank=()=>({v:1,xp:0,cases:{},draft:{},cards:{},tf:{},tfStreak:0,tfBest:0,days:{},bonus:{},view:'sim',set:'s1',idx:0,flipped:{},cf:'all'});
+let S=blank();
+try{const raw=localStorage.getItem(KEY);if(raw){const p=JSON.parse(raw);if(p&&p.v===1)S=Object.assign(blank(),p);}}catch(e){}
+if(window.claude?.hot?.data?.v===1)S=Object.assign(blank(),window.claude.hot.data);
+window.claude?.hot?.snapshot?.(()=>S);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const dkey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>dkey(new Date());
+function streak(){let d=new Date();if(!S.days[dkey(d)])d.setDate(d.getDate()-1);let n=0;while(S.days[dkey(d)]){n++;d.setDate(d.getDate()-1)}return n}
+function activity(){const t=today();const before=S.days[t]||0;S.days[t]=before+1;if(before+1===GOAL)toast('Daily goal reached. Streak: '+streak()+' day'+(streak()===1?'':'s'))}
+const RANKS=[[0,'Trainee'],[150,'Junior checker'],[400,'Document checker'],[700,'Senior checker'],[1000,'CDCS ready']];
+const rank=x=>RANKS.filter(r=>x>=r[0]).pop()[1];
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2400)}
+
+/* ---------------- HEADER ---------------- */
+function header(){
+ $('sXp').textContent=S.xp+' XP';$('sRank').textContent=rank(S.xp);
+ const st=streak();$('sStreak').textContent=st+(st===1?' day':' days');
+ let w='';for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=dkey(d);w+=`<i class="${S.days[k]?'on':''} ${i===0?'today':''}" title="${k}"></i>`}
+ $('sWeek').innerHTML=w;
+ const g=Math.min(S.days[today()]||0,GOAL);$('sGoal').textContent=g+' / '+GOAL;$('sGoalBar').style.width=(g/GOAL*100)+'%';
+ const done=Object.keys(S.cases).length,cards=Object.values(S.cards).filter(Boolean).length,tf=Object.keys(S.tf).length;
+ const right=CASES.filter(c=>S.cases[c.id]?.correct).length+cards+TF.filter(q=>S.tf[q.id]===q.a).length;
+ $('sMastery').textContent=Math.round(right/(CASES.length+CARDS.length+TF.length)*100)+'%';
+ $('nSim').textContent=done+'/'+CASES.length;$('nCards').textContent=cards+'/'+CARDS.length;$('nTf').textContent=tf+'/'+TF.length;
+}
+
+/* ---------------- VIEWS ---------------- */
+function show(v){S.view=v;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));
+ ['sim','cards','tf','rep'].forEach(k=>$('v-'+k).hidden=k!==v);
+ if(v==='cards')renderCards();if(v==='tf')renderTF();if(v==='rep')renderRep();save()}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.v)));
+
+/* ---------------- SIMULATOR ---------------- */
+const curSet=()=>SETS.find(s=>s.id===S.set)||SETS[0];
+const curCase=()=>curSet().cases[S.idx]||curSet().cases[0];
+function renderSets(){$('sets').innerHTML=SETS.map(s=>{const d=s.cases.filter(c=>S.cases[c.id]).length,r=s.cases.filter(c=>S.cases[c.id]?.correct).length;
+ return `<button class="setb" data-s="${s.id}" aria-pressed="${s.id===S.set}"><b>${s.name}: ${s.topic}</b><span>${s.paras} · ${r}/${s.cases.length} correct${S.bonus[s.id]?' · clean set':''}</span><div class="bar"><i style="width:${d/s.cases.length*100}%"></i></div></button>`}).join('');
+ document.querySelectorAll('.setb').forEach(b=>b.addEventListener('click',()=>{S.set=b.dataset.s;S.idx=0;renderSim();save()}))}
+function renderSim(){
+ renderSets();const s=curSet(),c=curCase();
+ $('cTitle').textContent=`Case ${S.idx+1} of ${s.cases.length}: ${c.title}`;
+ $('dots').innerHTML=s.cases.map((x,i)=>{const r=S.cases[x.id];return `<button class="${i===S.idx?'cur':''} ${r?(r.correct?'ok':'no'):''}" data-i="${i}" aria-label="Case ${i+1}${r?(r.correct?', correct':', missed'):''}">${i+1}</button>`}).join('');
+ document.querySelectorAll('#dots button').forEach(b=>b.addEventListener('click',()=>{S.idx=+b.dataset.i;renderSim();save()}));
+ $('cBrief').textContent=c.brief;
+ const lb=s.labels||['Compliant: honour','Discrepant: refuse'];$('bC').textContent=lb[0];$('bD').textContent=lb[1];
+ $('gLab').textContent=s.glabel||'Ground for refusal (UCP 600 Article 16 notice)';
+ $('gSel').innerHTML='<option value="">Select from '+s.grounds.length+' options…</option>'+s.grounds.map(id=>`<option value="${id}">${GLABEL[id]}</option>`).join('');
+ $('cLc').innerHTML=c.lc.map(f=>`<div class="fld"><span class="t">${f.t}</span><span><span class="n">${f.n}</span><span class="v">${f.v}</span></span></div>`).join('');
+ $('cDoc').innerHTML=c.doc;$('cPres').textContent=c.pres;
+ const dr=S.draft[c.id]||{};
+ $('bC').setAttribute('aria-pressed',dr.choice==='C');$('bD').setAttribute('aria-pressed',dr.choice==='D');
+ $('gWrap').hidden=dr.choice!=='D';$('gSel').value=dr.g||'';
+ updSubmit();
+ const r=S.cases[c.id];$('hint').textContent=r?'Already scored. You can try again for practice; XP is not added twice.':'First attempt earns XP: 20 for the right decision, 10 more for the right ground.';
+ $('fb').innerHTML=dr.shown?feedback(c,dr):'';
+ bindNext();
+}
+function updSubmit(){const c=curCase(),dr=S.draft[c.id]||{};$('bSubmit').disabled=!(dr.choice==='C'||(dr.choice==='D'&&dr.g))}
+function setChoice(v){const c=curCase();S.draft[c.id]=Object.assign({},S.draft[c.id],{choice:v,shown:false});if(v==='C')S.draft[c.id].g='';renderSim();save()}
+$('bC').addEventListener('click',()=>setChoice('C'));$('bD').addEventListener('click',()=>setChoice('D'));
+$('gSel').addEventListener('change',e=>{const c=curCase();S.draft[c.id]=Object.assign({},S.draft[c.id],{g:e.target.value,shown:false});$('fb').innerHTML='';updSubmit();save()});
+$('bSubmit').addEventListener('click',()=>{
+ const c=curCase(),dr=S.draft[c.id];if(!dr)return;
+ const decOk=dr.choice===c.ans,gOk=c.ans==='D'?dr.g===c.g:true,correct=decOk&&gOk;
+ dr.shown=true;
+ if(!S.cases[c.id]){
+  const pts=(decOk?20:0)+(decOk&&c.ans==='D'&&gOk?10:0);
+  S.cases[c.id]={choice:dr.choice,g:dr.g||null,decOk,correct,pts,at:Date.now()};S.xp+=pts;activity();
+  const s=curSet();if(!S.bonus[s.id]&&s.cases.every(x=>S.cases[x.id]?.correct)){S.bonus[s.id]=true;S.xp+=50;toast(s.name+' cleared without a miss: +50 XP bonus')}
+  else toast(pts?'+'+pts+' XP':'No XP this time. Read the explanation below.');
+ }
+ header();renderSim();save();$('fb').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
+});
+function feedback(c,dr){
+ const decOk=dr.choice===c.ans,gOk=c.ans==='D'?dr.g===c.g:true,ok=decOk&&gOk;
+ let head,line='';const hd=curSet().handling;
+ if(hd){
+  if(ok)head=c.ans==='C'?'Correct: the bank handled it properly':'Correct: you spotted what is wrong';
+  else if(!decOk&&c.ans==='C'){head='Not quite: this treatment is correct';line=`<p>You challenged it on: <i>${GLABEL[dr.g]||'—'}</i>.</p>`}
+  else if(!decOk){head='Missed error';line=`<p>What is wrong: <b>${GLABEL[c.g]}</b></p>`}
+  else{head='Right call, wrong reason';line=`<p>You chose: <i>${GLABEL[dr.g]}</i>. What is actually wrong: <b>${GLABEL[c.g]}</b>.</p>`}
+ } else {
+ if(ok)head=c.ans==='C'?'Correct: the presentation complies':'Correct: discrepant, and the right ground';
+ else if(!decOk&&c.ans==='C'){head='False refusal: this presentation complies';line=`<p>You refused on: <i>${GLABEL[dr.g]||'—'}</i>. Refusing a compliant presentation exposes the bank to a wrongful dishonour.</p>`}
+ else if(!decOk){head='Missed discrepancy';line=`<p>The ground you should have raised: <b>${GLABEL[c.g]}</b></p>`}
+ else{head='Right decision, wrong ground';line=`<p>You chose: <i>${GLABEL[dr.g]}</i>. The ground that applies: <b>${GLABEL[c.g]}</b>. An Article 16 notice must state each discrepancy correctly.</p>`}
+ }
+ const last=S.idx===curSet().cases.length-1,si=SETS.indexOf(curSet());
+ const nextLbl=last?(si<SETS.length-1?'Go to '+SETS[si+1].name+' →':'See my progress →'):'Next case →';
+ return `<div class="fb ${ok?'ok':'no'}"><h3>${head}</h3>${line}<p>${c.why}</p><div>${c.refs.map(r=>`<span class="ref">${r}</span>`).join('')}</div><div class="tip"><b>Exam tip.</b> ${c.tip}</div><div class="go"><button class="btn" id="bNext">${nextLbl}</button><button class="btn ghost" id="bRetry">Try again</button></div></div>`;
+}
+function bindNext(){const n=$('bNext');if(!n)return;
+ n.addEventListener('click',()=>{const s=curSet(),si=SETS.indexOf(s);if(S.idx<s.cases.length-1)S.idx++;else if(si<SETS.length-1){S.set=SETS[si+1].id;S.idx=0}else{show('rep');return}renderSim();save();scrollTo({top:0,behavior:'smooth'})});
+ $('bRetry').addEventListener('click',()=>{const c=curCase();S.draft[c.id]={};renderSim();save()})}
+
+/* ---------------- FLASHCARDS ---------------- */
+function renderCards(){
+ document.querySelectorAll('#cf button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===S.cf));
+ const list=CARDS.filter(c=>S.cf==='all'||(S.cf==='done')===!!S.cards[c.id]);
+ $('cards').innerHTML=list.length?list.map(c=>{const back=S.flipped[c.id],l=!!S.cards[c.id];
+  return `<div class="card ${l?'learned':''}"><button class="face ${back?'back':'front'}" data-c="${c.id}" aria-label="${back?'Show question':'Show answer'} for ${c.t}">${back?`<small>${c.p} · key points</small><ul>${c.a.map(x=>`<li>${x}</li>`).join('')}</ul>`:`<small>${c.p}</small><h3>${c.t}</h3><p>${c.q}</p>`}</button>
+  <div class="foot"><label class="chk"><input type="checkbox" data-l="${c.id}" ${l?'checked':''}> I learned this</label><span class="hint">${back?'Tap card to turn back':'Tap card for answer'}</span></div></div>`}).join(''):`<p class="hint">${S.cf==='done'?'No cards marked as learned yet.':'Every card is learned. Well done.'}</p>`;
+ document.querySelectorAll('.face').forEach(b=>b.addEventListener('click',()=>{S.flipped[b.dataset.c]=!S.flipped[b.dataset.c];renderCards();save()}));
+ document.querySelectorAll('[data-l]').forEach(i=>i.addEventListener('change',()=>{const id=i.dataset.l;
+  if(i.checked){S.cards[id]=true;S.cardXp=S.cardXp||{};if(!S.cardXp[id]){S.cardXp[id]=1;S.xp+=10;activity();toast('+10 XP · card learned')}}else delete S.cards[id];
+  header();renderCards();save()}));
+}
+document.querySelectorAll('#cf button').forEach(b=>b.addEventListener('click',()=>{S.cf=b.dataset.f;renderCards();save()}));
+
+/* ---------------- TRUE / FALSE ---------------- */
+function renderTF(){
+ $('tfStreak').textContent=S.tfStreak;$('tfBest').textContent=S.tfBest;
+ $('tfList').innerHTML=TF.map((q,i)=>{const u=S.tf[q.id],done=u!==undefined,ok=u===q.a;
+  const cls=v=>!done?'':(v===q.a?'right':(v===u?'wrong':''));
+  return `<div class="tfq ${done?(ok?'ok':'no'):''}"><span class="num">${i+1}</span><div class="st">${q.s}</div>
+  <div class="tfb"><button data-q="${q.id}" data-a="1" class="${cls(true)}" ${done?'disabled':''}>True</button><button data-q="${q.id}" data-a="0" class="${cls(false)}" ${done?'disabled':''}>False</button></div>
+  ${done?`<div class="tfx"><b>${ok?'Correct.':'Not quite.'}</b> The statement is ${q.a?'TRUE':'FALSE'}. ${q.x} <span class="ref">${q.r}</span></div>`:''}</div>`}).join('')+
+  `<div class="go"><button class="btn ghost" id="bTfReset">Clear my answers and drill again</button><span class="hint">XP is only given the first time each statement is answered correctly.</span></div>`;
+ document.querySelectorAll('.tfb button').forEach(b=>b.addEventListener('click',()=>{
+  const q=TF.find(x=>x.id===b.dataset.q),v=b.dataset.a==='1';if(S.tf[q.id]!==undefined)return;
+  S.tf[q.id]=v;S.tfXp=S.tfXp||{};activity();
+  if(v===q.a){S.tfStreak++;S.tfBest=Math.max(S.tfBest,S.tfStreak);if(!S.tfXp[q.id]){S.tfXp[q.id]=1;S.xp+=15;toast('Correct · +15 XP · streak '+S.tfStreak)}else toast('Correct · streak '+S.tfStreak)}
+  else{S.tfStreak=0;toast('Not quite: read the explanation')}
+  header();renderTF();save()}));
+ $('bTfReset').addEventListener('click',()=>{S.tf={};S.tfStreak=0;header();renderTF();save()});
+}
+
+/* ---------------- REPORT ---------------- */
+function renderRep(){
+ const scored=CASES.filter(c=>S.cases[c.id]),right=scored.filter(c=>S.cases[c.id].correct).length;
+ const falseRef=scored.filter(c=>c.ans==='C'&&S.cases[c.id].choice==='D'&&!SETS.find(x=>x.id===c.set).handling).length;
+ const tfA=TF.filter(q=>S.tf[q.id]!==undefined),tfR=tfA.filter(q=>S.tf[q.id]===q.a).length;
+ const cards=Object.values(S.cards).filter(Boolean).length;
+ $('repTiles').innerHTML=`<div class="tile"><b>${scored.length?Math.round(right/scored.length*100):0}%</b><span>Case accuracy (first attempts, ${scored.length} of ${CASES.length} done)</span></div><div class="tile"><b>${falseRef}</b><span>False refusals of compliant presentations</span></div><div class="tile"><b>${streak()}</b><span>Day learning streak · ${S.xp} XP · ${rank(S.xp)}</span></div>`;
+ const rows=SETS.map(s=>{const n=s.cases.filter(c=>S.cases[c.id]?.correct).length;return [s.name+': '+s.topic,n,s.cases.length]});
+ rows.push(['Flashcards learned',cards,CARDS.length],['True or false correct',tfR,TF.length]);
+ $('repRows').innerHTML=rows.map(r=>`<div class="prow"><span>${r[0]}</span><div class="bar"><i style="width:${r[1]/r[2]*100}%"></i></div><em>${r[1]} / ${r[2]}</em></div>`).join('');
+ const miss=CASES.filter(c=>S.cases[c.id]&&!S.cases[c.id].correct).map(c=>{const s=SETS.find(x=>x.id===c.set);return `<div class="miss"><span><b>${s.name}, ${c.title}</b><br><span class="hint">${c.refs.join(' · ')}</span></span><button class="btn ghost" data-go="${c.id}">Review case</button></div>`});
+ const tfm=TF.filter(q=>S.tf[q.id]!==undefined&&S.tf[q.id]!==q.a).map(q=>`<div class="miss"><span>${q.s}<br><span class="hint">Answer: ${q.a?'True':'False'} · ${q.r}</span></span></div>`);
+ $('repMiss').innerHTML=(miss.concat(tfm).join(''))||'<p class="hint">No misses recorded yet. Cases and statements you get wrong will appear here for revision.</p>';
+ document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{const c=CASES.find(x=>x.id===b.dataset.go);S.set=c.set;S.idx=curSet().cases.indexOf(c);S.draft[c.id]={};show('sim');renderSim();scrollTo({top:0})}));
+}
+$('bCopy').addEventListener('click',async()=>{
+ const scored=CASES.filter(c=>S.cases[c.id]),right=scored.filter(c=>S.cases[c.id].correct).length;
+ const txt=`ISBP 821 Mini Guide 03 – Invoice\nXP: ${S.xp} (${rank(S.xp)}) · Streak: ${streak()} days\nCases: ${right}/${CASES.length} correct (${scored.length} attempted)\nFlashcards learned: ${Object.values(S.cards).filter(Boolean).length}/${CARDS.length}\nTrue/false correct: ${TF.filter(q=>S.tf[q.id]===q.a).length}/${TF.length}`;
+ try{await navigator.clipboard.writeText(txt);toast('Summary copied')}catch(e){toast('Copy was blocked by the browser')}
+});
+$('bReset').addEventListener('click',()=>{$('resetAsk').hidden=false});
+$('bResetNo').addEventListener('click',()=>{$('resetAsk').hidden=true});
+$('bResetYes').addEventListener('click',()=>{S=blank();save();$('resetAsk').hidden=true;header();renderSim();show('rep');toast('Progress cleared')});
+
+/* ---------------- BOOT ---------------- */
+header();renderSim();show(S.view||'sim');
+}
+</script>
+</body>
+</html>
