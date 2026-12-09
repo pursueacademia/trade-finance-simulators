@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ISBP 821 Guide 04 · Multimodal Transport Simulator</title>
+<meta name="claude:search" content="A gamified practice page for ISBP 821 multimodal transport documents (Mini Study Guide 04, paragraphs D1–D32). Learners examine fictional combined transport bills of lading against MT700 extracts, decide compliant or discrepant and pick the ground from a short list, flip flashcards on Article 19, signing, shipment dates, places, transhipment, clauses and costs, and answer a true/false drill. It tracks XP, a daily learning streak and progress, in navy and gold.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Lato:wght@400;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: a calm, exam-serious practice desk
+   IDEA a bank's document examination desk: MT700 on the left, the presented document on the right, a decision slip below
+   PICTURE the live case itself (credit terminal + paper document), large at the top of each view
+   COLOUR Pursue Academia guide covers: navy #1c3157 dominant, gold #c9962f accent, white paper; green/red only for verdicts
+   TYPE Lora (guide titles) + Lato (guide body) + JetBrains Mono for SWIFT fields
+   LAYOUT laptop: header band, tabs, two-column desk with decision slip under it; phone: stacked credit, document, decision */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1626);--ink:light-dark(#16233d,#e6ebf3);--soft:light-dark(#55627a,#a8b3c6);
+--navy:#1c3157;--navy2:light-dark(#243c69,#1a2a48);--gold:#c9962f;--goldInk:light-dark(#8a6418,#e0b45a);
+--line:light-dark(#d9dee7,#2a3854);--tint:light-dark(#f2f4f8,#152038);--paper:light-dark(#ffffff,#f4f1e8);--paperInk:#1b2436;
+--ok:light-dark(#1f7a4d,#4fc08a);--okBg:light-dark(#e7f5ee,#0f2e22);--bad:light-dark(#b3261e,#ff7b72);--badBg:light-dark(#fbeceb,#3a1513)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Lato,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lora,Georgia,serif;line-height:1.1;letter-spacing:-.01em;margin:0}
+button,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+header{background:var(--navy);color:#fff}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;padding-block:22px 18px}
+.kick{color:var(--gold);font-weight:700;font-size:14px}
+header h1{font-size:clamp(26px,3.4vw,38px);margin-top:4px}
+.sub{color:#c8d1e2;font-size:15px;margin-top:6px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:8px 12px;min-width:118px}
+.stat b{display:block;font-size:22px;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:#c8d1e2}
+.week{display:flex;gap:4px;margin-top:6px}
+.week i{width:14px;height:14px;border-radius:4px;background:rgba(255,255,255,.15);display:block}
+.week i.on{background:var(--gold)}
+.week i.today{outline:2px solid #fff;outline-offset:1px}
+.goal{height:6px;border-radius:3px;background:rgba(255,255,255,.15);margin-top:8px;overflow:hidden}
+.goal i{display:block;height:100%;background:var(--gold);width:0;transition:width .4s}
+a.promo{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;background:rgba(201,150,47,.14);border:1px solid rgba(201,150,47,.55);border-radius:12px;padding:10px 14px;margin-bottom:14px;color:#fff;text-decoration:none;font-size:15px}
+a.promo b{color:var(--gold)}
+a.promo span.cta{background:var(--gold);color:#16233d;font-weight:900;border-radius:999px;padding:6px 14px;white-space:nowrap}
+a.promo:hover span.cta{background:#e0b45a}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:14px}
+nav button{background:transparent;color:#dfe5f0;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:9px 16px;min-height:44px;font-weight:700;font-size:15px}
+nav button[aria-selected=true]{background:#fff;color:var(--navy);border-color:#fff}
+nav small{font-weight:400;opacity:.8;margin-left:6px}
+main{padding-block:24px 48px}
+.view[hidden]{display:none}
+.sets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.setb{text-align:left;background:var(--tint);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--ink);min-height:44px}
+.setb[aria-pressed=true]{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy);background:light-dark(#fff,#1c2a48)}
+.setb b{display:block;font-size:15px}
+.setb span{font-size:13px;color:var(--soft)}
+.bar{height:5px;border-radius:3px;background:var(--line);margin-top:7px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold)}
+.casehead{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+.casehead h2{font-size:clamp(22px,2.4vw,28px)}
+.dots{display:flex;gap:6px}
+.dots button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;font-size:14px}
+.dots button.cur{border:2px solid var(--navy);color:var(--navy)}
+:root[data-theme=dark] .dots button.cur{border-color:var(--gold);color:var(--gold)}
+.dots button.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.dots button.no{background:var(--bad);color:#fff;border-color:var(--bad)}
+.brief{color:var(--soft);margin:0 0 14px;max-width:75ch}
+.desk{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;align-items:stretch}
+.swift{background:#0f1b33;color:#dfe6f2;border-radius:14px;padding:16px;font:14px/1.5 'JetBrains Mono',monospace}
+.swift h3{font:700 13px Lato,sans-serif;color:var(--gold);margin-bottom:10px}
+.fld{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px solid rgba(255,255,255,.08)}
+.fld .t{color:var(--gold)}
+.fld .n{display:block;color:#93a3bf;font-size:12px;font-family:Lato,sans-serif}
+.fld .v{white-space:pre-wrap;overflow-wrap:anywhere}
+.paper{background:var(--paper);color:var(--paperInk);border:1px solid #cfd5df;border-radius:6px;padding:20px 22px;box-shadow:0 10px 24px -12px rgba(20,30,60,.35);position:relative}
+.paper .dt{font:700 13px Lato,sans-serif;color:#6b7487;margin-bottom:8px}
+.paper h4{font:700 18px Lora,serif;margin:0 0 4px;color:#1c3157}
+.paper .lh{font-weight:900;color:#1c3157;border-bottom:2px solid #1c3157;padding-bottom:6px;margin-bottom:10px}
+.paper p{margin:6px 0}
+.paper table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+.paper td,.paper th{border:1px solid #d5dae3;padding:5px 7px;text-align:left;vertical-align:top}
+.paper td.r{text-align:right;white-space:nowrap}
+.paper .mono{font-family:'JetBrains Mono',monospace;font-size:13px}
+.paper .sig{margin-top:12px;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between}
+.paper .scrawl{font:italic 600 20px Lora,serif;color:#24407a}
+.paper .stamp{display:inline-block;border:2px solid #9b2c2c;color:#9b2c2c;border-radius:8px;padding:3px 8px;font:700 12px Lato,sans-serif;transform:rotate(-4deg)}
+.paper .box{border:1px dashed #9aa4b5;border-radius:4px;padding:8px;min-height:44px;font-size:13px;color:#6b7487}
+.paper s{color:#9b2c2c}
+.paper .hand{font:italic 600 15px Lora,serif;color:#24407a}
+.pres{margin-top:10px;font-size:14px;background:var(--tint);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.slip{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--tint)}
+.slip h3{font-size:19px;margin-bottom:10px}
+.choice{display:flex;gap:10px;flex-wrap:wrap}
+.choice button{flex:1 1 200px;min-height:48px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:900;font-size:16px}
+.choice button[aria-pressed=true].c{border-color:var(--ok);background:var(--okBg);color:var(--ok)}
+.choice button[aria-pressed=true].d{border-color:var(--bad);background:var(--badBg);color:var(--bad)}
+label.lab{display:block;font-weight:700;margin:14px 0 6px}
+select{width:100%;font-size:16px;min-height:46px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.go{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{min-height:46px;padding:10px 20px;border-radius:10px;border:0;background:var(--navy);color:#fff;font-weight:900}
+:root[data-theme=dark] .btn{background:var(--gold);color:#16233d}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.hint{font-size:14px;color:var(--soft)}
+.fb{margin-top:16px;border-radius:14px;padding:16px 18px;border:1px solid}
+.fb.ok{background:var(--okBg);border-color:var(--ok)}
+.fb.no{background:var(--badBg);border-color:var(--bad)}
+.fb h3{font-size:20px;margin-bottom:6px}
+.fb.ok h3{color:var(--ok)}.fb.no h3{color:var(--bad)}
+.fb p{margin:6px 0}
+.ref{display:inline-block;font-size:13px;font-weight:700;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:2px 10px;margin:4px 6px 0 0}
+.tip{margin-top:8px;padding:8px 12px;border-left:3px solid var(--gold);background:var(--bg);border-radius:0 8px 8px 0;font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+.card .face{padding:16px;flex:1;min-height:190px;cursor:pointer;border:0;background:transparent;text-align:left;color:var(--ink);display:block;width:100%}
+.card .front{background:var(--navy);color:#fff}
+.card .face small{display:block;font-weight:700;font-size:13px;color:var(--gold)}
+.card .front h3{font-size:21px;margin:6px 0 8px;color:#fff}
+.card .front p{margin:0;color:#d4dbe8;font-size:15px}
+.card .back ul{margin:6px 0 0;padding-left:18px;font-size:15px}
+.card .back li{margin:3px 0}
+.card .foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;border-top:1px solid var(--line);font-size:14px}
+.card.learned{border-color:var(--ok)}
+.chk{display:flex;align-items:center;gap:8px;font-weight:700;min-height:44px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--ok)}
+.flip{background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;color:var(--ink);min-height:36px}
+.cfilter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.cfilter button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 14px;min-height:40px;font-weight:700}
+.cfilter button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tfhead{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:14px}
+.tfq{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px}
+.tfq .num{font:700 20px Lora,serif;color:var(--goldInk);grid-row:span 3}
+.tfq .st{font-size:17px;font-weight:700}
+.tfb{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.tfb button{min-width:110px;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:900}
+.tfb button.right{border-color:var(--ok);background:var(--okBg);color:var(--ok)}
+.tfb button.wrong{border-color:var(--bad);background:var(--badBg);color:var(--bad)}
+.tfx{font-size:15px;margin-top:8px}
+.tfq.ok{border-color:var(--ok)}.tfq.no{border-color:var(--bad)}
+.rep{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.tile{border:1px solid var(--line);border-radius:14px;padding:16px}
+.tile b{display:block;font:700 clamp(28px,3.4vw,40px) Lora,serif;color:var(--navy);font-variant-numeric:tabular-nums}
+:root[data-theme=dark] .tile b{color:var(--gold)}
+.tile span{color:var(--soft);font-size:15px}
+.rows{display:grid;gap:10px;margin-bottom:22px}
+.prow{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) auto;gap:12px;align-items:center}
+.prow .bar{height:10px;margin:0}
+.prow em{font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+.miss{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.reset{margin-top:26px;border-top:1px solid var(--line);padding-top:18px}
+.confirm[hidden]{display:none}
+.confirm{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;margin-left:8px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(calc(100% + 40px));visibility:hidden;background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;transition:transform .3s;z-index:9;box-shadow:0 8px 20px rgba(0,0,0,.25);max-width:92vw}
+.toast.show{transform:translateX(-50%) translateY(0);visibility:visible}
+footer{border-top:1px solid var(--line);padding-block:18px 28px;font-size:14px;color:var(--soft)}
+@media(max-width:900px){.sets{grid-template-columns:repeat(2,minmax(0,1fr))}.desk{grid-template-columns:minmax(0,1fr)}.top{grid-template-columns:minmax(0,1fr)}.stats{justify-content:flex-start}}
+@media(max-width:600px){.stat{min-width:0;flex:1 1 40%}.rep{grid-template-columns:minmax(0,1fr)}.prow{grid-template-columns:minmax(0,1fr) auto}.prow .bar{grid-column:1/-1;grid-row:2}.paper{padding:16px}.paper table{font-size:13px}.paper{overflow-x:auto}.paper td.r{white-space:normal}.paper td,.paper th{padding:4px 5px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="kick">ISBP 821 Mini Study Guide No. 04 · Pursue Academia</div>
+        <h1>Multimodal transport desk</h1>
+        <div class="sub">Article 19, signatures, dates, places, clauses and costs · D1–D32 · examine, decide, revise</div>
+      </div>
+      <div class="stats" aria-live="polite">
+        <div class="stat"><b id="sXp">0</b><span id="sRank">Trainee</span></div>
+        <div class="stat"><b id="sStreak">0 days</b><span>Learning streak</span><div class="week" id="sWeek"></div></div>
+        <div class="stat"><b id="sGoal">0 / 10</b><span>Today's goal</span><div class="goal"><i id="sGoalBar"></i></div></div>
+        <div class="stat"><b id="sMastery">0%</b><span>Guide mastery</span></div>
+      </div>
+    </div>
+    <a class="promo" href="https://nas.com/pursue/challenges/get-ready-for-cdcs-in-100-days/home" target="_blank" rel="noopener"><span>Get more practical guides and simulation exercises from <b>Get Ready for CDCS in 100 Days</b>, the Pursue Academia study roadmap.</span><span class="cta">Join the 100-day challenge →</span></a>
+    <nav role="tablist" aria-label="Sections">
+      <button role="tab" id="tab-sim" data-v="sim">Examination simulator<small id="nSim">0/20</small></button>
+      <button role="tab" id="tab-cards" data-v="cards">Flashcards<small id="nCards">0/12</small></button>
+      <button role="tab" id="tab-tf" data-v="tf">True or false<small id="nTf">0/15</small></button>
+      <button role="tab" id="tab-rep" data-v="rep">My progress</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="view" id="v-sim" aria-labelledby="tab-sim">
+    <div class="sets" id="sets"></div>
+    <div class="casehead"><h2 id="cTitle"></h2><div class="dots" id="dots"></div></div>
+    <p class="brief" id="cBrief"></p>
+    <div class="desk">
+      <div class="swift"><h3>MT700 extract · fictional credit</h3><div id="cLc"></div></div>
+      <div><div class="paper" id="cDoc"></div><div class="pres" id="cPres"></div></div>
+    </div>
+    <div class="slip" id="slip">
+      <h3>Your examination decision</h3>
+      <div class="choice">
+        <button class="c" id="bC" aria-pressed="false">Compliant: honour</button>
+        <button class="d" id="bD" aria-pressed="false">Discrepant: refuse</button>
+      </div>
+      <div id="gWrap" hidden>
+        <label class="lab" for="gSel" id="gLab">Ground for refusal (UCP 600 Article 16 notice)</label>
+        <select id="gSel"></select>
+      </div>
+      <div class="go">
+        <button class="btn" id="bSubmit" disabled>Submit decision</button>
+        <span class="hint" id="hint">First attempt earns XP: 20 for the right decision, 10 more for the right ground.</span>
+      </div>
+    </div>
+    <div id="fb"></div>
+  </section>
+
+  <section class="view" id="v-cards" aria-labelledby="tab-cards" hidden>
+    <div class="cfilter" id="cf">
+      <button data-f="all" aria-pressed="true">All cards</button>
+      <button data-f="todo" aria-pressed="false">Still to learn</button>
+      <button data-f="done" aria-pressed="false">Learned</button>
+      <span class="hint">Tap a card to turn it over. Tick "I learned this" once you can explain it without looking. +10 XP each.</span>
+    </div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section class="view" id="v-tf" aria-labelledby="tab-tf" hidden>
+    <div class="tfhead">
+      <h2>Lightning true or false</h2>
+      <div class="hint">Answer streak <b id="tfStreak">0</b> · best <b id="tfBest">0</b> · +15 XP per correct first answer</div>
+    </div>
+    <div id="tfList"></div>
+  </section>
+
+  <section class="view" id="v-rep" aria-labelledby="tab-rep" hidden>
+    <h2 style="margin-bottom:14px">My progress on Guide 04</h2>
+    <div class="rep" id="repTiles"></div>
+    <div class="rows" id="repRows"></div>
+    <h3 style="margin-bottom:10px">Review your misses</h3>
+    <div id="repMiss"></div>
+    <div class="go"><button class="btn ghost" id="bCopy">Copy progress summary</button></div>
+    <div class="reset">
+      <button class="btn ghost" id="bReset">Reset all progress</button>
+      <span class="confirm" id="resetAsk" hidden>Clear XP, answers, cards and streak on this device? <button class="btn" id="bResetYes">Yes, reset</button><button class="btn ghost" id="bResetNo">Cancel</button></span>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">All credits, parties and documents are fictional. Paragraph numbers follow ISBP 821 Section D (D1–D32) as used in Mini Guide 04; check exact wording and sub-paragraph letters in your copy of ICC Publication No. 821 and UCP 600. Prepared for Pursue Academia trainees; not an ICC publication. Progress is saved in this browser only. More guides and simulations: <a href="https://nas.com/pursue/challenges/get-ready-for-cdcs-in-100-days/home" target="_blank" rel="noopener">Get Ready for CDCS in 100 Days</a>.</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* ---------------- DATA: grounds (each set shows only its own 6) ---------------- */
+const GROUPS=[['All',[
+ ['g-onboard','No on board notation, as required for an ocean bill of lading (Art. 20)'],
+ ['g-agent','Agent does not state for whom it signs (D5, Art. 19(a)(i))'],
+ ['g-house','Freight forwarder / house document presented (D4)'],
+ ['g-instr','Not issued and signed in the way the credit expressly instructs (D4)'],
+ ['g-charter','Document indicates it is subject to a charter party (D1, Art. 19(a)(vi))'],
+ ['g-title','Title does not say "multimodal" or "combined" (D2)'],
+ ['g-late','Date of shipment is later than field 44C (D6)'],
+ ['g-noonboard','No dated on board notation although shipment starts at a port (D7)'],
+ ['g-range','No actual named place shown within the range in the credit (D8–D11)'],
+ ['g-place','Place differs from the place stated in the credit (D8–D14)'],
+ ['g-country','Country name not shown next to the place (D10)'],
+ ['g-dateissue','Issue date is later than the taking-in-charge date (D6)'],
+ ['g-orig','Full set of originals not presented (D15, Art. 19(a)(iv))'],
+ ['g-consignee','Consignee not as required: straight instead of to order (D16)'],
+ ['g-notifyconflict','Notify party details conflict with the credit (D20)'],
+ ['g-tranship','Transhipment indicated although the credit prohibits it (D21)'],
+ ['g-latepres','Presented more than 21 days after shipment (D23, Art. 14(c))'],
+ ['g-partial','Two sets amount to a partial shipment (D22, Art. 31(b))'],
+ ['g-unclean','Clause expressly declares a defect in the goods or packaging (D25, Art. 27)'],
+ ['g-agentloc','Delivery agent is not located at the destination (D27)'],
+ ['g-costs','Costs additional to freight shown although the credit prohibits them (D31)'],
+ ['g-release','Another document needed to release the goods is not presented (D32)'],
+ ['g-demurrage','Demurrage or detention clause shown (D31)'],
+ ['g-general','Goods described in general terms (D26)']]]];
+const GLABEL={};GROUPS.forEach(g=>g[1].forEach(o=>GLABEL[o[0]]=o[1]));
+
+const F=(t,n,v)=>({t,n,v});
+const C20=F(':20:','Credit number','CGB/IMP/26/0731');
+const C44A=F(':44A:','Place of taking in charge','BENGALURU, INDIA');
+const C44E=F(':44E:','Port of loading','ANY PORT IN INDIA');
+const C44F=F(':44F:','Port of discharge','JEBEL ALI, UAE');
+const C44B=F(':44B:','Place of final destination','DUBAI, UAE');
+const C44C=F(':44C:','Latest date of shipment','260520');
+const C46=F(':46A:','Documents required','2. FULL SET OF MULTIMODAL TRANSPORT\n   DOCUMENTS ISSUED TO ORDER OF CORNICHE\n   GULF BANK PJSC, NOTIFY APPLICANT,\n   MARKED FREIGHT PREPAID');
+const C47=F(':47A:','Additional conditions','1. TRANSPORT DOCUMENT TO SHOW NAME, ADDRESS\n   AND TEL. NO. OF DELIVERY AGENT AT DUBAI.\n2. COSTS ADDITIONAL TO FREIGHT NOT\n   ACCEPTABLE.');
+const C50=F(':50:','Applicant','SAFFRON LANE ELECTRONICS TRADING LLC\nAL QUOZ 3, DUBAI, UAE');
+
+/* Multimodal document renderer: defaults reproduce the compliant MTD of the guide */
+const MTD=o=>{o=Object.assign({title:'BILL OF LADING FOR COMBINED TRANSPORT',carrier:'INDIGO MERIDIAN LINE PTE. LTD.',no:'IML/BLR/26/0518',shipper:'KAVERI PRECISION COMPONENTS PVT. LTD.',consignee:'TO ORDER OF CORNICHE GULF BANK PJSC',notify:'SAFFRON LANE ELECTRONICS TRADING LLC',
+ receipt:'Bengaluru ICD (Whitefield)',pre:'Rail',pol:'Chennai',vessel:'MV Coral Sentinel V.214W',pod:'Jebel Ali',delivery:'Dubai, UAE',desc:'60 pallets said to contain industrial servo motors',cont:'IMLU 4821936, 40\' HC, seal 0779213 · Gross 14,640 kg',
+ freight:'FREIGHT PREPAID',agent:'Gulfstar Agencies LLC, Port Saeed, Dubai, tel +971 4 000 1234',printed:'Received for shipment; transhipment may take place',notation:'Taken in charge at Bengaluru ICD 06 May 2026',issue:'Bengaluru, 08 May 2026',orig:'THREE (3)',
+ signed:'Trident Cargo Logistics Pvt. Ltd., as agent for Indigo Meridian Line Pte. Ltd., the carrier'},o);
+ const row=(a,b,c,d)=>`<tr><td><b>${a}</b><br>${b}</td><td><b>${c}</b><br>${d}</td></tr>`;
+ return `<div class="dt">Transport document presented</div><div class="lh">${o.carrier}</div><h4>${o.title}</h4>
+<p class="mono" style="font-size:13px">No. ${o.no} · L/C No. CGB/IMP/26/0731</p>
+<table>${row('Shipper',o.shipper,'Consignee',o.consignee)}${row('Notify',o.notify,'Place of receipt',o.receipt+(o.pre?` · pre-carriage: ${o.pre}`:''))}
+${row('Port of loading',o.pol,'Ocean vessel',o.vessel)}${row('Port of discharge',o.pod,'Place of delivery',o.delivery)}
+<tr><td colspan="2"><b>Description:</b> ${o.desc}<br><span style="font-size:13px">${o.cont}</span></td></tr>
+${row('Freight',o.freight,'Delivery agent',o.agent)}</table>
+<p style="font-size:14px">${o.printed}${o.clause?`<br><b class="mono" style="font-size:13px">${o.clause}</b>`:''}</p>
+${o.notation?`<p><span class="stamp" style="transform:rotate(-2deg)">${o.notation}</span></p>`:''}
+<div class="sig"><div style="font-size:14px">Place / date of issue: <b>${o.issue}</b><br>No. of originals: <b>${o.orig}</b></div><div style="font-size:14px;max-width:24em">Signed: ${o.signed}<br><span class="scrawl">R. Iyer</span></div></div>`};
+
+/* ---------------- DATA: 4 sets x 5 cases ---------------- */
+const SETS=[
+{id:'s1',name:'Set 1',topic:'Article 19, title, issuer and signature',paras:'D1–D5 · UCP Art. 19(a), 14(l)',grounds:['g-title','g-onboard','g-house','g-agent','g-instr','g-charter'],cases:[
+ {id:'m1',title:'"Ocean bill of lading" from an inland depot',brief:'The credit asks for an ocean bill of lading, but the goods are picked up inland. The checker wants to refuse because there is no on board notation.',
+  lc:[C20,C44A,F(':44E:','Port of loading','CHENNAI, INDIA'),C44F,F(':46A:','Documents required','2. FULL SET CLEAN ON BOARD OCEAN BILLS\n   OF LADING TO ORDER OF CORNICHE GULF\n   BANK PJSC, NOTIFY APPLICANT')],
+  doc:MTD({title:'BILL OF LADING',delivery:'Jebel Ali, UAE',freight:'FREIGHT PREPAID',printed:'Received for shipment'}),
+  pres:'Presented 20 MAY 2026. No on board notation appears on the document.',
+  ans:'C',g:null,refs:['ISBP D1','ISBP D6','ISBP D7','UCP Art. 19'],
+  why:'44A (Bengaluru) differs from 44E (Chennai), so the journey needs at least two modes. The document is examined under Article 19, whatever the credit calls it. The journey starts inland, so D7 does not require an on board notation; the dated taking-in-charge notation fixes shipment on 06 May.',
+  tip:'Do not apply Article 20 on board rules to an inland first leg. Read 44A, 44E, 44F and 44B before the document.'},
+ {id:'m2',title:'"As agent", but for whom?',brief:'The carrier is named in the heading. The forwarder signs as agent.',
+  lc:[C20,C44A,C44E,C44F,C44B,C46],
+  doc:MTD({signed:'Trident Cargo Logistics Pvt. Ltd., as agent'}),
+  pres:'Full set of 3 originals presented 20 MAY 2026.',
+  ans:'D',g:'g-agent',refs:['ISBP D5','UCP Art. 19(a)(i)'],
+  why:'An agent must show whether it signs for the carrier or for the master. Naming the carrier in the heading does not tell the checker whom the agent represents. "As agent for Indigo Meridian Line Pte. Ltd., the carrier" would comply.',
+  tip:'Three questions for every signature block: who signed, in what capacity, and for whom?'},
+ {id:'m3',title:'"House documents not acceptable"',brief:'The credit bars house documents and says nothing else about issuing or signing. A forwarder issues the document as carrier.',
+  lc:[C20,C44A,C44E,C44F,C44B,F(':47A:','Additional conditions','FREIGHT FORWARDER / HOUSE MULTIMODAL\nTRANSPORT DOCUMENTS NOT ACCEPTABLE.')],
+  doc:MTD({carrier:'TRIDENT CARGO LOGISTICS PVT. LTD.',title:'NEGOTIABLE MULTIMODAL TRANSPORT BILL OF LADING',no:'TCL/BLR/26/2204',signed:'Trident Cargo Logistics Pvt. Ltd., as multimodal transport operator, the carrier'}),
+  pres:'Full set presented. All other data agrees with the credit.',
+  ans:'C',g:null,refs:['ISBP D4','ISBP D3','UCP Art. 14(l)'],
+  why:'Any entity may issue a multimodal document if Article 19 is met. A bare statement that forwarder or house documents are not acceptable is disregarded, because the credit does not say how the document must be issued and signed. Trident names itself as carrier and signs in that capacity.',
+  tip:'"Acceptable" relaxes the signing rules (D3). "Not acceptable" does nothing on its own (D4). Candidates often reverse these.'},
+ {id:'m4',title:'Specific signing instructions',brief:'This time the credit spells out who must issue and sign. A forwarder signs as carrier again.',
+  lc:[C20,C44A,C44E,C44F,C44B,F(':47A:','Additional conditions','MTD TO BE ISSUED AND SIGNED BY THE OCEAN\nCARRIER OR ITS NAMED AGENT ONLY.\nDOCUMENTS SIGNED BY A FREIGHT FORWARDER\nAS CARRIER NOT ACCEPTABLE.')],
+  doc:MTD({carrier:'TRIDENT CARGO LOGISTICS PVT. LTD.',title:'NEGOTIABLE MULTIMODAL TRANSPORT BILL OF LADING',no:'TCL/BLR/26/2210',signed:'Trident Cargo Logistics Pvt. Ltd., as multimodal transport operator, the carrier'}),
+  pres:'The ocean vessel is operated by Indigo Meridian Line.',
+  ans:'D',g:'g-instr',refs:['ISBP D4'],
+  why:'A house-document condition works when the credit states how the document must be issued and signed. This credit requires the ocean carrier or its named agent, and expressly excludes a forwarder signing as carrier. The document does exactly what is excluded.',
+  tip:'Same document as the last case, opposite answer. The difference is entirely in field 47A.'},
+ {id:'m5',title:'A charter party reference',brief:'The document covers road and sea, but its form refers to a charter.',
+  lc:[C20,C44A,C44E,C44F,C44B,C46],
+  doc:MTD({title:'COMBINED TRANSPORT BILL OF LADING',clause:'Freight payable as per charter party dated 02 April 2026'}),
+  pres:'Full set presented. Freight prepaid stated in the freight box.',
+  ans:'D',g:'g-charter',refs:['ISBP D1','UCP Art. 19(a)(vi)','UCP Art. 22'],
+  why:'A multimodal document must not indicate that it is subject to a charter party. The reference takes it outside Article 19; it would be a charter party bill of lading under Article 22, which this credit does not call for.',
+  tip:'Any indication of a charter party is enough. Look for "as per charter party", "charter party dated…" or a charter form code.'}
+]},
+{id:'s2',name:'Set 2',topic:'Shipment date and places',paras:'D6–D14',grounds:['g-dateissue','g-late','g-country','g-noonboard','g-range','g-place'],cases:[
+ {id:'m6',title:'No notation, issued late',brief:'The form is pre-printed "received for shipment" and carries no dated notation.',
+  lc:[C20,C44A,C44E,C44F,C44B,C44C],
+  doc:MTD({notation:'',issue:'Bengaluru, 22 May 2026'}),
+  pres:'Presented 26 MAY 2026.',
+  ans:'D',g:'g-late',refs:['ISBP D6','UCP Art. 19(a)(ii)'],
+  why:'With no separate dated notation, the issue date is the date of dispatch or taking in charge, and so the date of shipment: 22 May. That is after the latest shipment date of 20 May in field 44C.',
+  tip:'Find the shipment date first: a dated notation if there is one, otherwise the issue date.'},
+ {id:'m7',title:'Starting at a port, no on board date',brief:'This credit starts the journey at a seaport and ends inland.',
+  lc:[C20,F(':44E:','Port of loading','CHENNAI, INDIA'),C44F,C44B,C44C],
+  doc:MTD({receipt:'Chennai CY',pre:'',notation:'',issue:'Chennai, 12 May 2026'}),
+  pres:'Form pre-printed "Received for shipment". No on board notation.',
+  ans:'D',g:'g-noonboard',refs:['ISBP D7','ISBP E6'],
+  why:'When the credit indicates shipment commencing from a port, the first leg is by sea and the document must carry a dated on board notation. "Received for shipment" with no notation does not evidence shipment on board.',
+  tip:'Contrast the first case: inland start, no on board notation needed. Port start, notation needed.'},
+ {id:'m8',title:'Issued late, taken in charge in time',brief:'The document was issued after the latest shipment date. Look at the stamp.',
+  lc:[C20,C44A,C44E,C44F,C44B,C44C],
+  doc:MTD({notation:'Taken in charge at Bengaluru ICD 18 May 2026',issue:'Bengaluru, 22 May 2026'}),
+  pres:'Presented 27 MAY 2026.',
+  ans:'C',g:null,refs:['ISBP D6'],
+  why:'A dated notation of dispatch, taking in charge or shipment on board is the date of shipment, even when it is earlier than the issue date. Shipment was on 18 May, within 44C (20 May).',
+  tip:'An issue date later than the notation is normal and not a conflict.'},
+ {id:'m9',title:'"Any Indian port"',brief:'The credit gives a range of ports. The document repeats it.',
+  lc:[C20,C44A,C44E,C44F,C44B],
+  doc:MTD({pol:'Any Indian port'}),
+  pres:'All other data agrees with the credit.',
+  ans:'D',g:'g-range',refs:['ISBP D8–D11','UCP Art. 19(a)(iii)'],
+  why:'A range in the credit lets the beneficiary choose a port, but the document must show the actual named port within that range, such as Chennai. Repeating the range leaves the port of loading unknown.',
+  tip:'"Colombo, Sri Lanka" would also fail: outside the range.'},
+ {id:'m10',title:'Khalifa Port, no country',brief:'The credit allows any UAE port of discharge. The document names one and omits the country.',
+  lc:[C20,C44A,C44E,F(':44F:','Port of discharge','ANY UAE PORT'),C44B],
+  doc:MTD({pod:'Khalifa Port',delivery:'Dubai'}),
+  pres:'All other data agrees with the credit.',
+  ans:'C',g:null,refs:['ISBP D12–D14','ISBP D10'],
+  why:'Khalifa Port is an actual named port within "any UAE port", and the place of delivery is Dubai as in 44B. The document need not repeat the country name stated in the credit.',
+  tip:'A box headed differently ("place of delivery" for "final destination") is fine if the meaning is clear.'}
+]},
+{id:'s3',name:'Set 3',topic:'Originals, consignee, notify, transhipment, sets',paras:'D15–D23',grounds:['g-tranship','g-orig','g-consignee','g-latepres','g-notifyconflict','g-partial'],cases:[
+ {id:'m11',title:'Two of three',brief:'The document says three originals were issued.',
+  lc:[C20,C44A,C44E,C44F,C44B,C46],
+  doc:MTD({}),
+  pres:'Presented: two originals, marked "Original" and "Duplicate". The "Triplicate" is not in the presentation.',
+  ans:'D',g:'g-orig',refs:['ISBP D15','UCP Art. 19(a)(iv)'],
+  why:'When the credit calls for a full set, every original shown on the document must be presented. Two out of three is not a full set, and whoever holds the third original could obtain the goods.',
+  tip:'"Original", "Duplicate" and "Triplicate" are all originals.'},
+ {id:'m12',title:'Straight to the bank',brief:'The credit wants the goods consigned to the order of the issuing bank.',
+  lc:[C20,C44A,C44E,C44F,C44B,C46],
+  doc:MTD({consignee:'CORNICHE GULF BANK PJSC, DUBAI'}),
+  pres:'Full set presented.',
+  ans:'D',g:'g-consignee',refs:['ISBP D16'],
+  why:'46A requires "to order of" the bank. A document consigned straight to the bank is a different kind of consignment: it is not an order document and cannot be transferred by endorsement.',
+  tip:'"To order" endorsed in blank, or "to order of the applicant", would also fail here.'},
+ {id:'m13',title:'Notify the applicant in Sharjah',brief:'The notify box gives the applicant\'s name and a city.',
+  lc:[C20,C50,C46],
+  doc:MTD({notify:'SAFFRON LANE ELECTRONICS TRADING LLC, SHARJAH, UAE'}),
+  pres:'Field 50 shows the applicant in Al Quoz 3, Dubai.',
+  ans:'D',g:'g-notifyconflict',refs:['ISBP D20','ISBP D19'],
+  why:'The name alone would have been enough (D19). Once the applicant\'s address appears, it must not conflict with the credit. Sharjah conflicts with Dubai in field 50.',
+  tip:'Adding details can create a discrepancy that leaving them out would have avoided.'},
+ {id:'m14',title:'Transhipment prohibited',brief:'Field 43T prohibits transhipment. The document shows a change of vessel at Colombo.',
+  lc:[C20,F(':43T:','Transhipment','NOT ALLOWED'),C44A,C44E,C44F,C44B],
+  doc:MTD({vessel:'MV Coral Sentinel to Colombo, transhipment to MV Gulf Lantern'}),
+  pres:'One document covers the whole carriage from Bengaluru ICD to Dubai.',
+  ans:'C',g:null,refs:['ISBP D21','UCP Art. 19(c)(ii)'],
+  why:'A multimodal document may indicate that goods will or may be transhipped, even if the credit prohibits transhipment, provided one document covers the entire carriage. A rail-and-sea journey cannot happen without changing the means of conveyance.',
+  tip:'An applicant who wants to exclude a port must name the route or the excluded port, not just say "transhipment not allowed".'},
+ {id:'m15',title:'Two sets, one vessel',brief:'Partial shipments are prohibited. Two sets from different depots load onto the same voyage. The checker counts 21 days from the first date.',
+  lc:[C20,F(':43P:','Partial shipments','NOT ALLOWED'),F(':44A:','Place of taking in charge','BENGALURU OR COIMBATORE, INDIA'),C44C,F(':48:','Presentation period','21 DAYS AFTER SHIPMENT DATE')],
+  doc:MTD({notation:'Set 1 taken in charge Bengaluru ICD 04 May 2026',clause:'Set 2: MTD IML/CBE/26/0141, taken in charge Coimbatore ICD 07 May 2026, same vessel MV Coral Sentinel V.214W, Chennai to Jebel Ali, to Dubai'}),
+  pres:'Both sets presented together on 27 MAY 2026. Checker\'s note: "Late: 21 days from 04 May ended 25 May."',
+  ans:'C',g:null,refs:['ISBP D22','ISBP D23','UCP Art. 31(b)'],
+  why:'Same vessel, voyage and destination, so it is not a partial shipment. With partial shipments prohibited, the latest date (07 May) starts the presentation period: the last day is 28 May. Presentation on 27 May is in time, and both dates are within 44C.',
+  tip:'Prohibited = latest date. Allowed = earliest date.'}
+]},
+{id:'s4',name:'Set 4',topic:'Clauses, freight, costs and release',paras:'D24–D32',grounds:['g-general','g-unclean','g-agentloc','g-costs','g-demurrage','g-release'],cases:[
+ {id:'m16',title:'"May not be sufficient"',brief:'The carrier added a clause about the packaging.',
+  lc:[C20,C44A,C44B,F(':46A:','Documents required','2. FULL SET OF CLEAN MULTIMODAL TRANSPORT\n   DOCUMENTS ...')],
+  doc:MTD({clause:'Packaging may not be sufficient for the journey.',desc:'60 pallets electrical machinery'}),
+  pres:'The word "clean" does not appear on the document.',
+  ans:'C',g:null,refs:['ISBP D25','ISBP D24','ISBP D26','UCP Art. 27'],
+  why:'A clause saying the packaging may not be sufficient states a possibility, not a defect, so the document is clean. The word "clean" need not appear (D24), and "electrical machinery" is a general description that does not conflict with the credit (D26).',
+  tip:'"May not be sufficient" is clean. "Is not sufficient" or "wrapping torn" is not.'},
+ {id:'m17',title:'Wrapping torn',brief:'The depot noted the condition of two pallets.',
+  lc:[C20,C44A,C44B,F(':46A:','Documents required','2. FULL SET OF CLEAN MULTIMODAL TRANSPORT\n   DOCUMENTS ...')],
+  doc:MTD({clause:'Two pallets: stretch wrapping torn on receipt.'}),
+  pres:'All other data agrees with the credit.',
+  ans:'D',g:'g-unclean',refs:['ISBP D25','UCP Art. 27'],
+  why:'The clause expressly declares a defective condition of the packaging. A clean transport document bears no such clause, so the document is not clean.',
+  tip:'"Said to contain" and "shipper\'s load, stow and count" are limits on knowledge, not defect clauses.'},
+ {id:'m18',title:'A delivery agent in Muscat',brief:'The credit asks for a delivery agent at Dubai with name, address and telephone.',
+  lc:[C20,C44B,C47],
+  doc:MTD({agent:'Gulfstar Agencies LLC, Ruwi, Muscat, Oman, tel +968 2400 0000'}),
+  pres:'Freight prepaid. No other clauses.',
+  ans:'C',g:null,refs:['ISBP D27'],
+  why:'When the credit asks for a delivery agent at or for the destination, the agent\'s address need not be at that place or even in that country. Name, address and telephone are all shown.',
+  tip:'A missing telephone number would have been the discrepancy, not the location.'},
+ {id:'m19',title:'Freight prepaid, FIO',brief:'The credit bars costs additional to freight. The freight box has a short addition.',
+  lc:[C20,C46,C47],
+  doc:MTD({freight:'FREIGHT PREPAID. FIO'}),
+  pres:'All other data agrees with the credit.',
+  ans:'D',g:'g-costs',refs:['ISBP D31','ISBP D30','UCP Art. 26(c)'],
+  why:'"Freight prepaid" agrees with 46A. But FI, FO, FIO and FIOS indicate that loading or unloading costs fall outside the freight, so they show costs additional to freight, which 47A prohibits.',
+  tip:'A clause that demurrage or detention may be charged after unloading is NOT an additional cost.'},
+ {id:'m20',title:'Released only with another MTD',brief:'The document links release of the goods to a second document.',
+  lc:[C20,C44A,C44B,C46],
+  doc:MTD({clause:'GOODS WILL BE RELEASED ONLY AGAINST SURRENDER OF THIS DOCUMENT TOGETHER WITH MTD NO. IML/BLR/26/0519.'}),
+  pres:'The presentation contains MTD IML/BLR/26/0518 only.',
+  ans:'D',g:'g-release',refs:['ISBP D32'],
+  why:'If the goods are released only against this document together with another transport document, all the documents referred to must be in the same presentation. Without 0519, the bank does not get control of the goods.',
+  tip:'This arises when a carrier issues one document per container and links them for release.'}
+]}
+];
+const CASES=SETS.flatMap(s=>s.cases.map(c=>Object.assign(c,{set:s.id})));
+
+/* ---------------- DATA: flashcards ---------------- */
+const CARDS=[
+ {id:'f1',p:'D1 · Art. 19',t:'When Article 19 applies',q:'How do you know a document is multimodal?',a:['Any document covering at least two modes, however named.','Read 44A, 44E, 44F, 44B: inland start or onward leg = two modes.','"Ocean B/L" in the credit with an inland 44A is still Art. 19.','No charter party reference allowed (Art. 19(a)(vi)).']},
+ {id:'f2',p:'D2',t:'Title',q:'Must it say "multimodal" or "combined"?',a:['No particular title is needed.','"Bill of lading", "FBL", "through B/L" are all fine if the content is multimodal.','Content and function count, not the heading (A39).']},
+ {id:'f3',p:'D3–D4 · Art. 14(l)',t:'Forwarders and house documents',q:'"Acceptable" vs "not acceptable"',a:['Any entity may issue it if Art. 19 is met.','"House documents acceptable": no need to show capacity or name a carrier.','"House documents not acceptable" alone: disregarded.','Effective only if the credit says how it must be issued and signed.']},
+ {id:'f4',p:'D5',t:'Signing',q:'Who may sign, and how is it identified?',a:['Carrier, master, or a named agent for either.','An agent states whether it signs for the carrier or the master.','Named branch of the carrier = the carrier.','Agent for the master: master\'s name not needed; carrier named somewhere.']},
+ {id:'f5',p:'D6–D7',t:'Date of shipment',q:'Issue date or notation date?',a:['Issue date = shipment date unless a separate dated notation.','A dated dispatch / taking-in-charge / on board notation prevails.','Shipment starting at a port (first leg sea): dated on board notation needed.','Inland start: no on board notation needed.']},
+ {id:'f6',p:'D8–D14',t:'Places and ranges',q:'How are the places checked?',a:['Places as stated in the credit, even under a differently labelled box.','Range or area in the credit: the document names one actual place.','Country name need not be repeated.','Final destination in 44B must appear as the end of the carriage.']},
+ {id:'f7',p:'D15–D17',t:'Originals and consignee',q:'Full set, straight or to order?',a:['Number of originals stated; all presented for a full set.','"Original", "Duplicate", "Triplicate" are all originals.','Straight vs to order exactly as 46A.','"To order" or "to order of shipper": shipper endorses.']},
+ {id:'f8',p:'D18–D20',t:'Notify party and details',q:'How much detail is needed?',a:['Credit silent: notify field may be completed any way or blank.','Credit names bank or applicant: name alone is enough.','Details shown must not conflict with the credit.','Extra notify parties are fine.']},
+ {id:'f9',p:'D21 · Art. 19(b)–(c)',t:'Transhipment',q:'What if 43T says not allowed?',a:['Transhipment = unloading and reloading between dispatch and final destination.','May be indicated even if prohibited, if one document covers the whole carriage.','To restrict routing, the credit must name the route or excluded ports.']},
+ {id:'f10',p:'D22–D23 · Art. 31(b)',t:'Multiple sets',q:'Partial shipment? Which date for presentation?',a:['Same means of conveyance and journey = not a partial shipment.','Partials prohibited: latest date starts the presentation period.','Partials allowed: earliest date; each date within 44C.']},
+ {id:'f11',p:'D24–D29',t:'Clean, goods, agent, corrections',q:'Which clauses matter?',a:['Clean = no clause expressly declaring a defect; "clean" need not appear.','"May not be sufficient" is clean; "wrapping torn" is not.','Goods in general terms, not in conflict (Art. 14(e)).','Delivery agent may be located anywhere; corrections by any identified agent; copies need none.']},
+ {id:'f12',p:'D30–D32',t:'Freight, costs and release',q:'Freight wording, FIO, linked release',a:['Freight wording must not conflict with the credit.','Costs additional to freight barred only if the credit says so.','FI, FO, FIO, FIOS = additional costs; demurrage "may" clauses are not.','Release linked to other documents: all must be presented together.']}
+];
+
+/* ---------------- DATA: true / false ---------------- */
+const TF=[
+ {id:'t1',s:'A credit asking for an "ocean bill of lading" with 44A Bengaluru and 44E Chennai is examined under Article 20.',a:false,r:'ISBP D1',x:'The routing starts inland, so the carriage needs two modes and Article 19 applies whatever the credit calls the document.'},
+ {id:'t2',s:'A multimodal transport document must carry the word "multimodal" or "combined" in its title.',a:false,r:'ISBP D2',x:'No particular title is needed when the content shows multimodal carriage.'},
+ {id:'t3',s:'"Freight forwarder MTDs not acceptable", with nothing more, means a forwarder\'s document must be refused.',a:false,r:'ISBP D4',x:'On its own the condition is disregarded. It only works if the credit says how the document must be issued and signed.'},
+ {id:'t4',s:'Where house documents are acceptable, the issuer may sign without stating its capacity or naming a carrier.',a:true,r:'ISBP D3',x:'That is exactly what the "acceptable" wording relaxes.'},
+ {id:'t5',s:'When an agent signs for the master, the master\'s personal name must be shown.',a:false,r:'ISBP D5',x:'The master\'s name need not be stated; the carrier must still be named on the document.'},
+ {id:'t6',s:'A signature by a named branch of the carrier is treated as a signature by the carrier.',a:true,r:'ISBP D5',x:'A named branch acts as the carrier itself.'},
+ {id:'t7',s:'With a dated taking-in-charge notation, the notation date is the date of shipment even if the document was issued later.',a:true,r:'ISBP D6',x:'A dated notation prevails over the issue date.'},
+ {id:'t8',s:'Every multimodal document needs a dated on board notation.',a:false,r:'ISBP D7',x:'Only when the credit indicates shipment from a port, i.e. the first leg is by sea.'},
+ {id:'t9',s:'If 44E says "any port in India", the document may show port of loading "any Indian port".',a:false,r:'ISBP D8–D11',x:'The document must show the actual named port within the range.'},
+ {id:'t10',s:'Where the credit requires "notify applicant", the applicant\'s name alone is enough.',a:true,r:'ISBP D19',x:'Address and contact details need not appear, but if they do, they must not conflict (D20).'},
+ {id:'t11',s:'If 43T prohibits transhipment, a multimodal document covering the whole carriage may still show transhipment.',a:true,r:'ISBP D21, UCP Art. 19(c)(ii)',x:'One document for the entire carriage makes the indication acceptable.'},
+ {id:'t12',s:'When two sets are presented under a credit prohibiting partial shipments, the earliest date starts the presentation period.',a:false,r:'ISBP D23',x:'Partials prohibited = latest date. Partials allowed = earliest date.'},
+ {id:'t13',s:'A clause "packaging may not be sufficient for the journey" makes the document unclean.',a:false,r:'ISBP D25',x:'It states a possibility, not a defect. Only a clause expressly declaring a defect makes it unclean.'},
+ {id:'t14',s:'A delivery agent "at Dubai" may have its office in another country.',a:true,r:'ISBP D27',x:'The agent need not be located at the destination or in the same country.'},
+ {id:'t15',s:'Where costs additional to freight are prohibited, "demurrage may be charged for delay in unloading" is a discrepancy.',a:false,r:'ISBP D31',x:'A charge that may arise from delay after unloading is not an indication of costs additional to freight. FI/FO/FIO/FIOS would be.'}
+];
+
+/* ---------------- STATE ---------------- */
+const KEY='isbp821_g04_multimodal_v1';
+const GOAL=10;
+const blank=()=>({v:1,xp:0,cases:{},draft:{},cards:{},tf:{},tfStreak:0,tfBest:0,days:{},bonus:{},view:'sim',set:'s1',idx:0,flipped:{},cf:'all'});
+let S=blank();
+try{const raw=localStorage.getItem(KEY);if(raw){const p=JSON.parse(raw);if(p&&p.v===1)S=Object.assign(blank(),p);}}catch(e){}
+if(window.claude?.hot?.data?.v===1)S=Object.assign(blank(),window.claude.hot.data);
+window.claude?.hot?.snapshot?.(()=>S);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const dkey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>dkey(new Date());
+function streak(){let d=new Date();if(!S.days[dkey(d)])d.setDate(d.getDate()-1);let n=0;while(S.days[dkey(d)]){n++;d.setDate(d.getDate()-1)}return n}
+function activity(){const t=today();const before=S.days[t]||0;S.days[t]=before+1;if(before+1===GOAL)toast('Daily goal reached. Streak: '+streak()+' day'+(streak()===1?'':'s'))}
+const RANKS=[[0,'Trainee'],[150,'Junior checker'],[400,'Document checker'],[700,'Senior checker'],[1000,'CDCS ready']];
+const rank=x=>RANKS.filter(r=>x>=r[0]).pop()[1];
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2400)}
+
+/* ---------------- HEADER ---------------- */
+function header(){
+ $('sXp').textContent=S.xp+' XP';$('sRank').textContent=rank(S.xp);
+ const st=streak();$('sStreak').textContent=st+(st===1?' day':' days');
+ let w='';for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=dkey(d);w+=`<i class="${S.days[k]?'on':''} ${i===0?'today':''}" title="${k}"></i>`}
+ $('sWeek').innerHTML=w;
+ const g=Math.min(S.days[today()]||0,GOAL);$('sGoal').textContent=g+' / '+GOAL;$('sGoalBar').style.width=(g/GOAL*100)+'%';
+ const done=Object.keys(S.cases).length,cards=Object.values(S.cards).filter(Boolean).length,tf=Object.keys(S.tf).length;
+ const right=CASES.filter(c=>S.cases[c.id]?.correct).length+cards+TF.filter(q=>S.tf[q.id]===q.a).length;
+ $('sMastery').textContent=Math.round(right/(CASES.length+CARDS.length+TF.length)*100)+'%';
+ $('nSim').textContent=done+'/'+CASES.length;$('nCards').textContent=cards+'/'+CARDS.length;$('nTf').textContent=tf+'/'+TF.length;
+}
+
+/* ---------------- VIEWS ---------------- */
+function show(v){S.view=v;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));
+ ['sim','cards','tf','rep'].forEach(k=>$('v-'+k).hidden=k!==v);
+ if(v==='cards')renderCards();if(v==='tf')renderTF();if(v==='rep')renderRep();save()}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.v)));
+
+/* ---------------- SIMULATOR ---------------- */
+const curSet=()=>SETS.find(s=>s.id===S.set)||SETS[0];
+const curCase=()=>curSet().cases[S.idx]||curSet().cases[0];
+function renderSets(){$('sets').innerHTML=SETS.map(s=>{const d=s.cases.filter(c=>S.cases[c.id]).length,r=s.cases.filter(c=>S.cases[c.id]?.correct).length;
+ return `<button class="setb" data-s="${s.id}" aria-pressed="${s.id===S.set}"><b>${s.name}: ${s.topic}</b><span>${s.paras} · ${r}/${s.cases.length} correct${S.bonus[s.id]?' · clean set':''}</span><div class="bar"><i style="width:${d/s.cases.length*100}%"></i></div></button>`}).join('');
+ document.querySelectorAll('.setb').forEach(b=>b.addEventListener('click',()=>{S.set=b.dataset.s;S.idx=0;renderSim();save()}))}
+function renderSim(){
+ renderSets();const s=curSet(),c=curCase();
+ $('cTitle').textContent=`Case ${S.idx+1} of ${s.cases.length}: ${c.title}`;
+ $('dots').innerHTML=s.cases.map((x,i)=>{const r=S.cases[x.id];return `<button class="${i===S.idx?'cur':''} ${r?(r.correct?'ok':'no'):''}" data-i="${i}" aria-label="Case ${i+1}${r?(r.correct?', correct':', missed'):''}">${i+1}</button>`}).join('');
+ document.querySelectorAll('#dots button').forEach(b=>b.addEventListener('click',()=>{S.idx=+b.dataset.i;renderSim();save()}));
+ $('cBrief').textContent=c.brief;
+ const lb=s.labels||['Compliant: honour','Discrepant: refuse'];$('bC').textContent=lb[0];$('bD').textContent=lb[1];
+ $('gLab').textContent=s.glabel||'Ground for refusal (UCP 600 Article 16 notice)';
+ $('gSel').innerHTML='<option value="">Select from '+s.grounds.length+' options…</option>'+s.grounds.map(id=>`<option value="${id}">${GLABEL[id]}</option>`).join('');
+ $('cLc').innerHTML=c.lc.map(f=>`<div class="fld"><span class="t">${f.t}</span><span><span class="n">${f.n}</span><span class="v">${f.v}</span></span></div>`).join('');
+ $('cDoc').innerHTML=c.doc;$('cPres').textContent=c.pres;
+ const dr=S.draft[c.id]||{};
+ $('bC').setAttribute('aria-pressed',dr.choice==='C');$('bD').setAttribute('aria-pressed',dr.choice==='D');
+ $('gWrap').hidden=dr.choice!=='D';$('gSel').value=dr.g||'';
+ updSubmit();
+ const r=S.cases[c.id];$('hint').textContent=r?'Already scored. You can try again for practice; XP is not added twice.':'First attempt earns XP: 20 for the right decision, 10 more for the right ground.';
+ $('fb').innerHTML=dr.shown?feedback(c,dr):'';
+ bindNext();
+}
+function updSubmit(){const c=curCase(),dr=S.draft[c.id]||{};$('bSubmit').disabled=!(dr.choice==='C'||(dr.choice==='D'&&dr.g))}
+function setChoice(v){const c=curCase();S.draft[c.id]=Object.assign({},S.draft[c.id],{choice:v,shown:false});if(v==='C')S.draft[c.id].g='';renderSim();save()}
+$('bC').addEventListener('click',()=>setChoice('C'));$('bD').addEventListener('click',()=>setChoice('D'));
+$('gSel').addEventListener('change',e=>{const c=curCase();S.draft[c.id]=Object.assign({},S.draft[c.id],{g:e.target.value,shown:false});$('fb').innerHTML='';updSubmit();save()});
+$('bSubmit').addEventListener('click',()=>{
+ const c=curCase(),dr=S.draft[c.id];if(!dr)return;
+ const decOk=dr.choice===c.ans,gOk=c.ans==='D'?dr.g===c.g:true,correct=decOk&&gOk;
+ dr.shown=true;
+ if(!S.cases[c.id]){
+  const pts=(decOk?20:0)+(decOk&&c.ans==='D'&&gOk?10:0);
+  S.cases[c.id]={choice:dr.choice,g:dr.g||null,decOk,correct,pts,at:Date.now()};S.xp+=pts;activity();
+  const s=curSet();if(!S.bonus[s.id]&&s.cases.every(x=>S.cases[x.id]?.correct)){S.bonus[s.id]=true;S.xp+=50;toast(s.name+' cleared without a miss: +50 XP bonus')}
+  else toast(pts?'+'+pts+' XP':'No XP this time. Read the explanation below.');
+ }
+ header();renderSim();save();$('fb').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
+});
+function feedback(c,dr){
+ const decOk=dr.choice===c.ans,gOk=c.ans==='D'?dr.g===c.g:true,ok=decOk&&gOk;
+ let head,line='';const hd=curSet().handling;
+ if(hd){
+  if(ok)head=c.ans==='C'?'Correct: the bank handled it properly':'Correct: you spotted what is wrong';
+  else if(!decOk&&c.ans==='C'){head='Not quite: this treatment is correct';line=`<p>You challenged it on: <i>${GLABEL[dr.g]||'—'}</i>.</p>`}
+  else if(!decOk){head='Missed error';line=`<p>What is wrong: <b>${GLABEL[c.g]}</b></p>`}
+  else{head='Right call, wrong reason';line=`<p>You chose: <i>${GLABEL[dr.g]}</i>. What is actually wrong: <b>${GLABEL[c.g]}</b>.</p>`}
+ } else {
+ if(ok)head=c.ans==='C'?'Correct: the presentation complies':'Correct: discrepant, and the right ground';
+ else if(!decOk&&c.ans==='C'){head='False refusal: this presentation complies';line=`<p>You refused on: <i>${GLABEL[dr.g]||'—'}</i>. Refusing a compliant presentation exposes the bank to a wrongful dishonour.</p>`}
+ else if(!decOk){head='Missed discrepancy';line=`<p>The ground you should have raised: <b>${GLABEL[c.g]}</b></p>`}
+ else{head='Right decision, wrong ground';line=`<p>You chose: <i>${GLABEL[dr.g]}</i>. The ground that applies: <b>${GLABEL[c.g]}</b>. An Article 16 notice must state each discrepancy correctly.</p>`}
+ }
+ const last=S.idx===curSet().cases.length-1,si=SETS.indexOf(curSet());
+ const nextLbl=last?(si<SETS.length-1?'Go to '+SETS[si+1].name+' →':'See my progress →'):'Next case →';
+ return `<div class="fb ${ok?'ok':'no'}"><h3>${head}</h3>${line}<p>${c.why}</p><div>${c.refs.map(r=>`<span class="ref">${r}</span>`).join('')}</div><div class="tip"><b>Exam tip.</b> ${c.tip}</div><div class="go"><button class="btn" id="bNext">${nextLbl}</button><button class="btn ghost" id="bRetry">Try again</button></div></div>`;
+}
+function bindNext(){const n=$('bNext');if(!n)return;
+ n.addEventListener('click',()=>{const s=curSet(),si=SETS.indexOf(s);if(S.idx<s.cases.length-1)S.idx++;else if(si<SETS.length-1){S.set=SETS[si+1].id;S.idx=0}else{show('rep');return}renderSim();save();scrollTo({top:0,behavior:'smooth'})});
+ $('bRetry').addEventListener('click',()=>{const c=curCase();S.draft[c.id]={};renderSim();save()})}
+
+/* ---------------- FLASHCARDS ---------------- */
+function renderCards(){
+ document.querySelectorAll('#cf button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===S.cf));
+ const list=CARDS.filter(c=>S.cf==='all'||(S.cf==='done')===!!S.cards[c.id]);
+ $('cards').innerHTML=list.length?list.map(c=>{const back=S.flipped[c.id],l=!!S.cards[c.id];
+  return `<div class="card ${l?'learned':''}"><button class="face ${back?'back':'front'}" data-c="${c.id}" aria-label="${back?'Show question':'Show answer'} for ${c.t}">${back?`<small>${c.p} · key points</small><ul>${c.a.map(x=>`<li>${x}</li>`).join('')}</ul>`:`<small>${c.p}</small><h3>${c.t}</h3><p>${c.q}</p>`}</button>
+  <div class="foot"><label class="chk"><input type="checkbox" data-l="${c.id}" ${l?'checked':''}> I learned this</label><span class="hint">${back?'Tap card to turn back':'Tap card for answer'}</span></div></div>`}).join(''):`<p class="hint">${S.cf==='done'?'No cards marked as learned yet.':'Every card is learned. Well done.'}</p>`;
+ document.querySelectorAll('.face').forEach(b=>b.addEventListener('click',()=>{S.flipped[b.dataset.c]=!S.flipped[b.dataset.c];renderCards();save()}));
+ document.querySelectorAll('[data-l]').forEach(i=>i.addEventListener('change',()=>{const id=i.dataset.l;
+  if(i.checked){S.cards[id]=true;S.cardXp=S.cardXp||{};if(!S.cardXp[id]){S.cardXp[id]=1;S.xp+=10;activity();toast('+10 XP · card learned')}}else delete S.cards[id];
+  header();renderCards();save()}));
+}
+document.querySelectorAll('#cf button').forEach(b=>b.addEventListener('click',()=>{S.cf=b.dataset.f;renderCards();save()}));
+
+/* ---------------- TRUE / FALSE ---------------- */
+function renderTF(){
+ $('tfStreak').textContent=S.tfStreak;$('tfBest').textContent=S.tfBest;
+ $('tfList').innerHTML=TF.map((q,i)=>{const u=S.tf[q.id],done=u!==undefined,ok=u===q.a;
+  const cls=v=>!done?'':(v===q.a?'right':(v===u?'wrong':''));
+  return `<div class="tfq ${done?(ok?'ok':'no'):''}"><span class="num">${i+1}</span><div class="st">${q.s}</div>
+  <div class="tfb"><button data-q="${q.id}" data-a="1" class="${cls(true)}" ${done?'disabled':''}>True</button><button data-q="${q.id}" data-a="0" class="${cls(false)}" ${done?'disabled':''}>False</button></div>
+  ${done?`<div class="tfx"><b>${ok?'Correct.':'Not quite.'}</b> The statement is ${q.a?'TRUE':'FALSE'}. ${q.x} <span class="ref">${q.r}</span></div>`:''}</div>`}).join('')+
+  `<div class="go"><button class="btn ghost" id="bTfReset">Clear my answers and drill again</button><span class="hint">XP is only given the first time each statement is answered correctly.</span></div>`;
+ document.querySelectorAll('.tfb button').forEach(b=>b.addEventListener('click',()=>{
+  const q=TF.find(x=>x.id===b.dataset.q),v=b.dataset.a==='1';if(S.tf[q.id]!==undefined)return;
+  S.tf[q.id]=v;S.tfXp=S.tfXp||{};activity();
+  if(v===q.a){S.tfStreak++;S.tfBest=Math.max(S.tfBest,S.tfStreak);if(!S.tfXp[q.id]){S.tfXp[q.id]=1;S.xp+=15;toast('Correct · +15 XP · streak '+S.tfStreak)}else toast('Correct · streak '+S.tfStreak)}
+  else{S.tfStreak=0;toast('Not quite: read the explanation')}
+  header();renderTF();save()}));
+ $('bTfReset').addEventListener('click',()=>{S.tf={};S.tfStreak=0;header();renderTF();save()});
+}
+
+/* ---------------- REPORT ---------------- */
+function renderRep(){
+ const scored=CASES.filter(c=>S.cases[c.id]),right=scored.filter(c=>S.cases[c.id].correct).length;
+ const falseRef=scored.filter(c=>c.ans==='C'&&S.cases[c.id].choice==='D'&&!SETS.find(x=>x.id===c.set).handling).length;
+ const tfA=TF.filter(q=>S.tf[q.id]!==undefined),tfR=tfA.filter(q=>S.tf[q.id]===q.a).length;
+ const cards=Object.values(S.cards).filter(Boolean).length;
+ $('repTiles').innerHTML=`<div class="tile"><b>${scored.length?Math.round(right/scored.length*100):0}%</b><span>Case accuracy (first attempts, ${scored.length} of ${CASES.length} done)</span></div><div class="tile"><b>${falseRef}</b><span>False refusals of compliant presentations</span></div><div class="tile"><b>${streak()}</b><span>Day learning streak · ${S.xp} XP · ${rank(S.xp)}</span></div>`;
+ const rows=SETS.map(s=>{const n=s.cases.filter(c=>S.cases[c.id]?.correct).length;return [s.name+': '+s.topic,n,s.cases.length]});
+ rows.push(['Flashcards learned',cards,CARDS.length],['True or false correct',tfR,TF.length]);
+ $('repRows').innerHTML=rows.map(r=>`<div class="prow"><span>${r[0]}</span><div class="bar"><i style="width:${r[1]/r[2]*100}%"></i></div><em>${r[1]} / ${r[2]}</em></div>`).join('');
+ const miss=CASES.filter(c=>S.cases[c.id]&&!S.cases[c.id].correct).map(c=>{const s=SETS.find(x=>x.id===c.set);return `<div class="miss"><span><b>${s.name}, ${c.title}</b><br><span class="hint">${c.refs.join(' · ')}</span></span><button class="btn ghost" data-go="${c.id}">Review case</button></div>`});
+ const tfm=TF.filter(q=>S.tf[q.id]!==undefined&&S.tf[q.id]!==q.a).map(q=>`<div class="miss"><span>${q.s}<br><span class="hint">Answer: ${q.a?'True':'False'} · ${q.r}</span></span></div>`);
+ $('repMiss').innerHTML=(miss.concat(tfm).join(''))||'<p class="hint">No misses recorded yet. Cases and statements you get wrong will appear here for revision.</p>';
+ document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{const c=CASES.find(x=>x.id===b.dataset.go);S.set=c.set;S.idx=curSet().cases.indexOf(c);S.draft[c.id]={};show('sim');renderSim();scrollTo({top:0})}));
+}
+$('bCopy').addEventListener('click',async()=>{
+ const scored=CASES.filter(c=>S.cases[c.id]),right=scored.filter(c=>S.cases[c.id].correct).length;
+ const txt=`ISBP 821 Mini Guide 04 – Multimodal Transport\nXP: ${S.xp} (${rank(S.xp)}) · Streak: ${streak()} days\nCases: ${right}/${CASES.length} correct (${scored.length} attempted)\nFlashcards learned: ${Object.values(S.cards).filter(Boolean).length}/${CARDS.length}\nTrue/false correct: ${TF.filter(q=>S.tf[q.id]===q.a).length}/${TF.length}`;
+ try{await navigator.clipboard.writeText(txt);toast('Summary copied')}catch(e){toast('Copy was blocked by the browser')}
+});
+$('bReset').addEventListener('click',()=>{$('resetAsk').hidden=false});
+$('bResetNo').addEventListener('click',()=>{$('resetAsk').hidden=true});
+$('bResetYes').addEventListener('click',()=>{S=blank();save();$('resetAsk').hidden=true;header();renderSim();show('rep');toast('Progress cleared')});
+
+/* ---------------- BOOT ---------------- */
+header();renderSim();show(S.view||'sim');
+}
+</script>
+</body>
+</html>
