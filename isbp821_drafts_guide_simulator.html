@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ISBP 821 Mini Study Guide No. 02: Drafts (Section B: B1–B18)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    .font-mono-swift {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .draft-paper {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      box-shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.09), 0 8px 12px -6px rgba(15, 23, 42, 0.05);
+      border: 1px solid #cbd5e1;
+    }
+    .swift-terminal {
+      background: #0f172a;
+      color: #e2e8f0;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.25);
+    }
+    .inspect-zone {
+      position: relative;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      border: 2px dashed transparent;
+      border-radius: 0.5rem;
+      cursor: pointer;
+    }
+    .inspect-zone:hover {
+      background-color: rgba(79, 70, 229, 0.06);
+      border-color: #818cf8;
+    }
+    .inspect-zone.zone-active {
+      background-color: rgba(79, 70, 229, 0.11);
+      border-color: #4f46e5;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.16);
+    }
+    .inspect-zone.marked-clean {
+      border: 2px solid #10b981;
+      background-color: rgba(16, 185, 129, 0.06);
+    }
+    .inspect-zone.marked-discrepant {
+      border: 2px solid #f59e0b;
+      background-color: rgba(245, 158, 11, 0.08);
+    }
+    .inspect-zone.eval-correct-clean {
+      border: 2px solid #059669;
+      background-color: rgba(16, 185, 129, 0.12);
+    }
+    .inspect-zone.eval-correct-disc {
+      border: 2px solid #dc2626;
+      background-color: rgba(239, 68, 68, 0.12);
+    }
+    .inspect-zone.eval-missed-disc {
+      border: 2px dashed #dc2626;
+      background-color: rgba(239, 68, 68, 0.14);
+    }
+    .inspect-zone.eval-false-positive {
+      border: 2px dashed #d97706;
+      background-color: rgba(245, 158, 11, 0.15);
+    }
+    @keyframes subtlePulse {
+      0%, 100% { transform: scale(1); opacity: 0.95; }
+      50% { transform: scale(1.05); opacity: 1; }
+    }
+    .pulse-badge {
+      animation: subtlePulse 2.6s infinite ease-in-out;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP BANKING DESK HEADER -->
+  <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-blue-700 flex items-center justify-center shadow-inner font-extrabold text-base tracking-tight">
+          B/E
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight text-white">ISBP 821 Mini Study Guide No. 02: Drafts</h1>
+            <span class="hidden sm:inline-block text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">
+              Section B (B1–B18) &amp; UCP 600
+            </span>
+          </div>
+          <p class="text-xs text-slate-400">Bills of Exchange Examination, Maturity &amp; CDCS Mastery Lab</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+        <div class="bg-slate-800/90 border border-slate-700 rounded-xl px-3 py-1.5 flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <div>
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 leading-none">Examiner Rank</div>
+            <div id="examinerRank" class="text-xs font-bold text-emerald-300 mt-0.5">Junior Checker</div>
+          </div>
+        </div>
+
+        <div class="bg-slate-800/90 border border-slate-700 rounded-xl px-3 py-1.5 text-center">
+          <div class="text-[10px] uppercase tracking-wider text-slate-400 leading-none">XP Score</div>
+          <div id="xpScore" class="text-xs sm:text-sm font-extrabold text-amber-400 mt-0.5">0 XP</div>
+        </div>
+
+        <div class="bg-slate-800/90 border border-slate-700 rounded-xl px-3 py-1.5 text-center">
+          <div class="text-[10px] uppercase tracking-wider text-slate-400 leading-none">Streak</div>
+          <div id="streakCount" class="text-xs sm:text-sm font-extrabold text-sky-400 mt-0.5">0 🔥</div>
+        </div>
+
+        <button id="openStudyModalBtn" type="button" class="bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition flex items-center gap-2 shadow-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+          <span>B1–B18 Cards &amp; T/F</span>
+          <span id="learnedCounterBadge" class="bg-indigo-950 text-indigo-200 text-[11px] font-bold px-1.5 py-0.5 rounded-md">0/10</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- WORKSPACE & CASE SELECTOR BAR -->
+    <div class="bg-slate-800/80 border-t border-slate-700/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-col md:flex-row md:items-center justify-between gap-2.5">
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0" id="caseTabs">
+          <!-- Populated dynamically by JS -->
+        </div>
+        <div class="flex items-center gap-2 text-xs text-slate-300">
+          <span class="inline-flex items-center gap-1 bg-slate-900/75 px-2.5 py-1 rounded-lg border border-slate-700">
+            <span class="text-indigo-400 font-semibold">Desk Tip:</span> Click any highlighted zone on the Draft to inspect &amp; verify against MT700.
+          </span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN EXAMINATION WORKSPACE -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 flex flex-col gap-5">
+
+    <!-- CASE BRIEFING BANNER -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="caseDifficultyBadge" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-900">
+            Case 1 • ISBP 821 B1–B14 &amp; UCP 600 Art. 6–7
+          </span>
+          <span id="caseStatusBadge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">
+            Pending Examination
+          </span>
+        </div>
+        <h2 id="caseTitle" class="text-lg sm:text-xl font-bold text-slate-900">Exercise A: Bill of Exchange SC-0731-02 &amp; Transhipment B/L</h2>
+        <p id="caseScenario" class="text-xs sm:text-sm text-slate-600 max-w-3xl leading-relaxed">
+          Audit the presented Bill of Exchange (No. SC-0731-02) against SWIFT MT700 Credit HLB/DC/26/0731 and the transhipment Bill of Lading facts. Watch for draft alterations (B14), words vs. figures mismatch (B15), drawee naming (B9–B10), and maturity date rules (B2)!
+        </p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
+        <div class="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs">
+          <div class="text-slate-500 font-medium">Zones Inspected</div>
+          <div class="font-bold text-slate-800 text-sm mt-0.5"><span id="inspectedCount">0</span> / <span id="totalZonesCount">4</span> Checked</div>
+        </div>
+        <button id="resetCaseBtn" type="button" class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold transition">
+          Reset Case
+        </button>
+        <button id="openDecisionModalBtn" type="button" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center justify-center gap-2">
+          <span>Submit Examination Decision</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- SPLIT-SCREEN EXAMINATION DESK -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+      <!-- LEFT PANE: SWIFT MT700 & REFERENCE CONTEXT (5 cols on lg) -->
+      <section class="lg:col-span-5 swift-terminal rounded-2xl overflow-hidden border border-slate-800 flex flex-col">
+        <div class="bg-slate-950 px-4 py-3 border-b border-slate-800 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-indigo-400"></span>
+            <span class="font-mono-swift text-xs font-bold tracking-wider text-indigo-400">SWIFT FIN 700 • DRAFT &amp; TENOR TERMS</span>
+          </div>
+          <span class="text-[11px] font-mono-swift text-slate-400">OPERATIVE</span>
+        </div>
+
+        <div class="p-4 space-y-2.5 font-mono-swift text-xs leading-relaxed max-h-[720px] overflow-y-auto" id="swiftFieldsContainer">
+          <!-- Populated dynamically by JS -->
+        </div>
+
+        <div class="bg-slate-950/90 px-4 py-2.5 border-t border-slate-800 text-[11px] text-slate-400 flex items-center justify-between">
+          <span>Click any MT700 tag to highlight linked Draft zone</span>
+          <span class="text-slate-500">ISBP 821 SEC. B</span>
+        </div>
+      </section>
+
+      <!-- RIGHT PANE: PRESENTED BILL OF EXCHANGE / DRAFT (7 cols on lg) -->
+      <section class="lg:col-span-7 draft-paper rounded-2xl p-5 sm:p-7 relative">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b-2 border-slate-800">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-widest text-indigo-700 block">Negotiable Instrument • Documentary Credit Draft</span>
+            <h3 id="draftDocumentHeaderTitle" class="text-lg sm:text-2xl font-extrabold tracking-tight text-slate-900 uppercase">Bill of Exchange</h3>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-800 border border-indigo-200">
+              Click zones below to verify
+            </span>
+          </div>
+        </div>
+
+        <div id="draftZonesContainer" class="space-y-3.5">
+          <!-- Populated dynamically by JS -->
+        </div>
+
+        <div class="mt-6 pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between text-[11px] text-slate-400">
+          <span>Drawer • Drawee • Payee • Tenor &amp; Maturity (UCP 600 Art. 6 &amp; ISBP B1–B18)</span>
+          <span id="draftRefFooter" class="font-mono-swift">DRAFT NO: SC-0731-02</span>
+        </div>
+      </section>
+    </div>
+
+    <!-- POST-SUBMISSION EVALUATION & ISBP 821 SECTION B FEEDBACK PANEL -->
+    <section id="evaluationResultsPanel" class="hidden bg-white rounded-2xl border-2 border-slate-300 shadow-lg overflow-hidden transition-all">
+      <div id="evalBannerHeader" class="px-5 py-4 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div id="evalVerdictIcon" class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-xl">
+            ✓
+          </div>
+          <div>
+            <h3 id="evalVerdictTitle" class="text-base sm:text-lg font-bold">Examination Complete</h3>
+            <p id="evalVerdictSubtitle" class="text-xs text-slate-300">Review your clause-by-clause ISBP 821 Section B &amp; UCP 600 audit below.</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="text-right">
+            <div class="text-[10px] uppercase tracking-wider text-slate-400">Case XP Earned</div>
+            <div id="evalXpEarned" class="text-base font-extrabold text-amber-400">+150 XP</div>
+          </div>
+          <button id="nextCaseBtn" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold transition shadow">
+            Next Case →
+          </button>
+        </div>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-4">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Clause-by-Clause ISBP 821 Section B &amp; UCP 600 Audit Breakdown</h4>
+        <div id="evalBreakdownList" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Populated dynamically after submission -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ZONE INSPECTION MODAL -->
+  <div id="zoneInspectModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full border border-slate-200 shadow-2xl overflow-hidden transform transition-all">
+      <div class="bg-slate-900 text-white px-5 py-3.5 flex items-center justify-between">
+        <div>
+          <span id="modalZoneTag" class="text-[11px] font-mono-swift uppercase tracking-wider text-indigo-300">Zone Inspection</span>
+          <h4 id="modalZoneTitle" class="text-base font-bold">Draft Field</h4>
+        </div>
+        <button id="closeZoneModalBtn" type="button" class="text-slate-400 hover:text-white p-1 rounded-lg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div class="bg-slate-900 text-slate-200 p-3 rounded-xl border border-slate-700">
+            <div class="text-[10px] font-mono-swift uppercase text-indigo-400 font-bold mb-1" id="modalSwiftRefLabel">MT700 Field</div>
+            <div id="modalSwiftRefText" class="font-mono-swift leading-relaxed">Requirement...</div>
+          </div>
+          <div class="bg-slate-50 text-slate-800 p-3 rounded-xl border border-slate-200">
+            <div class="text-[10px] uppercase text-indigo-700 font-bold mb-1">Presented Draft</div>
+            <div id="modalDraftText" class="font-medium leading-relaxed">Draft Clause...</div>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600">Your Examination Determination</label>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button id="markZoneCleanBtn" type="button" class="p-3 rounded-xl border-2 border-slate-200 hover:border-emerald-500 hover:bg-emerald-50/60 text-left transition flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">✓</span>
+              <div>
+                <div class="text-xs font-bold text-slate-900">Compliant (No Discrepancy)</div>
+                <div class="text-[11px] text-slate-500">Acceptable under ISBP 821 B1–B18</div>
+              </div>
+            </button>
+
+            <button id="markZoneDiscrepantBtn" type="button" class="p-3 rounded-xl border-2 border-slate-200 hover:border-amber-500 hover:bg-amber-50/60 text-left transition flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">!</span>
+              <div>
+                <div class="text-xs font-bold text-slate-900">Flag Discrepancy</div>
+                <div class="text-[11px] text-slate-500">Cite Section B / UCP 600 ground</div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <div id="discrepancyReasonBox" class="hidden space-y-2 pt-1">
+          <label for="discrepancyReasonSelect" class="block text-xs font-bold text-amber-800">Select Exact Discrepancy Ground (Article 16 Notice):</label>
+          <select id="discrepancyReasonSelect" class="w-full text-xs border border-amber-300 bg-amber-50/40 rounded-xl p-2.5 text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-amber-500"></select>
+          <div class="flex justify-end pt-1">
+            <button id="confirmDiscrepancyBtn" type="button" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition">
+              Confirm Discrepancy Flag
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FINAL DECISION MODAL -->
+  <div id="finalDecisionModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full border border-slate-200 shadow-2xl overflow-hidden">
+      <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-mono-swift uppercase tracking-wider text-indigo-300">UCP 600 Art. 14 &amp; Art. 16</span>
+          <h4 class="text-base font-bold">Final Presentation Decision</h4>
+        </div>
+        <button id="closeDecisionModalBtn" type="button" class="text-slate-400 hover:text-white p-1">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <p class="text-xs text-slate-600 leading-relaxed">
+          Based on your audit of the Draft against SWIFT MT700 and UCP 600 / ISBP 821 Section B, what action will your bank take?
+        </p>
+
+        <div id="decisionSummaryBanner" class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-700"></div>
+
+        <div class="space-y-2.5">
+          <button id="submitAcceptBtn" type="button" class="w-full p-3.5 rounded-xl border-2 border-emerald-200 bg-emerald-50/50 hover:bg-emerald-100/70 hover:border-emerald-500 text-left transition flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-emerald-600 text-white flex items-center justify-center font-bold shrink-0">✓</div>
+            <div>
+              <div class="text-sm font-bold text-emerald-950">Accept Draft / Presentation</div>
+              <div class="text-xs text-emerald-800">Honour, accept, or negotiate under UCP 600 Art. 7, 8 &amp; 15.</div>
+            </div>
+          </button>
+
+          <button id="submitRefuseBtn" type="button" class="w-full p-3.5 rounded-xl border-2 border-rose-200 bg-rose-50/50 hover:bg-rose-100/70 hover:border-rose-500 text-left transition flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-rose-600 text-white flex items-center justify-center font-bold shrink-0">✕</div>
+            <div>
+              <div class="text-sm font-bold text-rose-950">Refuse Draft (Article 16 Notice)</div>
+              <div class="text-xs text-rose-800">Issue single notice of refusal stating valid discrepancies.</div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ISBP SECTION B FLASHCARDS & LIGHTNING TRUE/FALSE DRILL MODAL -->
+  <div id="studyLibraryModal" class="fixed inset-0 bg-slate-900/65 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col border border-slate-200 shadow-2xl overflow-hidden">
+      <div class="bg-slate-900 text-white px-5 py-4 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div>
+          <span class="text-[11px] uppercase tracking-wider text-indigo-300 font-bold">ISBP 821 Section B • Drafts (Paragraphs B1–B18)</span>
+          <h3 class="text-lg font-bold">Section B Rule Flashcards &amp; Lightning True/False Drill</h3>
+        </div>
+        <div class="flex items-center gap-3">
+          <span id="modalMasteryProgress" class="text-xs font-bold bg-indigo-500/20 text-indigo-200 border border-indigo-400/30 px-3 py-1 rounded-full">
+            0 / 10 Mastered
+          </span>
+          <button id="closeStudyModalBtn" type="button" class="text-slate-400 hover:text-white p-1">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-slate-800 px-5 py-2 flex items-center gap-2 border-t border-slate-700 shrink-0">
+        <button id="tabFlashcardsBtn" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition">
+          1. B1–B18 Flashcards (10 Rules)
+        </button>
+        <button id="tabTfDrillBtn" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:bg-slate-700 transition">
+          2. Lightning True / False Drill (8 Qs)
+        </button>
+      </div>
+
+      <div id="flashcardsTabContent" class="p-5 overflow-y-auto space-y-4 bg-slate-50 flex-1"></div>
+
+      <div id="tfDrillTabContent" class="hidden p-5 overflow-y-auto space-y-4 bg-slate-50 flex-1">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h4 class="text-sm font-bold text-slate-900">Instant-Feedback ISBP 821 Section B &amp; UCP 600 Drill</h4>
+            <p class="text-xs text-slate-500">Test your mastery on Bills of Exchange, maturity dates, drawees &amp; alterations. (+10 XP each)</p>
+          </div>
+          <span id="tfScoreBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-indigo-100 text-indigo-800">
+            Answered: 0 / 8
+          </span>
+        </div>
+        <div id="tfQuestionsList" class="space-y-3.5"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastMessage" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-xl border border-slate-700 items-center gap-2">
+    <span id="toastIcon" class="text-emerald-400">✓</span>
+    <span id="toastText">Saved!</span>
+  </div>
+
+  <script>
+    const RULE_FLASHCARDS = [
+      {
+        id: 'isbp-b1',
+        citation: 'ISBP 821 Paragraph B1 & UCP 600 Art. 2',
+        title: 'Draft Tenor & Availability Alignment',
+        prompt: 'What is a draft, and how must its tenor match the credit?',
+        rule: 'A draft (bill of exchange) is a written unconditional order signed by the drawer ordering the drawee to pay a sum of money on demand (at sight) or at a determinable future time. Its tenor must align with the credit\'s availability terms (Field 41a & Field 42C).',
+        trapNote: 'Exam Tip: A draft is a payment/negotiation instrument—not evidence of shipment or goods title.'
+      },
+      {
+        id: 'isbp-b2',
+        citation: 'ISBP 821 Paragraph B2(a)–(e)',
+        title: 'Calculating Maturity Dates on Usance Drafts',
+        prompt: 'How do you calculate the maturity date for "90 days after B/L date" when transhipment occurs on a single B/L?',
+        rule: 'Under ISBP 821 B2(e), when a single bill of lading covers transhipment from port of loading to final destination, the shipment date (on-board / goods-loaded date) is the trigger date from which the tenor period (e.g., 90 days) is counted.',
+        trapNote: 'Calendar Count: Count forward the exact tenor days from the applicable B/L shipment date (e.g., 14 Mar 2026 + 90 days = 12 Jun 2026).'
+      },
+      {
+        id: 'isbp-b3-b6',
+        citation: 'ISBP 821 Paragraphs B3–B6',
+        title: 'Payee ("Pay to the Order of...") & Endorsement',
+        prompt: 'Who is named as Payee on a draft drawn under a documentary credit?',
+        rule: 'Under ISBP 821 B3–B6, if the credit does not specify a payee, the draft may be payable to the order of the drawer, the negotiating/nominated bank, or another designated party, and must be properly endorsed where required for negotiation or collection.',
+        trapNote: 'Check: Ensure the Payee wording does not contradict credit instructions or restrictive availability.'
+      },
+      {
+        id: 'isbp-b9-b10',
+        citation: 'ISBP 821 Paragraphs B9–B10 & UCP 600 Art. 6(c)',
+        title: 'Drawee on a Draft (Including Negotiation Credits)',
+        prompt: 'On whom must a draft be drawn when a credit is available by negotiation?',
+        rule: 'Under UCP 600 Art. 6(c) and ISBP 821 B9–B10, a credit MUST NOT be issued available by a draft drawn on the applicant. When available with any bank by negotiation, a draft is drawn on a bank other than the nominated bank (as stated in the credit). When available by acceptance, it is drawn on the bank accepting the draft.',
+        trapNote: 'Classic CDCS Trap: Never draw a credit draft on the Applicant (UCP 600 Art. 6(c))!'
+      },
+      {
+        id: 'isbp-b11-b12',
+        citation: 'ISBP 821 Paragraphs B11–B12',
+        title: 'Draft Amount, Currency & Tenor Wording',
+        prompt: 'Must the draft amount equal the full invoice amount or can it match the credit drawing?',
+        rule: 'Under ISBP 821 B11–B12, the draft currency must match the credit currency, and the amount must not exceed what is permitted under the credit and the accompanying documents (e.g., commercial invoice / partial drawing rules).',
+        trapNote: 'Watch: Currency code mismatches or amounts exceeding available LC balance are discrepancies.'
+      },
+      {
+        id: 'isbp-b14',
+        citation: 'ISBP 821 Paragraph B14(a)–(b)',
+        title: 'Alterations & Corrections on a Draft',
+        prompt: 'Can an alteration or strike-through on a draft be cured by authentication or initials?',
+        rule: 'NO! Under ISBP 821 Paragraph B14(b), any alteration or correction on a draft (such as striking out a date or number and writing a replacement, even with initials/authentication) renders the draft discrepant.',
+        trapNote: 'High-Yield Contrast: Drafts (ISBP B14) CANNOT be altered even if authenticated; Bills of Lading (ISBP E25) CAN be altered if properly authenticated!'
+      },
+      {
+        id: 'isbp-b15',
+        citation: 'ISBP 821 Paragraph B15',
+        title: 'Amount in Words vs. Amount in Figures',
+        prompt: 'What happens if the amount in words differs from the amount in figures on a draft?',
+        rule: 'Under ISBP 821 Paragraph B15, the amount in words and the amount in figures MUST agree (and match the currency). A discrepancy between words and figures on a draft is a discrepancy under UCP 600 / ISBP 821.',
+        trapNote: 'Case 1 Trap: "Four Hundred Eighty-Six Thousand" (486,000) vs. "USD 468,000.00" is a classic words-vs-figures discrepancy!'
+      },
+      {
+        id: 'isbp-b16',
+        citation: 'ISBP 821 Paragraph B16',
+        title: 'Drawer Signature Requirement',
+        prompt: 'What is required for a draft to be valid as to signature?',
+        rule: 'Under ISBP 821 Paragraph B16, a draft must be signed by the drawer (typically the beneficiary, unless otherwise specified in the credit) in a manner consistent with its name/capacity.',
+        trapNote: 'Check: Unsigned drafts or drafts lacking proper drawer execution cannot be honoured/accepted.'
+      },
+      {
+        id: 'isbp-b17',
+        citation: 'ISBP 821 Paragraph B17',
+        title: 'Stating Tenor Without Contradiction',
+        prompt: 'What are acceptable ways to state tenor on a usance draft?',
+        rule: 'Under ISBP 821 Paragraph B17, tenor must clearly state a sight or determinable future payment date/period (such as "90 days after B/L date") without ambiguous or conflicting maturity wording.',
+        trapNote: 'Rule: Tenor on the draft must match Field 42C of the MT700.'
+      },
+      {
+        id: 'isbp-b18',
+        citation: 'ISBP 821 Paragraph B18',
+        title: 'Indications on Drafts & Credit Compliance',
+        prompt: 'Can a draft contain extra conditions or remarks not authorized by the credit?',
+        rule: 'Under ISBP 821 Paragraph B18, a draft must not contain conditions or stipulations that alter the unconditional payment order or conflict with the documentary credit terms.',
+        trapNote: 'Keep it clean: Drafts remain unconditional orders to pay.'
+      }
+    ];
+
+    const TF_QUESTIONS = [
+      {
+        id: 'b-tf-1',
+        statement: 'Under ISBP 821 Paragraph B14(b), an alteration on a draft is acceptable if initialed and stamped by the beneficiary.',
+        answer: false,
+        citation: 'ISBP 821 Paragraph B14(b)',
+        explanation: 'FALSE. Under ISBP 821 B14(b), alterations on a draft are discrepant even if authenticated/initialed.'
+      },
+      {
+        id: 'b-tf-2',
+        statement: 'If a draft states "Four Hundred Eighty-Six Thousand" in words and "USD 468,000.00" in figures, it is discrepant under ISBP 821 Paragraph B15.',
+        answer: true,
+        citation: 'ISBP 821 Paragraph B15',
+        explanation: 'TRUE. Amount in words ($486,000) and amount in figures ($468,000) do not match.'
+      },
+      {
+        id: 'b-tf-3',
+        statement: 'Under UCP 600 sub-article 6(c), a credit may be issued available by a draft drawn on the applicant.',
+        answer: false,
+        citation: 'UCP 600 Art. 6(c) & ISBP 821 B9',
+        explanation: 'FALSE. A credit must NOT be issued available by a draft drawn on the applicant.'
+      },
+      {
+        id: 'b-tf-4',
+        statement: 'When a credit is available with any bank by negotiation, a draft is drawn on a bank other than the nominated bank, as stated in the credit.',
+        answer: true,
+        citation: 'UCP 600 Art. 6(c) & ISBP 821 B10',
+        explanation: 'TRUE. Under negotiation availability, the draft is drawn on a bank other than the nominated bank as specified in the credit.'
+      },
+      {
+        id: 'b-tf-5',
+        statement: 'Under ISBP 821 Paragraph B2(e), when a single B/L covers transhipment from Shekou (feeder 10 Mar) to Shanghai (ocean 14 Mar), the shipment date for counting tenor is the applicable shipment/on-board date on that single B/L.',
+        answer: true,
+        citation: 'ISBP 821 Paragraph B2(e)',
+        explanation: 'TRUE. The shipment date on the single B/L governs the maturity calculation period.'
+      },
+      {
+        id: 'b-tf-6',
+        statement: 'A draft can be accepted under UCP 600 Article 2 by a bank signing on the face of the draft and indicating acceptance.',
+        answer: true,
+        citation: 'UCP 600 Art. 2 & ISBP 821 B1',
+        explanation: 'TRUE. Acceptance is the drawee/bank\'s undertaking to pay at maturity on a time/usance draft.'
+      },
+      {
+        id: 'b-tf-7',
+        statement: 'An unsigned draft presented under a sight or usance draft credit is compliant if the commercial invoice is signed.',
+        answer: false,
+        citation: 'ISBP 821 Paragraph B16',
+        explanation: 'FALSE. The draft itself must be signed by the drawer.'
+      },
+      {
+        id: 'b-tf-8',
+        statement: 'If Field 42C requires "90 DAYS AFTER B/L DATE" and the draft reads "AT SIGHT", the draft complies with the credit.',
+        answer: false,
+        citation: 'UCP 600 Art. 6 & ISBP 821 B17',
+        explanation: 'FALSE. The draft tenor must match the tenor required by the credit (90 days after B/L date).'
+      }
+    ];
+
+    const CASES = [
+      {
+        id: 'draft-case-1',
+        shortTitle: 'Case 1: Ex. A Draft SC-0731-02',
+        difficulty: 'Case 1 • ISBP 821 B2(e), B14, B15 & UCP 600 Art. 6',
+        title: 'Exercise A: Bill of Exchange SC-0731-02 & Transhipment B/L Audit',
+        scenario: 'Examine Bill of Exchange No. SC-0731-02 against SWIFT MT700 Credit HLB/DC/26/0731 and the transhipment B/L facts (Shekou feeder 10 Mar 2026; Shanghai ocean 14 Mar 2026). Spot every draft discrepancy!',
+        draftDocTitle: 'Bill of Exchange',
+        draftRef: 'DRAFT NO: SC-0731-02',
+        isCleanPresentation: false,
+        swiftFields: [
+          { tag: ':20:', name: 'Documentary Credit Number', value: 'HLB/DC/26/0731', linkedZone: null },
+          { tag: ':41a:', name: 'Available With ... By ...', value: 'ANY BANK BY ACCEPTANCE', linkedZone: 'zone-drawee' },
+          { tag: ':42C:', name: 'Drafts at ...', value: '90 DAYS AFTER B/L DATE', linkedZone: 'zone-date-tenor' },
+          { tag: ':42a:', name: 'Drawee', value: 'HRBLGB99 (HARBOURLINE BANK PLC)', linkedZone: 'zone-drawee' },
+          { tag: ':32B:', name: 'Currency Code, Amount', value: 'USD 468,000.00', linkedZone: 'zone-amount' },
+          { tag: ':47A:', name: 'Additional Conditions', value: '+ NO ALTERATIONS ALLOWED ON DRAFTS\n[B/L TRANSIT: SHEKOU 10 MAR 2026 -> SHANGHAI 14 MAR 2026]', linkedZone: 'zone-date-tenor' }
+        ],
+        discrepancyOptions: [
+          { id: 'disc-draft-alteration', label: 'Date on draft has a strike-through alteration ("[24 struck out] 26 Mar 2026 LW") — ISBP 821 B14(b) & Field 47A' },
+          { id: 'disc-words-vs-figures', label: 'Amount in words ("Four Hundred Eighty-Six Thousand" / $486,000) differs from figures ("USD 468,000.00") — ISBP 821 B15' },
+          { id: 'disc-wrong-drawee', label: 'Draft drawn on Applicant instead of Drawee bank — UCP 600 Art. 6(c) & ISBP 821 B9' },
+          { id: 'disc-wrong-tenor', label: 'Draft tenor states "AT SIGHT" instead of "90 DAYS AFTER B/L DATE" — ISBP 821 B17' }
+        ],
+        zones: [
+          {
+            id: 'zone-date-tenor',
+            label: 'Zone 1 • Draft Date, Alteration & Tenor (Field 42C)',
+            swiftRefTag: 'MT700 Field 42C & 47A | ISBP 821 B2(e), B14(b) & B17',
+            swiftRefSnippet: '42C: 90 DAYS AFTER B/L DATE | No alterations allowed on drafts',
+            htmlContent: `
+              <div class="space-y-1.5 text-xs">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div><span class="font-bold text-slate-700">Tenor:</span> <span class="font-mono-swift font-bold text-slate-900">90 DAYS AFTER B/L DATE</span></div>
+                  <div class="px-2.5 py-1 rounded bg-rose-100 text-rose-900 font-mono-swift font-bold border border-rose-300">
+                    Date: [24 struck out] 26 Mar 2026 LW
+                  </div>
+                </div>
+                <div class="text-[11px] text-slate-600">
+                  B/L Shipment Ref: 14 Mar 2026 (90 days from 14 Mar 2026 = 12 Jun 2026 under B2(e))
+                </div>
+              </div>
+            `,
+            isDiscrepant: true,
+            expectedReasonId: 'disc-draft-alteration',
+            ruleId: 'isbp-b14',
+            explanation: 'DISCREPANT (ISBP 821 B14(b) & Field 47A): Striking out a date ("24 struck out") and writing a replacement ("26 Mar 2026 LW") is a draft alteration. Under ISBP 821 B14(b), alterations on drafts are discrepant even if initialed/authenticated.'
+          },
+          {
+            id: 'zone-amount',
+            label: 'Zone 2 • Amount in Words vs. Amount in Figures (Field 32B)',
+            swiftRefTag: 'MT700 Field 32B (USD 468,000.00) | ISBP 821 B15',
+            swiftRefSnippet: '32B: USD 468,000.00 | Words and figures must agree',
+            htmlContent: `
+              <div class="space-y-1.5 text-xs">
+                <div class="p-2 rounded-lg bg-rose-50/80 border border-rose-300">
+                  <span class="font-bold text-slate-700">Words:</span>
+                  <span class="font-mono-swift font-extrabold text-rose-900">FOUR HUNDRED EIGHTY-SIX THOUSAND US DOLLARS ONLY</span>
+                </div>
+                <div class="p-2 rounded-lg bg-white border border-slate-200">
+                  <span class="font-bold text-slate-700">Figures:</span>
+                  <span class="font-mono-swift font-extrabold text-slate-900">USD 468,000.00</span>
+                </div>
+              </div>
+            `,
+            isDiscrepant: true,
+            expectedReasonId: 'disc-words-vs-figures',
+            ruleId: 'isbp-b15',
+            explanation: 'DISCREPANT (ISBP 821 B15): The amount in words ("Four Hundred Eighty-Six Thousand" = $486,000) conflicts with the amount in figures ("USD 468,000.00"). Words and figures must match.'
+          },
+          {
+            id: 'zone-drawee',
+            label: 'Zone 3 • Drawee Bank (Field 42a)',
+            swiftRefTag: 'MT700 Field 42a (HRBLGB99) | UCP 600 Art. 6(c) & ISBP 821 B9–B10',
+            swiftRefSnippet: 'Drawee: HARBOURLINE BANK PLC (HRBLGB99)',
+            htmlContent: `
+              <div class="text-xs">
+                <div class="text-[10px] font-bold uppercase text-slate-400">Drawn On (Drawee):</div>
+                <div class="font-extrabold text-slate-900">HARBOURLINE BANK PLC (SWIFT: HRBLGB99)</div>
+              </div>
+            `,
+            isDiscrepant: false,
+            expectedReasonId: null,
+            ruleId: 'isbp-b9-b10',
+            explanation: 'COMPLIANT (UCP 600 Art. 6(c) & ISBP 821 B9–B10): The draft is properly drawn on Harbourline Bank PLC (HRBLGB99) as required by Field 42a, not on the applicant.'
+          },
+          {
+            id: 'zone-drawer-payee',
+            label: 'Zone 4 • Payee & Drawer Signature',
+            swiftRefTag: 'ISBP 821 B3–B6 & B16',
+            swiftRefSnippet: 'Payable to order of Beneficiary/Nominated Bank; signed by Drawer',
+            htmlContent: `
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                <div class="bg-white p-2 rounded-lg border border-slate-200">
+                  <div class="text-[10px] font-bold uppercase text-slate-400">Pay To The Order Of:</div>
+                  <div class="font-bold text-slate-900">SUNCREST EXPORTS LTD.</div>
+                </div>
+                <div class="bg-white p-2 rounded-lg border border-slate-200">
+                  <div class="text-[10px] font-bold uppercase text-slate-400">Signed By (Drawer):</div>
+                  <div class="font-bold text-slate-900">SUNCREST EXPORTS LTD. (Auth. Signatory)</div>
+                </div>
+              </div>
+            `,
+            isDiscrepant: false,
+            expectedReasonId: null,
+            ruleId: 'isbp-b16',
+            explanation: 'COMPLIANT (ISBP 821 B3–B6 & B16): Payee is clearly indicated and the draft is signed by the drawer.'
+          }
+        ]
+      },
+      {
+        id: 'draft-case-2',
+        shortTitle: 'Case 2: Complying Usance Draft',
+        difficulty: 'Case 2 • Clean Draft Verification (ISBP B1–B18)',
+        title: 'Exercise B: Complying 60-Day Sight/Date Draft Audit',
+        scenario: 'Inspect this 60-days-after-B/L-date draft where words, figures, drawee, tenor, and drawer signature align cleanly with the credit.',
+        draftDocTitle: 'Bill of Exchange',
+        draftRef: 'DRAFT NO: EX-2026-109',
+        isCleanPresentation: true,
+        swiftFields: [
+          { tag: ':20:', name: 'Documentary Credit Number', value: 'LC2026BH00512', linkedZone: null },
+          { tag: ':41a:', name: 'Available With ... By ...', value: 'ANY BANK BY ACCEPTANCE', linkedZone: 'zone-drawee-2' },
+          { tag: ':42C:', name: 'Drafts at ...', value: '60 DAYS AFTER B/L DATE', linkedZone: 'zone-tenor-2' },
+          { tag: ':42a:', name: 'Drawee', value: 'GULF COMMERCIAL BANK BSC (GCBKBHBM)', linkedZone: 'zone-drawee-2' },
+          { tag: ':32B:', name: 'Currency Code, Amount', value: 'EUR 125,000.00', linkedZone: 'zone-amount-2' }
+        ],
+        discrepancyOptions: [
+          { id: 'disc-words-mismatch-2', label: 'Words and figures do not match — ISBP 821 B15' },
+          { id: 'disc-tenor-mismatch-2', label: 'Tenor does not match Field 42C — ISBP 821 B17' },
+          { id: 'disc-missing-sig-2', label: 'Draft missing drawer signature — ISBP 821 B16' }
+        ],
+        zones: [
+          {
+            id: 'zone-tenor-2',
+            label: 'Zone 1 • Draft Tenor & Issue Date',
+            swiftRefTag: 'MT700 Field 42C | ISBP 821 B2 & B17',
+            swiftRefSnippet: '42C: 60 DAYS AFTER B/L DATE',
+            htmlContent: `
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div><span class="font-bold text-slate-700">Tenor:</span> <span class="font-mono-swift font-bold text-slate-900">60 DAYS AFTER B/L DATE</span></div>
+                <div class="font-mono-swift text-slate-700">Date of Issue: 05 NOV 2026 (No alterations)</div>
+              </div>
+            `,
+            isDiscrepant: false,
+            expectedReasonId: null,
+            ruleId: 'isbp-b17',
+            explanation: 'COMPLIANT (ISBP 821 B2, B14 & B17): Tenor matches Field 42C ("60 DAYS AFTER B/L DATE") with no alterations.'
+          },
+          {
+            id: 'zone-amount-2',
+            label: 'Zone 2 • Amount in Words & Figures',
+            swiftRefTag: 'MT700 Field 32B (EUR 125,000.00) | ISBP 821 B11 & B15',
+            swiftRefSnippet: '32B: EUR 125,000.00',
+            htmlContent: `
+              <div class="text-xs space-y-1">
+                <div><span class="font-bold text-slate-700">Words:</span> <span class="font-mono-swift font-bold text-slate-900">ONE HUNDRED TWENTY-FIVE THOUSAND EUROS ONLY</span></div>
+                <div><span class="font-bold text-slate-700">Figures:</span> <span class="font-mono-swift font-bold text-slate-900">EUR 125,000.00</span></div>
+              </div>
+            `,
+            isDiscrepant: false,
+            expectedReasonId: null,
+            ruleId: 'isbp-b15',
+            explanation: 'COMPLIANT (ISBP 821 B11 & B15): Currency (EUR) and amount (125,000.00) match in both words and figures.'
+          },
+          {
+            id: 'zone-drawee-2',
+            label: 'Zone 3 • Drawee Bank',
+            swiftRefTag: 'MT700 Field 42a | UCP 600 Art. 6(c) & ISBP 821 B9',
+            swiftRefSnippet: 'Drawee: GULF COMMERCIAL BANK BSC (GCBKBHBM)',
+            htmlContent: `
+              <div class="text-xs">
+                <div class="font-bold text-slate-900">GULF COMMERCIAL BANK BSC (GCBKBHBM)</div>
+              </div>
+            `,
+            isDiscrepant: false,
+            expectedReasonId: null,
+            ruleId: 'isbp-b9-b10',
+            explanation: 'COMPLIANT (UCP 600 Art. 6(c) & ISBP 821 B9): Drawn on the drawee bank specified in Field 42a.'
+          },
+          {
+            id: 'zone-sig-2',
+            label: 'Zone 4 • Payee & Drawer Signature',
+            swiftRefTag: 'ISBP 821 B3–B6 & B16',
+            swiftRefSnippet: 'Payable to order of Drawer; signed by Drawer',
+            htmlContent: `
+              <div class="text-xs">
+                <div><span class="font-bold text-slate-700">Pay to order of:</span> MEDITERRANEAN FOODS SPA • <span class="font-bold text-slate-700">Signed:</span> MEDITERRANEAN FOODS SPA</div>
+              </div>
+            `,
+            isDiscrepant: false,
+            expectedReasonId: null,
+            ruleId: 'isbp-b16',
+            explanation: 'COMPLIANT (ISBP 821 B3–B6 & B16): Payee and drawer signature are complete and consistent.'
+          }
+        ]
+      }
+    ];
+
+    const state = {
+      currentCaseIndex: 0,
+      xp: 0,
+      streak: 0,
+      completedCases: new Set(),
+      learnedRules: new Set(),
+      zoneAnnotations: {},
+      submitted: false,
+      activeZoneId: null,
+      tfAnswers: {}
+    };
+
+    const el = {
+      examinerRank: document.getElementById('examinerRank'),
+      xpScore: document.getElementById('xpScore'),
+      streakCount: document.getElementById('streakCount'),
+      learnedCounterBadge: document.getElementById('learnedCounterBadge'),
+      caseTabs: document.getElementById('caseTabs'),
+      caseDifficultyBadge: document.getElementById('caseDifficultyBadge'),
+      caseStatusBadge: document.getElementById('caseStatusBadge'),
+      caseTitle: document.getElementById('caseTitle'),
+      caseScenario: document.getElementById('caseScenario'),
+      inspectedCount: document.getElementById('inspectedCount'),
+      totalZonesCount: document.getElementById('totalZonesCount'),
+      swiftFieldsContainer: document.getElementById('swiftFieldsContainer'),
+      draftDocumentHeaderTitle: document.getElementById('draftDocumentHeaderTitle'),
+      draftZonesContainer: document.getElementById('draftZonesContainer'),
+      draftRefFooter: document.getElementById('draftRefFooter'),
+      evaluationResultsPanel: document.getElementById('evaluationResultsPanel'),
+      evalBannerHeader: document.getElementById('evalBannerHeader'),
+      evalVerdictIcon: document.getElementById('evalVerdictIcon'),
+      evalVerdictTitle: document.getElementById('evalVerdictTitle'),
+      evalVerdictSubtitle: document.getElementById('evalVerdictSubtitle'),
+      evalXpEarned: document.getElementById('evalXpEarned'),
+      evalBreakdownList: document.getElementById('evalBreakdownList'),
+      zoneInspectModal: document.getElementById('zoneInspectModal'),
+      modalZoneTag: document.getElementById('modalZoneTag'),
+      modalZoneTitle: document.getElementById('modalZoneTitle'),
+      modalSwiftRefLabel: document.getElementById('modalSwiftRefLabel'),
+      modalSwiftRefText: document.getElementById('modalSwiftRefText'),
+      modalDraftText: document.getElementById('modalDraftText'),
+      discrepancyReasonBox: document.getElementById('discrepancyReasonBox'),
+      discrepancyReasonSelect: document.getElementById('discrepancyReasonSelect'),
+      finalDecisionModal: document.getElementById('finalDecisionModal'),
+      decisionSummaryBanner: document.getElementById('decisionSummaryBanner'),
+      studyLibraryModal: document.getElementById('studyLibraryModal'),
+      modalMasteryProgress: document.getElementById('modalMasteryProgress'),
+      flashcardsTabContent: document.getElementById('flashcardsTabContent'),
+      tfDrillTabContent: document.getElementById('tfDrillTabContent'),
+      tfQuestionsList: document.getElementById('tfQuestionsList'),
+      tfScoreBadge: document.getElementById('tfScoreBadge'),
+      toastMessage: document.getElementById('toastMessage'),
+      toastText: document.getElementById('toastText')
+    };
+
+    function getExaminerRank(xp) {
+      if (xp >= 500) return 'CDCS Master Examiner';
+      if (xp >= 250) return 'Senior Trade Checker';
+      if (xp >= 100) return 'Associate Examiner';
+      return 'Junior Checker';
+    }
+
+    function showToast(message) {
+      el.toastText.textContent = message;
+      el.toastMessage.classList.remove('hidden');
+      el.toastMessage.classList.add('flex');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        el.toastMessage.classList.add('hidden');
+        el.toastMessage.classList.remove('flex');
+      }, 2600);
+    }
+
+    function updateHeaderStats() {
+      el.xpScore.textContent = `${state.xp} XP`;
+      el.streakCount.textContent = `${state.streak} 🔥`;
+      el.examinerRank.textContent = getExaminerRank(state.xp);
+      el.learnedCounterBadge.textContent = `${state.learnedRules.size}/${RULE_FLASHCARDS.length}`;
+      el.modalMasteryProgress.textContent = `${state.learnedRules.size} / ${RULE_FLASHCARDS.length} Mastered`;
+    }
+
+    function renderCaseTabs() {
+      el.caseTabs.innerHTML = CASES.map((c, idx) => {
+        const isActive = idx === state.currentCaseIndex;
+        const isDone = state.completedCases.has(c.id);
+        return `
+          <button
+            type="button"
+            onclick="selectCase(${idx})"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition flex items-center gap-1.5 border ${
+              isActive
+                ? 'bg-indigo-600 text-white border-indigo-500 shadow-xs'
+                : 'bg-slate-900/65 text-slate-300 border-slate-700 hover:bg-slate-700/70'
+            }"
+          >
+            <span>${c.shortTitle}</span>
+            ${isDone ? '<span class="text-emerald-300 font-bold">✓</span>' : ''}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCase(index) {
+      state.currentCaseIndex = index;
+      state.zoneAnnotations = {};
+      state.submitted = false;
+      state.activeZoneId = null;
+      el.evaluationResultsPanel.classList.add('hidden');
+      renderCaseTabs();
+      renderCurrentCase();
+    }
+
+    function renderCurrentCase() {
+      const currentCase = CASES[state.currentCaseIndex];
+      el.caseDifficultyBadge.textContent = currentCase.difficulty;
+      el.caseTitle.textContent = currentCase.title;
+      el.caseScenario.textContent = currentCase.scenario;
+      el.draftDocumentHeaderTitle.textContent = currentCase.draftDocTitle;
+      el.draftRefFooter.textContent = currentCase.draftRef;
+      el.totalZonesCount.textContent = currentCase.zones.length;
+
+      if (state.submitted) {
+        el.caseStatusBadge.textContent = 'Audited & Graded';
+        el.caseStatusBadge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+      } else {
+        el.caseStatusBadge.textContent = 'Pending Examination';
+        el.caseStatusBadge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600';
+      }
+
+      el.swiftFieldsContainer.innerHTML = currentCase.swiftFields.map(field => `
+        <div
+          class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-indigo-500/60 transition cursor-pointer group"
+          onclick="highlightLinkedZone('${field.linkedZone || ''}')"
+        >
+          <div class="flex items-center justify-between text-[11px] mb-1">
+            <span class="text-indigo-400 font-bold">${field.tag} ${field.name}</span>
+            ${field.linkedZone ? '<span class="text-[10px] text-slate-500 group-hover:text-indigo-300">Compare ↗</span>' : ''}
+          </div>
+          <div class="text-slate-100 whitespace-pre-line">${field.value}</div>
+        </div>
+      `).join('');
+
+      const inspectedCount = Object.keys(state.zoneAnnotations).length;
+      el.inspectedCount.textContent = inspectedCount;
+
+      el.draftZonesContainer.innerHTML = currentCase.zones.map(zone => {
+        const annotation = state.zoneAnnotations[zone.id];
+        let zoneStateClass = '';
+        let statusPill = `<span class="pulse-badge text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 border border-indigo-200">Inspect</span>`;
+
+        if (!state.submitted) {
+          if (annotation?.status === 'clean') {
+            zoneStateClass = 'marked-clean';
+            statusPill = `<span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">✓ Marked Compliant</span>`;
+          } else if (annotation?.status === 'discrepant') {
+            zoneStateClass = 'marked-discrepant';
+            statusPill = `<span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300">! Discrepancy Flagged</span>`;
+          }
+        } else {
+          const userFlagged = annotation?.status === 'discrepant';
+          if (zone.isDiscrepant && userFlagged) {
+            zoneStateClass = 'eval-correct-disc';
+            statusPill = `<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-rose-600 text-white">✓ Valid Discrepancy Caught</span>`;
+          } else if (zone.isDiscrepant && !userFlagged) {
+            zoneStateClass = 'eval-missed-disc';
+            statusPill = `<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 border border-rose-400">✕ Missed Discrepancy</span>`;
+          } else if (!zone.isDiscrepant && userFlagged) {
+            zoneStateClass = 'eval-false-positive';
+            statusPill = `<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-amber-500 text-white">⚠ False Discrepancy (Complies!)</span>`;
+          } else {
+            zoneStateClass = 'eval-correct-clean';
+            statusPill = `<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-600 text-white">✓ Confirmed Compliant</span>`;
+          }
+        }
+
+        return `
+          <div
+            id="dom-${zone.id}"
+            onclick="openZoneInspectModal('${zone.id}')"
+            class="inspect-zone p-3.5 sm:p-4 bg-slate-50/75 border border-slate-200/95 ${zoneStateClass}"
+          >
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">${zone.label}</span>
+              ${statusPill}
+            </div>
+            <div>${zone.htmlContent}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function highlightLinkedZone(zoneId) {
+      if (!zoneId) return;
+      const target = document.getElementById(`dom-${zoneId}`);
+      if (!target) return;
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      target.classList.add('zone-active');
+      setTimeout(() => target.classList.remove('zone-active'), 1400);
+    }
+
+    function openZoneInspectModal(zoneId) {
+      const currentCase = CASES[state.currentCaseIndex];
+      const zone = currentCase.zones.find(z => z.id === zoneId);
+      if (!zone) return;
+
+      if (state.submitted) {
+        showToast('Case already submitted! Review the audit breakdown below or click Reset Case.');
+        return;
+      }
+
+      state.activeZoneId = zoneId;
+      el.modalZoneTag.textContent = zone.swiftRefTag;
+      el.modalZoneTitle.textContent = zone.label;
+      el.modalSwiftRefLabel.textContent = zone.swiftRefTag;
+      el.modalSwiftRefText.textContent = zone.swiftRefSnippet;
+      el.modalDraftText.innerHTML = zone.htmlContent;
+
+      el.discrepancyReasonSelect.innerHTML = currentCase.discrepancyOptions.map(opt =>
+        `<option value="${opt.id}">${opt.label}</option>`
+      ).join('');
+
+      const existing = state.zoneAnnotations[zoneId];
+      if (existing?.status === 'discrepant') {
+        el.discrepancyReasonBox.classList.remove('hidden');
+        if (existing.reasonId) el.discrepancyReasonSelect.value = existing.reasonId;
+      } else {
+        el.discrepancyReasonBox.classList.add('hidden');
+      }
+
+      el.zoneInspectModal.classList.remove('hidden');
+      el.zoneInspectModal.classList.add('flex');
+    }
+
+    function closeZoneInspectModal() {
+      el.zoneInspectModal.classList.add('hidden');
+      el.zoneInspectModal.classList.remove('flex');
+      state.activeZoneId = null;
+    }
+
+    document.getElementById('closeZoneModalBtn').addEventListener('click', closeZoneInspectModal);
+
+    document.getElementById('markZoneCleanBtn').addEventListener('click', () => {
+      if (!state.activeZoneId) return;
+      state.zoneAnnotations[state.activeZoneId] = { status: 'clean', reasonId: null };
+      closeZoneInspectModal();
+      renderCurrentCase();
+      showToast('Draft clause marked Compliant under ISBP 821 Section B.');
+    });
+
+    document.getElementById('markZoneDiscrepantBtn').addEventListener('click', () => {
+      el.discrepancyReasonBox.classList.remove('hidden');
+    });
+
+    document.getElementById('confirmDiscrepancyBtn').addEventListener('click', () => {
+      if (!state.activeZoneId) return;
+      const reasonId = el.discrepancyReasonSelect.value;
+      state.zoneAnnotations[state.activeZoneId] = { status: 'discrepant', reasonId };
+      closeZoneInspectModal();
+      renderCurrentCase();
+      showToast('Discrepancy flagged for Article 16 notice.');
+    });
+
+    document.getElementById('openDecisionModalBtn').addEventListener('click', () => {
+      if (state.submitted) {
+        el.evaluationResultsPanel.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+      const flaggedCount = Object.values(state.zoneAnnotations).filter(a => a.status === 'discrepant').length;
+      el.decisionSummaryBanner.innerHTML = flaggedCount === 0
+        ? `You have flagged <strong>0 discrepancies</strong> across the Draft. If all clauses comply, select <strong>Accept Draft / Presentation</strong>.`
+        : `You have flagged <strong>${flaggedCount} discrepanc${flaggedCount === 1 ? 'y' : 'ies'}</strong>. Select <strong>Refuse Draft (Article 16 Notice)</strong> if the Draft is discrepant.`;
+
+      el.finalDecisionModal.classList.remove('hidden');
+      el.finalDecisionModal.classList.add('flex');
+    });
+
+    document.getElementById('closeDecisionModalBtn').addEventListener('click', () => {
+      el.finalDecisionModal.classList.add('hidden');
+      el.finalDecisionModal.classList.remove('flex');
+    });
+
+    document.getElementById('submitAcceptBtn').addEventListener('click', () => evaluateSubmission('accept'));
+    document.getElementById('submitRefuseBtn').addEventListener('click', () => evaluateSubmission('refuse'));
+
+    function evaluateSubmission(decision) {
+      el.finalDecisionModal.classList.add('hidden');
+      el.finalDecisionModal.classList.remove('flex');
+
+      const currentCase = CASES[state.currentCaseIndex];
+      state.submitted = true;
+
+      let earnedXp = 0;
+      let truePositives = 0;
+      let falsePositives = 0;
+      let missedDiscrepancies = 0;
+
+      currentCase.zones.forEach(zone => {
+        const ann = state.zoneAnnotations[zone.id];
+        const userFlagged = ann?.status === 'discrepant';
+
+        if (zone.isDiscrepant && userFlagged) {
+          truePositives++;
+          earnedXp += 50;
+          if (ann.reasonId === zone.expectedReasonId) {
+            earnedXp += 25;
+          }
+        } else if (zone.isDiscrepant && !userFlagged) {
+          missedDiscrepancies++;
+        } else if (!zone.isDiscrepant && userFlagged) {
+          falsePositives++;
+          earnedXp -= 25;
+        } else {
+          earnedXp += 20;
+        }
+      });
+
+      const decisionCorrect =
+        (currentCase.isCleanPresentation && decision === 'accept') ||
+        (!currentCase.isCleanPresentation && decision === 'refuse');
+
+      if (decisionCorrect && falsePositives === 0 && missedDiscrepancies === 0) {
+        earnedXp += 60;
+        state.streak += 1;
+        state.completedCases.add(currentCase.id);
+        el.evalBannerHeader.className = 'px-5 py-4 bg-emerald-900 text-white flex flex-wrap items-center justify-between gap-3';
+        el.evalVerdictIcon.textContent = '★';
+        el.evalVerdictTitle.textContent = 'Flawless ISBP 821 Section B Draft Examination!';
+        el.evalVerdictSubtitle.textContent = 'You caught every valid draft discrepancy without raising false positives.';
+      } else {
+        state.streak = 0;
+        el.evalBannerHeader.className = 'px-5 py-4 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-3';
+        el.evalVerdictIcon.textContent = '!';
+        el.evalVerdictTitle.textContent = decisionCorrect
+          ? 'Decision Right, Clause Audit Needs Refinement'
+          : 'Incorrect Presentation Decision';
+        el.evalVerdictSubtitle.textContent = `Caught: ${truePositives} • Missed: ${missedDiscrepancies} • False Discrepancies: ${falsePositives}. Review the rules below.`;
+      }
+
+      earnedXp = Math.max(10, earnedXp);
+      state.xp += earnedXp;
+      el.evalXpEarned.textContent = `+${earnedXp} XP`;
+
+      updateHeaderStats();
+      renderCaseTabs();
+      renderCurrentCase();
+      renderEvaluationBreakdown(currentCase);
+
+      el.evaluationResultsPanel.classList.remove('hidden');
+      el.evaluationResultsPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderEvaluationBreakdown(currentCase) {
+      el.evalBreakdownList.innerHTML = currentCase.zones.map(zone => {
+        const ann = state.zoneAnnotations[zone.id];
+        const userFlagged = ann?.status === 'discrepant';
+        const isLearned = state.learnedRules.has(zone.ruleId);
+        const ruleObj = RULE_FLASHCARDS.find(r => r.id === zone.ruleId);
+
+        let badgeHtml = '';
+        let cardBorder = 'border-slate-200';
+        if (zone.isDiscrepant && userFlagged) {
+          badgeHtml = '<span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800">✓ Caught Discrepancy</span>';
+          cardBorder = 'border-emerald-300 bg-emerald-50/30';
+        } else if (zone.isDiscrepant && !userFlagged) {
+          badgeHtml = '<span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-rose-100 text-rose-800">✕ Missed Discrepancy</span>';
+          cardBorder = 'border-rose-300 bg-rose-50/30';
+        } else if (!zone.isDiscrepant && userFlagged) {
+          badgeHtml = '<span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-100 text-amber-800">⚠ False Discrepancy</span>';
+          cardBorder = 'border-amber-300 bg-amber-50/30';
+        } else {
+          badgeHtml = '<span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">✓ Properly Accepted</span>';
+        }
+
+        return `
+          <div class="rounded-xl border ${cardBorder} p-4 flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-extrabold text-slate-900">${zone.label}</span>
+                ${badgeHtml}
+              </div>
+              <p class="text-xs text-slate-700 leading-relaxed">${zone.explanation}</p>
+            </div>
+
+            ${ruleObj ? `
+              <div class="pt-2 border-t border-slate-200/80 flex items-center justify-between gap-2">
+                <span class="text-[11px] font-mono-swift font-semibold text-indigo-800">${ruleObj.citation}</span>
+                <button
+                  type="button"
+                  onclick="toggleRuleLearned('${ruleObj.id}', true)"
+                  class="text-xs font-bold px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 ${
+                    isLearned
+                      ? 'bg-emerald-600 text-white'
+                      : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200'
+                  }"
+                >
+                  <span>${isLearned ? '✓ Rule Learned' : '+ I Learned This Rule'}</span>
+                </button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleRuleLearned(ruleId, refreshAuditPanel = false) {
+      if (state.learnedRules.has(ruleId)) {
+        state.learnedRules.delete(ruleId);
+        showToast('Rule unmarked from mastered deck.');
+      } else {
+        state.learnedRules.add(ruleId);
+        state.xp += 15;
+        showToast('Section B rule marked as learned! (+15 XP)');
+      }
+      updateHeaderStats();
+      renderFlashcards();
+      if (refreshAuditPanel && state.submitted) {
+        renderEvaluationBreakdown(CASES[state.currentCaseIndex]);
+      }
+    }
+
+    function renderFlashcards() {
+      el.flashcardsTabContent.innerHTML = RULE_FLASHCARDS.map(card => {
+        const isLearned = state.learnedRules.has(card.id);
+        return `
+          <div class="bg-white rounded-2xl border-2 ${isLearned ? 'border-emerald-400' : 'border-slate-200'} p-4 sm:p-5 shadow-xs transition">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-mono-swift font-bold px-2.5 py-0.5 rounded-md bg-slate-900 text-indigo-300">
+                ${card.citation}
+              </span>
+              <label class="inline-flex items-center gap-2 cursor-pointer select-none px-3 py-1 rounded-xl border text-xs font-bold transition ${
+                isLearned
+                  ? 'bg-emerald-50 border-emerald-300 text-emerald-800'
+                  : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-indigo-50'
+              }">
+                <input
+                  type="checkbox"
+                  class="w-4 h-4 accent-emerald-600 rounded"
+                  ${isLearned ? 'checked' : ''}
+                  onchange="toggleRuleLearned('${card.id}', true)"
+                />
+                <span>I Learned This Rule</span>
+              </label>
+            </div>
+
+            <h4 class="text-sm sm:text-base font-bold text-slate-900 mb-1">${card.title}</h4>
+            <p class="text-xs font-semibold text-indigo-800 mb-2">Q: ${card.prompt}</p>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed bg-slate-50 p-3 rounded-xl border border-slate-100">
+              ${card.rule}
+            </p>
+            <div class="mt-2.5 text-[11px] font-medium text-amber-800 bg-amber-50/80 border border-amber-200/80 px-3 py-1.5 rounded-lg">
+              ${card.trapNote}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function answerTfQuestion(qId, userChoice) {
+      if (state.tfAnswers[qId] !== undefined) return;
+      const q = TF_QUESTIONS.find(item => item.id === qId);
+      if (!q) return;
+      state.tfAnswers[qId] = userChoice;
+      if (userChoice === q.answer) {
+        state.xp += 10;
+        showToast('Spot on! (+10 XP)');
+      } else {
+        showToast('Not quite — read the ISBP 821 Section B explanation!');
+      }
+      updateHeaderStats();
+      renderTfQuestions();
+    }
+
+    function renderTfQuestions() {
+      const answeredCount = Object.keys(state.tfAnswers).length;
+      el.tfScoreBadge.textContent = `Answered: ${answeredCount} / ${TF_QUESTIONS.length}`;
+
+      el.tfQuestionsList.innerHTML = TF_QUESTIONS.map((q, idx) => {
+        const userAns = state.tfAnswers[q.id];
+        const hasAnswered = userAns !== undefined;
+        const isCorrect = userAns === q.answer;
+
+        return `
+          <div class="bg-white rounded-2xl border ${
+            !hasAnswered ? 'border-slate-200' : isCorrect ? 'border-emerald-400 bg-emerald-50/20' : 'border-rose-300 bg-rose-50/20'
+          } p-4 space-y-3">
+            <div class="flex items-start justify-between gap-3">
+              <p class="text-xs sm:text-sm font-semibold text-slate-900 leading-relaxed">
+                <span class="text-indigo-700 font-extrabold mr-1">#${idx + 1}.</span> ${q.statement}
+              </p>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+              <button
+                type="button"
+                ${hasAnswered ? 'disabled' : ''}
+                onclick="answerTfQuestion('${q.id}', true)"
+                class="px-4 py-1.5 rounded-xl text-xs font-bold border transition ${
+                  !hasAnswered
+                    ? 'border-slate-300 bg-slate-50 hover:bg-emerald-50 hover:border-emerald-500 text-slate-800'
+                    : q.answer === true
+                      ? 'bg-emerald-600 text-white border-emerald-600'
+                      : userAns === true
+                        ? 'bg-rose-600 text-white border-rose-600'
+                        : 'bg-slate-100 text-slate-400 border-slate-200'
+                }"
+              >
+                TRUE
+              </button>
+              <button
+                type="button"
+                ${hasAnswered ? 'disabled' : ''}
+                onclick="answerTfQuestion('${q.id}', false)"
+                class="px-4 py-1.5 rounded-xl text-xs font-bold border transition ${
+                  !hasAnswered
+                    ? 'border-slate-300 bg-slate-50 hover:bg-rose-50 hover:border-rose-500 text-slate-800'
+                    : q.answer === false
+                      ? 'bg-emerald-600 text-white border-emerald-600'
+                      : userAns === false
+                        ? 'bg-rose-600 text-white border-rose-600'
+                        : 'bg-slate-100 text-slate-400 border-slate-200'
+                }"
+              >
+                FALSE
+              </button>
+              ${hasAnswered ? `
+                <span class="text-xs font-bold ${isCorrect ? 'text-emerald-700' : 'text-rose-700'} ml-auto">
+                  ${isCorrect ? '✓ Correct' : '✕ Incorrect'} • ${q.citation}
+                </span>
+              ` : ''}
+            </div>
+
+            ${hasAnswered ? `
+              <div class="text-xs text-slate-700 bg-slate-50 border border-slate-200 rounded-xl p-3 leading-relaxed">
+                ${q.explanation}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('openStudyModalBtn').addEventListener('click', () => {
+      renderFlashcards();
+      renderTfQuestions();
+      el.studyLibraryModal.classList.remove('hidden');
+      el.studyLibraryModal.classList.add('flex');
+    });
+
+    document.getElementById('closeStudyModalBtn').addEventListener('click', () => {
+      el.studyLibraryModal.classList.add('hidden');
+      el.studyLibraryModal.classList.remove('flex');
+    });
+
+    const tabFlashcardsBtn = document.getElementById('tabFlashcardsBtn');
+    const tabTfDrillBtn = document.getElementById('tabTfDrillBtn');
+
+    tabFlashcardsBtn.addEventListener('click', () => {
+      tabFlashcardsBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition';
+      tabTfDrillBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:bg-slate-700 transition';
+      el.flashcardsTabContent.classList.remove('hidden');
+      el.tfDrillTabContent.classList.add('hidden');
+    });
+
+    tabTfDrillBtn.addEventListener('click', () => {
+      tabTfDrillBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition';
+      tabFlashcardsBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:bg-slate-700 transition';
+      el.tfDrillTabContent.classList.remove('hidden');
+      el.flashcardsTabContent.classList.add('hidden');
+    });
+
+    document.getElementById('resetCaseBtn').addEventListener('click', () => {
+      selectCase(state.currentCaseIndex);
+      showToast('Draft examination workspace reset.');
+    });
+
+    document.getElementById('nextCaseBtn').addEventListener('click', () => {
+      const nextIdx = (state.currentCaseIndex + 1) % CASES.length;
+      selectCase(nextIdx);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    window.onload = function () {
+      updateHeaderStats();
+      renderCaseTabs();
+      renderCurrentCase();
+    };
+  </script>
+</body>
+</html>
