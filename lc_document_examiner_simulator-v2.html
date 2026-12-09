@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LC &amp; Transport Document Examiner Simulator (UCP 600 &amp; ISBP 821)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #111827;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --ok-text: #065f46;
+      --err-bg: #fff1f2;
+      --err-border: #e11d48;
+      --err-text: #9f1239;
+      --warn-bg: #fffbeb;
+      --warn-border: #d97706;
+      --warn-text: #92400e;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #f1f5f9;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    header {
+      background: var(--bg);
+      color: #f8fafc;
+      padding: 18px 24px;
+      border-bottom: 3px solid var(--accent);
+    }
+
+    header h1 {
+      margin: 0 0 4px 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    header p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 20px auto;
+      padding: 0 16px 32px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #ffffff;
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 18px;
+    }
+
+    .score-box {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .btn {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 7px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: #1e40af;
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .desk {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .desk {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mt700-panel {
+      background: var(--panel);
+      color: #e2e8f0;
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+    }
+
+    .mt700-panel h2 {
+      margin: 0 0 12px 0;
+      font-size: 1rem;
+      color: #93c5fd;
+      letter-spacing: 0.02em;
+    }
+
+    .mt700-field {
+      border: 1px solid #1e293b;
+      background: #0b1220;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      white-space: pre-wrap;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .mt700-field:hover,
+    .mt700-field.active {
+      border-color: #60a5fa;
+      background: #172554;
+    }
+
+    .mt700-tag {
+      color: #7dd3fc;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .doc-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .zone-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .zone-card:hover {
+      border-color: #94a3b8;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    .zone-card.linked {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+    }
+
+    .zone-card.status-discrepancy {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+    }
+
+    .zone-card.status-compliant {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+    }
+
+    .zone-card.status-warning {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+    }
+
+    .zone-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .zone-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: #0f172a;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .badge-pending {
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .badge-discrepancy {
+      background: var(--err-border);
+      color: #ffffff;
+    }
+
+    .badge-compliant {
+      background: var(--ok-border);
+      color: #ffffff;
+    }
+
+    .zone-body {
+      font-size: 0.88rem;
+      white-space: pre-wrap;
+      margin: 4px 0 8px;
+    }
+
+    .feedback {
+      display: none;
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      background: rgba(255, 255, 255, 0.85);
+      border-left: 4px solid var(--accent);
+    }
+
+    .zone-card.status-discrepancy .feedback {
+      display: block;
+      border-left-color: var(--err-border);
+      color: var(--err-text);
+    }
+
+    .zone-card.status-compliant .feedback {
+      display: block;
+      border-left-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .zone-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .choice-btn {
+      padding: 5px 11px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: 6px;
+      border: 1px solid #94a3b8;
+      background: #ffffff;
+      color: #0f172a;
+      cursor: pointer;
+    }
+
+    .choice-btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>LC &amp; Bill of Lading Document Examiner Simulator</h1>
+    <p>Inspect MT700 credit terms against the Bill of Lading under UCP 600 &amp; ISBP 821 (Updated Zone 4 Art. 14(j) Applicant Exception)</p>
+  </header>
+
+  <div class="container">
+    <div class="toolbar">
+      <div class="score-box" id="score-summary">Audited: 0 / 4 zones • Score: 0 / 4</div>
+      <div>
+        <button class="btn" id="reveal-all-btn" type="button">Evaluate All Zones</button>
+        <button class="btn btn-secondary" id="reset-btn" type="button">Reset</button>
+      </div>
+    </div>
+
+    <div class="desk">
+      <section class="mt700-panel" aria-label="MT700 Credit Terms">
+        <h2>MT700 Documentary Credit Terms</h2>
+
+        <div class="mt700-field" data-zone="zone-1">
+          <span class="mt700-tag">:44E: Port of Loading / :44F: Port of Discharge</span>GENOA, ITALY
+KHALIFA BIN SALMAN PORT, BAHRAIN
+        </div>
+
+        <div class="mt700-field" data-zone="zone-2">
+          <span class="mt700-tag">:59: Beneficiary</span>VALLORA CUCINE S.R.L., TREVISO, ITALY
+        </div>
+
+        <div class="mt700-field" data-zone="zone-3">
+          <span class="mt700-tag">:44C: Latest Date of Shipment / :48: Period for Presentation</span>261101 (01 NOV 2026)
+21 DAYS AFTER SHIPMENT DATE
+        </div>
+
+        <div class="mt700-field" data-zone="zone-4">
+          <span class="mt700-tag">:50: Applicant</span>AL MANAMA TRADING CO. W.L.L.
+P.O. BOX 4412, MANAMA, BAHRAIN
+TEL: +973-1700-1122
+        </div>
+      </section>
+
+      <section class="doc-panel" aria-label="Bill of Lading Zones">
+        <div class="zone-card" id="zone-1" data-verdict="compliant">
+          <div class="zone-header">
+            <span class="zone-title">ZONE 1 • DOCUMENT TITLE &amp; PORT-TO-PORT VOYAGE</span>
+            <span class="badge badge-pending" id="badge-zone-1">Unchecked</span>
+          </div>
+          <div class="zone-body">Title: "PORT-TO-PORT OR COMBINED TRANSPORT BILL OF LADING"
+Port of Loading: GENOA, ITALY → Port of Discharge: KHALIFA BIN SALMAN PORT, BAHRAIN</div>
+          <div class="zone-actions">
+            <button class="choice-btn" type="button" onclick="judgeZone('zone-1', 'compliant')">Mark Compliant</button>
+            <button class="choice-btn" type="button" onclick="judgeZone('zone-1', 'discrepancy')">Flag Discrepancy</button>
+          </div>
+          <div class="feedback" id="fb-zone-1">
+            <strong>CONFIRMED COMPLIANT (UCP 600 Art. 20(a)(ii)):</strong> A bill of lading bearing a combined/port-to-port heading is acceptable when it indicates carriage from port of loading to port of discharge as required by the credit.
+          </div>
+        </div>
+
+        <div class="zone-card" id="zone-2" data-verdict="compliant">
+          <div class="zone-header">
+            <span class="zone-title">ZONE 2 • SHIPPER IDENTITY BOX</span>
+            <span class="badge badge-pending" id="badge-zone-2">Unchecked</span>
+          </div>
+          <div class="zone-body">SHIPPER:
+EUROLOGISTICS FREIGHT FORWARDERS S.R.L.
+On behalf of Vallora Cucine S.r.l., Italy</div>
+          <div class="zone-actions">
+            <button class="choice-btn" type="button" onclick="judgeZone('zone-2', 'compliant')">Mark Compliant</button>
+            <button class="choice-btn" type="button" onclick="judgeZone('zone-2', 'discrepancy')">Flag Discrepancy</button>
+          </div>
+          <div class="feedback" id="fb-zone-2">
+            <strong>CONFIRMED COMPLIANT (UCP 600 Art. 14(k)):</strong> The shipper need not be the beneficiary of the credit, provided it does not conflict with other stipulations in the credit.
+          </div>
+        </div>
+
+        <div class="zone-card" id="zone-3" data-verdict="discrepancy">
+          <div class="zone-header">
+            <span class="zone-title">ZONE 3 • SHIPPED ON BOARD DATE VS. PRESENTATION DATE</span>
+            <span class="badge badge-pending" id="badge-zone-3">Unchecked</span>
+          </div>
+          <div class="zone-body">Shipped on Board Genoa: 01 NOV 2026 (MV MSC AMELIA)
+Presented to Nominated Bank: 25 NOV 2026 (Day 24)</div>
+          <div class="zone-actions">
+            <button class="choice-btn" type="button" onclick="judgeZone('zone-3', 'compliant')">Mark Compliant</button>
+            <button class="choice-btn" type="button" onclick="judgeZone('zone-3', 'discrepancy')">Flag Discrepancy</button>
+          </div>
+          <div class="feedback" id="fb-zone-3">
+            <strong>VALID DISCREPANCY CAUGHT (UCP 600 Art. 14(c) &amp; Art. 6(d)(i)):</strong> Shipment on 01 NOV 2026 meets the latest shipment date, but presentation on 25 NOV 2026 is 24 calendar days after shipment—exceeding the 21-day presentation period.
+          </div>
+        </div>
+
+        <div class="zone-card" id="zone-4" data-verdict="discrepancy">
+          <div class="zone-header">
+            <span class="zone-title">ZONE 4 • NOTIFY PARTY ADDRESS &amp; CONTACT DETAILS</span>
+            <span class="badge badge-pending" id="badge-zone-4">Unchecked</span>
+          </div>
+          <div class="zone-body">NOTIFY PARTY:
+AL MANAMA TRADING CO. W.L.L.
+Manama, Bahrain • Tel: +973-1700-9988</div>
+          <div class="zone-actions">
+            <button class="choice-btn" type="button" onclick="judgeZone('zone-4', 'compliant')">Mark Compliant</button>
+            <button class="choice-btn" type="button" onclick="judgeZone('zone-4', 'discrepancy')">Flag Discrepancy</button>
+          </div>
+          <div class="feedback" id="fb-zone-4">
+            <strong>VALID DISCREPANCY CAUGHT (UCP 600 Art. 14(j) Exception):</strong> Because the Notify Party (AL MANAMA TRADING CO. W.L.L.) is the applicant named in Field :50:, its address and contact details on a transport document must match the credit. Omitting P.O. BOX 4412 and showing a different telephone number (+973-1700-9988 instead of +973-1700-1122) is discrepant under the applicant consignee/notify-party exception in UCP 600 sub-article 14(j).
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const userAnswers = {};
+
+    document.querySelectorAll('.mt700-field').forEach(field => {
+      field.addEventListener('click', () => {
+        const targetId = field.getAttribute('data-zone');
+        document.querySelectorAll('.mt700-field').forEach(f => f.classList.remove('active'));
+        document.querySelectorAll('.zone-card').forEach(z => z.classList.remove('linked'));
+        field.classList.add('active');
+        const targetZone = document.getElementById(targetId);
+        if (targetZone) {
+          targetZone.classList.add('linked');
+          targetZone.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      });
+    });
+
+    function judgeZone(zoneId, chosen) {
+      const card = document.getElementById(zoneId);
+      const badge = document.getElementById('badge-' + zoneId);
+      const actual = card.getAttribute('data-verdict');
+      userAnswers[zoneId] = { chosen, correct: chosen === actual };
+
+      card.classList.remove('status-discrepancy', 'status-compliant', 'status-warning');
+      badge.classList.remove('badge-pending', 'badge-discrepancy', 'badge-compliant');
+
+      if (actual === 'discrepancy') {
+        card.classList.add('status-discrepancy');
+        badge.classList.add('badge-discrepancy');
+        badge.textContent = chosen === 'discrepancy' ? 'Valid Discrepancy Caught' : 'Missed Discrepancy';
+      } else {
+        card.classList.add('status-compliant');
+        badge.classList.add('badge-compliant');
+        badge.textContent = chosen === 'compliant' ? 'Confirmed Compliant' : 'False Discrepancy';
+      }
+
+      updateScoreSummary();
+    }
+
+    function updateScoreSummary() {
+      const zones = ['zone-1', 'zone-2', 'zone-3', 'zone-4'];
+      const auditedCount = zones.filter(z => Boolean(userAnswers[z])).length;
+      const correctCount = zones.filter(z => userAnswers[z] && userAnswers[z].correct).length;
+      document.getElementById('score-summary').textContent =
+        `Audited: ${auditedCount} / ${zones.length} zones • Score: ${correctCount} / ${zones.length}`;
+    }
+
+    document.getElementById('reveal-all-btn').addEventListener('click', () => {
+      ['zone-1', 'zone-2', 'zone-3', 'zone-4'].forEach(zoneId => {
+        const card = document.getElementById(zoneId);
+        judgeZone(zoneId, card.getAttribute('data-verdict'));
+      });
+    });
+
+    document.getElementById('reset-btn').addEventListener('click', () => {
+      Object.keys(userAnswers).forEach(k => delete userAnswers[k]);
+      ['zone-1', 'zone-2', 'zone-3', 'zone-4'].forEach(zoneId => {
+        const card = document.getElementById(zoneId);
+        const badge = document.getElementById('badge-' + zoneId);
+        card.classList.remove('status-discrepancy', 'status-compliant', 'status-warning', 'linked');
+        badge.className = 'badge badge-pending';
+        badge.textContent = 'Unchecked';
+      });
+      document.querySelectorAll('.mt700-field').forEach(f => f.classList.remove('active'));
+      updateScoreSummary();
+    });
+  </script>
+</body>
+</html>
