@@ -44,6 +44,10 @@ header h1{font-size:clamp(26px,3.4vw,38px);margin-top:4px}
 .week i.today{outline:2px solid #fff;outline-offset:1px}
 .goal{height:6px;border-radius:3px;background:rgba(255,255,255,.15);margin-top:8px;overflow:hidden}
 .goal i{display:block;height:100%;background:var(--gold);width:0;transition:width .4s}
+a.promo{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;background:rgba(201,150,47,.14);border:1px solid rgba(201,150,47,.55);border-radius:12px;padding:10px 14px;margin-bottom:14px;color:#fff;text-decoration:none;font-size:15px}
+a.promo b{color:var(--gold)}
+a.promo span.cta{background:var(--gold);color:#16233d;font-weight:900;border-radius:999px;padding:6px 14px;white-space:nowrap}
+a.promo:hover span.cta{background:#e0b45a}
 nav{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:14px}
 nav button{background:transparent;color:#dfe5f0;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:9px 16px;min-height:44px;font-weight:700;font-size:15px}
 nav button[aria-selected=true]{background:#fff;color:var(--navy);border-color:#fff}
@@ -175,6 +179,7 @@ footer{border-top:1px solid var(--line);padding-block:18px 28px;font-size:14px;c
         <div class="stat"><b id="sMastery">0%</b><span>Guide mastery</span></div>
       </div>
     </div>
+    <a class="promo" href="https://nas.com/pursue/challenges/get-ready-for-cdcs-in-100-days/home" target="_blank" rel="noopener"><span>Get more practical guides and simulation exercises from <b>Get Ready for CDCS in 100 Days</b>, the Pursue Academia study roadmap.</span><span class="cta">Join the 100-day challenge →</span></a>
     <nav role="tablist" aria-label="Sections">
       <button role="tab" id="tab-sim" data-v="sim">Examination simulator<small id="nSim">0/20</small></button>
       <button role="tab" id="tab-cards" data-v="cards">Flashcards<small id="nCards">0/12</small></button>
@@ -200,7 +205,7 @@ footer{border-top:1px solid var(--line);padding-block:18px 28px;font-size:14px;c
         <button class="d" id="bD" aria-pressed="false">Discrepant: refuse</button>
       </div>
       <div id="gWrap" hidden>
-        <label class="lab" for="gSel">Ground for refusal (UCP 600 Article 16 notice)</label>
+        <label class="lab" for="gSel" id="gLab">Ground for refusal (UCP 600 Article 16 notice)</label>
         <select id="gSel"></select>
       </div>
       <div class="go">
@@ -243,7 +248,7 @@ footer{border-top:1px solid var(--line);padding-block:18px 28px;font-size:14px;c
   </section>
 </main>
 
-<footer><div class="wrap">All credits, parties and documents are fictional. Paragraph numbers follow the ISBP 821 General Principles grouping used in Mini Guide 01; check exact wording and sub-paragraph letters in your copy of ICC Publication No. 821 and UCP 600. Prepared for Pursue Academia trainees; not an ICC publication. Progress is saved in this browser only.</div></footer>
+<footer><div class="wrap">All credits, parties and documents are fictional. Paragraph numbers follow the ISBP 821 General Principles grouping used in Mini Guide 01; check exact wording and sub-paragraph letters in your copy of ICC Publication No. 821 and UCP 600. Prepared for Pursue Academia trainees; not an ICC publication. Progress is saved in this browser only. More guides and simulations: <a href="https://nas.com/pursue/challenges/get-ready-for-cdcs-in-100-days/home" target="_blank" rel="noopener">Get Ready for CDCS in 100 Days</a>.</div></footer>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -286,7 +291,7 @@ const BEN=F(':59:','Beneficiary','COASTLINE CERAMICS PRIVATE LIMITED\nKOCHI, IND
 
 /* ---------------- DATA: 4 sets x 5 cases ---------------- */
 const SETS=[
-{id:'s1',name:'Set 1',topic:'Signatures, certificates and issuers',paras:'A3–A5, A20, A35–A38',cases:[
+{id:'s1',name:'Set 1',topic:'Signatures, certificates and issuers',paras:'A3–A5, A20, A35–A38',grounds:['g-issuer','g-unsigned','g-box','g-countersign','g-third','g-title'],cases:[
  {id:'c1',title:'The unsigned inspection certificate',brief:'The credit calls for an inspection certificate from a named surveyor. It arrives on the surveyor\'s letterhead.',
   lc:[BASE20,F(':46A:','Documents required','5. INSPECTION CERTIFICATE ISSUED BY\n   MERIDIAN SURVEY SERVICES LLP')],
   doc:`<div class="dt">Document presented</div><div class="lh">MERIDIAN SURVEY SERVICES LLP · Marine and Cargo Surveyors · Mumbai</div><h4>Inspection Certificate No. MSS/26/0311</h4><p>Date: 12 MAR 2026</p><p>We have inspected 4,800 boxes of porcelain floor tiles 60x60 cm, models GL-210 and GL-215, at the shipper's warehouse, Kochi, and found the goods in apparent good order and in accordance with purchase order 7731.</p><div class="sig"><div class="box">Authorised signatory: <br>(no signature)</div><div class="hint" style="color:#6b7487">Ref: L/C EBC/DC/26/0457</div></div>`,
@@ -323,7 +328,7 @@ const SETS=[
   why:'The manufacturer may issue it (the slash allows either issuer, A2). A blank signature box is normally harmless, but here the document itself says it is not valid unless countersigned. Once a document says so, the countersignature must appear (A37).',
   tip:'Read the small print of a form: it can create a requirement that the credit never mentioned.'}
 ]},
-{id:'s2',name:'Set 2',topic:'Corrections and dates',paras:'A7–A9, A11–A13',cases:[
+{id:'s2',name:'Set 2',topic:'Corrections and dates',paras:'A7–A9, A11–A13',grounds:['g-corrben','g-corr3p','g-font','g-preship','g-corrleg','g-window'],cases:[
  {id:'c6',title:'A typed correction, no initials',brief:'The beneficiary corrects its own certificate and presents it without initials.',
   lc:[BASE20,BEN,F(':46A:','Documents required','6. BENEFICIARY\'S CERTIFICATE THAT\n   GOODS ARE PACKED IN SEAWORTHY PALLETS')],
   doc:`<div class="dt">Document presented</div><div class="lh">COASTLINE CERAMICS PVT. LTD. · Kochi</div><h4>Beneficiary's Certificate</h4><p>Date: 09 MAR 2026 · L/C EBC/DC/26/0457</p><p>We certify that the goods have been packed on <s>102</s> 120 seaworthy pallets suitable for ocean transport.</p><div class="sig"><div>For COASTLINE CERAMICS PVT. LTD.<br><span class="scrawl">A. Menon</span></div></div>`,
@@ -360,7 +365,7 @@ const SETS=[
   why:'When a document shows an issue date and a later signature date, it is treated as issued on the signature date: 12 March. That is after the 10 March shipment, and nothing in the text says when the inspection took place. The certificate does not evidence a pre-shipment inspection.',
   tip:'Order of checks: issue date → signature date → shipment date → presentation date → expiry.'}
 ]},
-{id:'s3',name:'Set 3',topic:'Time expressions and undefined terms',paras:'A6, A14, A18, A19',cases:[
+{id:'s3',name:'Set 3',topic:'Time expressions and undefined terms',paras:'A6, A14, A18, A19',grounds:['g-late21','g-window','g-third','g-expiry','g-unsigned','g-issuer'],cases:[
  {id:'c11',title:'"Not later than 4 days after"',brief:'The credit sets a deadline for a shipment notice. The notice went out before the goods were loaded.',
   lc:[BASE20,F(':46A:','Documents required','BENEFICIARY\'S CERTIFICATE THAT SHIPMENT\nNOTICE WAS SENT TO APPLICANT NOT LATER\nTHAN 4 DAYS AFTER THE DATE OF SHIPMENT')],
   doc:`<div class="dt">Document presented</div><div class="lh">COASTLINE CERAMICS PVT. LTD. · Kochi</div><h4>Beneficiary's Certificate</h4><p>Date: 15 MAR 2026</p><p>We certify that the shipment notice under L/C EBC/DC/26/0457 was e-mailed to Nordhaven Interiors GmbH on <b>09 MAR 2026</b>.</p><div class="sig"><div>For COASTLINE CERAMICS PVT. LTD.<br><span class="scrawl">A. Menon</span></div></div>`,
@@ -397,7 +402,7 @@ const SETS=[
   why:'"Third party documents acceptable" means every document except the draft, including the invoice, may be issued by a party other than the beneficiary. It overrides the Art. 18 rule that the beneficiary issues the invoice.',
   tip:'Opposite trap: "third party documents NOT acceptable" has no meaning and is disregarded.'}
 ]},
-{id:'s4',name:'Set 4',topic:'Content, originals and titles',paras:'Prelim. viii, A1, A17, A22–A26, A32, A39–A40',cases:[
+{id:'s4',name:'Set 4',topic:'Content, originals and titles',paras:'Prelim. viii, A1, A17, A22–A26, A32, A39–A40',grounds:['g-lcno','g-meaning','g-maths','g-nondoc','g-title','g-combined'],cases:[
  {id:'c16',title:'The imperfect but compliant invoice',brief:'An invoice full of small imperfections. Decide whether any of them matter.',
   lc:[BASE20,BEN,F(':32B:','Amount','USD48000,00'),F(':45A:','Goods','4,800 BOXES PORCELAIN FLOOR TILES 60X60 CM\nMODELS GL-210 AND GL-215, CIF HAMBURG\nMARKS: NHI / HAMBURG / PO 7731 / C/NO. 1-480'),F(':47A:','Additional conditions','GOODS MUST BE OF INDIAN ORIGIN.')],
   doc:`<div class="dt">Document presented</div><div class="lh">COASTLINE CERAMICS PVT. LTD. · Kochi</div><h4>Commercial Invoice No. CC/EXP/2026/118</h4><p>06 MAR 2026 · L/C No. <b>EBC/DC/26/0475</b></p><p>Buyer: Nordhaven Interiors GmbH, Hamburg · Consignee box: <i>blank</i></p><p class="mono">Marks: PO 7731 / NHI / HAMBURG / C/NO. 1-480 / MADE IN INDIA</p><table><tr><td>2,400 bxs</td><td>Porcelan floor tiles 60x60 cm, GL-210 @ 10.00</td><td class="r">USD 24,000.00</td></tr><tr><td>2,400 bxs</td><td>Porcelain floor tiles 60x60 cm, GL-215 @ 9.90</td><td class="r">USD 24,000.00</td></tr><tr><td><b>4,800 bxs</b></td><td><b>TOTAL CIF HAMBURG</b></td><td class="r"><b>USD 48,000.00</b></td></tr></table><p>Country of origin: India</p><div class="sig"><div>For COASTLINE CERAMICS PVT. LTD.<br><span class="scrawl">A. Menon</span></div></div>`,
@@ -512,7 +517,6 @@ function show(v){S.view=v;document.querySelectorAll('nav button').forEach(b=>b.s
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.v)));
 
 /* ---------------- SIMULATOR ---------------- */
-$('gSel').innerHTML='<option value="">Select the ground…</option>'+GROUPS.map(g=>`<optgroup label="${g[0]}">${g[1].map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')}</optgroup>`).join('');
 const curSet=()=>SETS.find(s=>s.id===S.set)||SETS[0];
 const curCase=()=>curSet().cases[S.idx]||curSet().cases[0];
 function renderSets(){$('sets').innerHTML=SETS.map(s=>{const d=s.cases.filter(c=>S.cases[c.id]).length,r=s.cases.filter(c=>S.cases[c.id]?.correct).length;
@@ -524,6 +528,9 @@ function renderSim(){
  $('dots').innerHTML=s.cases.map((x,i)=>{const r=S.cases[x.id];return `<button class="${i===S.idx?'cur':''} ${r?(r.correct?'ok':'no'):''}" data-i="${i}" aria-label="Case ${i+1}${r?(r.correct?', correct':', missed'):''}">${i+1}</button>`}).join('');
  document.querySelectorAll('#dots button').forEach(b=>b.addEventListener('click',()=>{S.idx=+b.dataset.i;renderSim();save()}));
  $('cBrief').textContent=c.brief;
+ const lb=s.labels||['Compliant: honour','Discrepant: refuse'];$('bC').textContent=lb[0];$('bD').textContent=lb[1];
+ $('gLab').textContent=s.glabel||'Ground for refusal (UCP 600 Article 16 notice)';
+ $('gSel').innerHTML='<option value="">Select from '+s.grounds.length+' options…</option>'+s.grounds.map(id=>`<option value="${id}">${GLABEL[id]}</option>`).join('');
  $('cLc').innerHTML=c.lc.map(f=>`<div class="fld"><span class="t">${f.t}</span><span><span class="n">${f.n}</span><span class="v">${f.v}</span></span></div>`).join('');
  $('cDoc').innerHTML=c.doc;$('cPres').textContent=c.pres;
  const dr=S.draft[c.id]||{};
@@ -552,11 +559,18 @@ $('bSubmit').addEventListener('click',()=>{
 });
 function feedback(c,dr){
  const decOk=dr.choice===c.ans,gOk=c.ans==='D'?dr.g===c.g:true,ok=decOk&&gOk;
- let head,line='';
+ let head,line='';const hd=curSet().handling;
+ if(hd){
+  if(ok)head=c.ans==='C'?'Correct: the bank handled it properly':'Correct: you spotted what is wrong';
+  else if(!decOk&&c.ans==='C'){head='Not quite: this treatment is correct';line=`<p>You challenged it on: <i>${GLABEL[dr.g]||'—'}</i>.</p>`}
+  else if(!decOk){head='Missed error';line=`<p>What is wrong: <b>${GLABEL[c.g]}</b></p>`}
+  else{head='Right call, wrong reason';line=`<p>You chose: <i>${GLABEL[dr.g]}</i>. What is actually wrong: <b>${GLABEL[c.g]}</b>.</p>`}
+ } else {
  if(ok)head=c.ans==='C'?'Correct: the presentation complies':'Correct: discrepant, and the right ground';
  else if(!decOk&&c.ans==='C'){head='False refusal: this presentation complies';line=`<p>You refused on: <i>${GLABEL[dr.g]||'—'}</i>. Refusing a compliant presentation exposes the bank to a wrongful dishonour.</p>`}
  else if(!decOk){head='Missed discrepancy';line=`<p>The ground you should have raised: <b>${GLABEL[c.g]}</b></p>`}
  else{head='Right decision, wrong ground';line=`<p>You chose: <i>${GLABEL[dr.g]}</i>. The ground that applies: <b>${GLABEL[c.g]}</b>. An Article 16 notice must state each discrepancy correctly.</p>`}
+ }
  const last=S.idx===curSet().cases.length-1,si=SETS.indexOf(curSet());
  const nextLbl=last?(si<SETS.length-1?'Go to '+SETS[si+1].name+' →':'See my progress →'):'Next case →';
  return `<div class="fb ${ok?'ok':'no'}"><h3>${head}</h3>${line}<p>${c.why}</p><div>${c.refs.map(r=>`<span class="ref">${r}</span>`).join('')}</div><div class="tip"><b>Exam tip.</b> ${c.tip}</div><div class="go"><button class="btn" id="bNext">${nextLbl}</button><button class="btn ghost" id="bRetry">Try again</button></div></div>`;
@@ -600,7 +614,7 @@ function renderTF(){
 /* ---------------- REPORT ---------------- */
 function renderRep(){
  const scored=CASES.filter(c=>S.cases[c.id]),right=scored.filter(c=>S.cases[c.id].correct).length;
- const falseRef=scored.filter(c=>c.ans==='C'&&S.cases[c.id].choice==='D').length;
+ const falseRef=scored.filter(c=>c.ans==='C'&&S.cases[c.id].choice==='D'&&!SETS.find(x=>x.id===c.set).handling).length;
  const tfA=TF.filter(q=>S.tf[q.id]!==undefined),tfR=tfA.filter(q=>S.tf[q.id]===q.a).length;
  const cards=Object.values(S.cards).filter(Boolean).length;
  $('repTiles').innerHTML=`<div class="tile"><b>${scored.length?Math.round(right/scored.length*100):0}%</b><span>Case accuracy (first attempts, ${scored.length} of ${CASES.length} done)</span></div><div class="tile"><b>${falseRef}</b><span>False refusals of compliant presentations</span></div><div class="tile"><b>${streak()}</b><span>Day learning streak · ${S.xp} XP · ${rank(S.xp)}</span></div>`;
