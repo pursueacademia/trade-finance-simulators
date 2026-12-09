@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LC Bill of Lading Examiner: UCP 600 Art. 20 &amp; ISBP 821 Section E Simulator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    .font-mono-swift {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    /* Marine Bill of Lading maritime document paper styling */
+    .bol-paper {
+      background:
+        linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      box-shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.09), 0 8px 12px -6px rgba(15, 23, 42, 0.05);
+      border: 1px solid #cbd5e1;
+    }
+    .swift-terminal {
+      background: #0f172a;
+      color: #e2e8f0;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.25);
+    }
+    /* Interactive Inspect Zones */
+    .inspect-zone {
+      position: relative;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      border: 2px dashed transparent;
+      border-radius: 0.5rem;
+      cursor: pointer;
+    }
+    .inspect-zone:hover {
+      background-color: rgba(79, 70, 229, 0.06);
+      border-color: #818cf8;
+    }
+    .inspect-zone.zone-active {
+      background-color: rgba(79, 70, 229, 0.11);
+      border-color: #4f46e5;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.16);
+    }
+    .inspect-zone.marked-clean {
+      border: 2px solid #10b981;
+      background-color: rgba(16, 185, 129, 0.06);
+    }
+    .inspect-zone.marked-discrepant {
+      border: 2px solid #f59e0b;
+      background-color: rgba(245, 158, 11, 0.08);
+    }
+    /* Post-submission evaluation states */
+    .inspect-zone.eval-correct-clean {
+      border: 2px solid #059669;
+      background-color: rgba(16, 185, 129, 0.12);
+    }
+    .inspect-zone.eval-correct-disc {
+      border: 2px solid #dc2626;
+      background-color: rgba(239, 68, 68, 0.12);
+    }
+    .inspect-zone.eval-missed-disc {
+      border: 2px dashed #dc2626;
+      background-color: rgba(239, 68, 68, 0.14);
+    }
+    .inspect-zone.eval-false-positive {
+      border: 2px dashed #d97706;
+      background-color: rgba(245, 158, 11, 0.15);
+    }
+    @keyframes subtlePulse {
+      0%, 100% { transform: scale(1); opacity: 0.95; }
+      50% { transform: scale(1.05); opacity: 1; }
+    }
+    .pulse-badge {
+      animation: subtlePulse 2.6s infinite ease-in-out;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP BANKING DESK HEADER -->
+  <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand & Title -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-blue-700 flex items-center justify-center shadow-inner font-extrabold text-base tracking-tight">
+          B/L
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight text-white">LC Bill of Lading Examiner</h1>
+            <span class="hidden sm:inline-block text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">
+              UCP 600 Art. 20 &amp; ISBP 821 Sec. E
+            </span>
+          </div>
+          <p class="text-xs text-slate-400">Marine Bill of Lading Examination &amp; Maritime Transport Desk</p>
+        </div>
+      </div>
+
+      <!-- Examiner Stats & Flashcards/Quiz Button -->
+      <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+        <!-- Rank Pill -->
+        <div class="bg-slate-800/90 border border-slate-700 rounded-xl px-3 py-1.5 flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <div>
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 leading-none">Examiner Rank</div>
+            <div id="examinerRank" class="text-xs font-bold text-emerald-300 mt-0.5">Junior Checker</div>
+          </div>
+        </div>
+
+        <!-- XP Counter -->
+        <div class="bg-slate-800/90 border border-slate-700 rounded-xl px-3 py-1.5 text-center">
+          <div class="text-[10px] uppercase tracking-wider text-slate-400 leading-none">XP Score</div>
+          <div id="xpScore" class="text-xs sm:text-sm font-extrabold text-amber-400 mt-0.5">0 XP</div>
+        </div>
+
+        <!-- Streak Counter -->
+        <div class="bg-slate-800/90 border border-slate-700 rounded-xl px-3 py-1.5 text-center">
+          <div class="text-[10px] uppercase tracking-wider text-slate-400 leading-none">Streak</div>
+          <div id="streakCount" class="text-xs sm:text-sm font-extrabold text-sky-400 mt-0.5">0 🔥</div>
+        </div>
+
+        <!-- ISBP Section E Flashcards & T/F Drill Trigger -->
+        <button id="openStudyModalBtn" type="button" class="bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition flex items-center gap-2 shadow-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+          <span>Section E Cards &amp; T/F</span>
+          <span id="learnedCounterBadge" class="bg-indigo-950 text-indigo-200 text-[11px] font-bold px-1.5 py-0.5 rounded-md">0/10</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- CASE SELECTOR BAR -->
+    <div class="bg-slate-800/80 border-t border-slate-700/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-col md:flex-row md:items-center justify-between gap-2.5">
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0" id="caseTabs">
+          <!-- Populated dynamically by JS -->
+        </div>
+        <div class="flex items-center gap-2 text-xs text-slate-300">
+          <span class="inline-flex items-center gap-1 bg-slate-900/75 px-2.5 py-1 rounded-lg border border-slate-700">
+            <span class="text-indigo-400 font-semibold">Desk Tip:</span> Click any highlighted zone on the Bill of Lading to inspect &amp; verify against MT700.
+          </span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN EXAMINATION WORKSPACE -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 flex flex-col gap-5">
+
+    <!-- CASE BRIEFING BANNER -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="caseDifficultyBadge" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-900">
+            Beginner / Intermediate • Art. 20(a)(ii) &amp; Art. 20(c)
+          </span>
+          <span id="caseStatusBadge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">
+            Pending Examination
+          </span>
+        </div>
+        <h2 id="caseTitle" class="text-lg sm:text-xl font-bold text-slate-900">Case 1: The Shipped on Board Notation &amp; Transhipment Case</h2>
+        <p id="caseScenario" class="text-xs sm:text-sm text-slate-600 max-w-3xl leading-relaxed">
+          Examine the presented Marine Bill of Lading against SWIFT MT700 fields. Beware of false discrepancies—compliant clauses under UCP 600 Art. 20 &amp; ISBP 821 Section E must not be rejected!
+        </p>
+      </div>
+
+      <!-- Examination Progress & Primary Action Controls -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
+        <div class="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs">
+          <div class="text-slate-500 font-medium">Zones Inspected</div>
+          <div class="font-bold text-slate-800 text-sm mt-0.5"><span id="inspectedCount">0</span> / <span id="totalZonesCount">4</span> Checked</div>
+        </div>
+        <button id="resetCaseBtn" type="button" class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold transition">
+          Reset Case
+        </button>
+        <button id="openDecisionModalBtn" type="button" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center justify-center gap-2">
+          <span>Submit Examination Decision</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- SPLIT-SCREEN EXAMINATION DESK -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+      <!-- LEFT PANE: SWIFT MT700 & PRESENTATION CONTEXT (5 cols on lg) -->
+      <section class="lg:col-span-5 swift-terminal rounded-2xl overflow-hidden border border-slate-800 flex flex-col">
+        <div class="bg-slate-950 px-4 py-3 border-b border-slate-800 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-indigo-400"></span>
+            <span class="font-mono-swift text-xs font-bold tracking-wider text-indigo-400">SWIFT FIN 700 • TRANSPORT &amp; SHIPMENT TERMS</span>
+          </div>
+          <span class="text-[11px] font-mono-swift text-slate-400">OPERATIVE</span>
+        </div>
+
+        <div class="p-4 space-y-2.5 font-mono-swift text-xs leading-relaxed max-h-[720px] overflow-y-auto" id="swiftFieldsContainer">
+          <!-- Populated dynamically by JS -->
+        </div>
+
+        <div class="bg-slate-950/90 px-4 py-2.5 border-t border-slate-800 text-[11px] text-slate-400 flex items-center justify-between">
+          <span>Click any MT700 tag to highlight linked B/L zone</span>
+          <span class="text-slate-500">UCP 600 ART. 20</span>
+        </div>
+      </section>
+
+      <!-- RIGHT PANE: PRESENTED MARINE BILL OF LADING (7 cols on lg) -->
+      <section class="lg:col-span-7 bol-paper rounded-2xl p-5 sm:p-7 relative">
+        <!-- Bill of Lading Top Ribbon -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b-2 border-slate-800">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-widest text-indigo-700 block">Transport Document • Ocean / Marine Carriage</span>
+            <h3 id="bolDocumentHeaderTitle" class="text-lg sm:text-2xl font-extrabold tracking-tight text-slate-900 uppercase">Marine Bill of Lading</h3>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-800 border border-indigo-200">
+              Click zones below to verify
+            </span>
+          </div>
+        </div>
+
+        <!-- Interactive B/L Zones Container -->
+        <div id="bolZonesContainer" class="space-y-3.5">
+          <!-- Populated dynamically by JS -->
+        </div>
+
+        <!-- Subtle Document Footer -->
+        <div class="mt-6 pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between text-[11px] text-slate-400">
+          <span>Jurisdiction &amp; Law Clause • Negotiable Transport Document</span>
+          <span id="bolRefFooter" class="font-mono-swift">B/L NO: MAEU92048112</span>
+        </div>
+      </section>
+    </div>
+
+    <!-- POST-SUBMISSION EVALUATION & UCP 600 / ISBP 821 FEEDBACK PANEL -->
+    <section id="evaluationResultsPanel" class="hidden bg-white rounded-2xl border-2 border-slate-300 shadow-lg overflow-hidden transition-all">
+      <div id="evalBannerHeader" class="px-5 py-4 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div id="evalVerdictIcon" class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-xl">
+            ✓
+          </div>
+          <div>
+            <h3 id="evalVerdictTitle" class="text-base sm:text-lg font-bold">Examination Complete</h3>
+            <p id="evalVerdictSubtitle" class="text-xs text-slate-300">Review your clause-by-clause UCP 600 Art. 20 &amp; ISBP 821 Section E audit below.</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="text-right">
+            <div class="text-[10px] uppercase tracking-wider text-slate-400">Case XP Earned</div>
+            <div id="evalXpEarned" class="text-base font-extrabold text-amber-400">+150 XP</div>
+          </div>
+          <button id="nextCaseBtn" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold transition shadow">
+            Next Case →
+          </button>
+        </div>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-4">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Clause-by-Clause UCP 600 Art. 20 &amp; ISBP 821 Section E Audit Breakdown</h4>
+        <div id="evalBreakdownList" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Populated dynamically after submission -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ZONE INSPECTION MODAL -->
+  <div id="zoneInspectModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full border border-slate-200 shadow-2xl overflow-hidden transform transition-all">
+      <div class="bg-slate-900 text-white px-5 py-3.5 flex items-center justify-between">
+        <div>
+          <span id="modalZoneTag" class="text-[11px] font-mono-swift uppercase tracking-wider text-indigo-300">Zone Inspection</span>
+          <h4 id="modalZoneTitle" class="text-base font-bold">Carrier &amp; Signing Block</h4>
+        </div>
+        <button id="closeZoneModalBtn" type="button" class="text-slate-400 hover:text-white p-1 rounded-lg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <!-- Comparison Box -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div class="bg-slate-900 text-slate-200 p-3 rounded-xl border border-slate-700">
+            <div class="text-[10px] font-mono-swift uppercase text-indigo-400 font-bold mb-1" id="modalSwiftRefLabel">MT700 Field</div>
+            <div id="modalSwiftRefText" class="font-mono-swift leading-relaxed">Requirement...</div>
+          </div>
+          <div class="bg-slate-50 text-slate-800 p-3 rounded-xl border border-slate-200">
+            <div class="text-[10px] uppercase text-indigo-700 font-bold mb-1">Bill of Lading Presentation</div>
+            <div id="modalBolText" class="font-medium leading-relaxed">B/L Clause...</div>
+          </div>
+        </div>
+
+        <!-- Examiner Determination Buttons -->
+        <div class="space-y-2">
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600">Your Examination Determination</label>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button id="markZoneCleanBtn" type="button" class="p-3 rounded-xl border-2 border-slate-200 hover:border-emerald-500 hover:bg-emerald-50/60 text-left transition flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">✓</span>
+              <div>
+                <div class="text-xs font-bold text-slate-900">Compliant (No Discrepancy)</div>
+                <div class="text-[11px] text-slate-500">Acceptable under UCP 600 / ISBP 821</div>
+              </div>
+            </button>
+
+            <button id="markZoneDiscrepantBtn" type="button" class="p-3 rounded-xl border-2 border-slate-200 hover:border-amber-500 hover:bg-amber-50/60 text-left transition flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">!</span>
+              <div>
+                <div class="text-xs font-bold text-slate-900">Flag Discrepancy</div>
+                <div class="text-[11px] text-slate-500">Cite Art. 20 / ISBP 821 ground</div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Discrepancy Reason Selector -->
+        <div id="discrepancyReasonBox" class="hidden space-y-2 pt-1">
+          <label for="discrepancyReasonSelect" class="block text-xs font-bold text-amber-800">Select Exact Discrepancy Ground (Article 16 Notice):</label>
+          <select id="discrepancyReasonSelect" class="w-full text-xs border border-amber-300 bg-amber-50/40 rounded-xl p-2.5 text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-amber-500">
+            <!-- Populated dynamically -->
+          </select>
+          <div class="flex justify-end pt-1">
+            <button id="confirmDiscrepancyBtn" type="button" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition">
+              Confirm Discrepancy Flag
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FINAL DECISION MODAL (ACCEPT VS REFUSE ART. 16) -->
+  <div id="finalDecisionModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full border border-slate-200 shadow-2xl overflow-hidden">
+      <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-mono-swift uppercase tracking-wider text-indigo-300">UCP 600 Art. 14 &amp; Art. 16</span>
+          <h4 class="text-base font-bold">Final Presentation Decision</h4>
+        </div>
+        <button id="closeDecisionModalBtn" type="button" class="text-slate-400 hover:text-white p-1">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <p class="text-xs text-slate-600 leading-relaxed">
+          Based on your examination of the Marine Bill of Lading against the MT700 Documentary Credit, what formal action will your bank take?
+        </p>
+
+        <div id="decisionSummaryBanner" class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-700"></div>
+
+        <div class="space-y-2.5">
+          <button id="submitAcceptBtn" type="button" class="w-full p-3.5 rounded-xl border-2 border-emerald-200 bg-emerald-50/50 hover:bg-emerald-100/70 hover:border-emerald-500 text-left transition flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-emerald-600 text-white flex items-center justify-center font-bold shrink-0">✓</div>
+            <div>
+              <div class="text-sm font-bold text-emerald-950">Accept Presentation (Complying)</div>
+              <div class="text-xs text-emerald-800">Honour / negotiate documents under UCP 600 Art. 15.</div>
+            </div>
+          </button>
+
+          <button id="submitRefuseBtn" type="button" class="w-full p-3.5 rounded-xl border-2 border-rose-200 bg-rose-50/50 hover:bg-rose-100/70 hover:border-rose-500 text-left transition flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-rose-600 text-white flex items-center justify-center font-bold shrink-0">✕</div>
+            <div>
+              <div class="text-sm font-bold text-rose-950">Refuse Documents (Article 16 Notice)</div>
+              <div class="text-xs text-rose-800">Issue single notice of refusal stating valid discrepancies.</div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ISBP SECTION E FLASHCARDS & LIGHTNING TRUE/FALSE DRILL MODAL -->
+  <div id="studyLibraryModal" class="fixed inset-0 bg-slate-900/65 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col border border-slate-200 shadow-2xl overflow-hidden">
+      <!-- Modal Header -->
+      <div class="bg-slate-900 text-white px-5 py-4 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div>
+          <span class="text-[11px] uppercase tracking-wider text-indigo-300 font-bold">ISBP 821 Section E • Marine / Ocean Bills of Lading</span>
+          <h3 class="text-lg font-bold">Section E Rule Flashcards &amp; Lightning True/False Drill</h3>
+        </div>
+        <div class="flex items-center gap-3">
+          <span id="modalMasteryProgress" class="text-xs font-bold bg-indigo-500/20 text-indigo-200 border border-indigo-400/30 px-3 py-1 rounded-full">
+            0 / 10 Mastered
+          </span>
+          <button id="closeStudyModalBtn" type="button" class="text-slate-400 hover:text-white p-1">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Sub-Navigation Tabs inside Study Modal -->
+      <div class="bg-slate-800 px-5 py-2 flex items-center gap-2 border-t border-slate-700 shrink-0">
+        <button id="tabFlashcardsBtn" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition">
+          1. Section E Flashcards (10 Rules)
+        </button>
+        <button id="tabTfDrillBtn" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:bg-slate-700 transition">
+          2. Lightning True / False Drill (8 Qs)
+        </button>
+      </div>
+
+      <!-- Tab 1: Flashcards Container -->
+      <div id="flashcardsTabContent" class="p-5 overflow-y-auto space-y-4 bg-slate-50 flex-1">
+        <!-- Populated dynamically by JS -->
+      </div>
+
+      <!-- Tab 2: Lightning True/False Quiz Container -->
+      <div id="tfDrillTabContent" class="hidden p-5 overflow-y-auto space-y-4 bg-slate-50 flex-1">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h4 class="text-sm font-bold text-slate-900">Instant-Feedback UCP 600 Art. 20 &amp; ISBP 821 Section E Drill</h4>
+            <p class="text-xs text-slate-500">Test your mastery on Marine Bill of Lading rules. Earn +10 XP for each correct answer!</p>
+          </div>
+          <span id="tfScoreBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-indigo-100 text-indigo-800">
+            Answered: 0 / 8
+          </span>
+        </div>
+        <div id="tfQuestionsList" class="space-y-3.5">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastMessage" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-xl border border-slate-700 items-center gap-2">
+    <span id="toastIcon" class="text-emerald-400">✓</span>
+    <span id="toastText">Saved!</span>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * DATA: 10 ISBP 821 SECTION E & UCP 600 ART. 20 RULE FLASHCARDS
+     * =========================================================================
+     */
+    const RULE_FLASHCARDS = [
+      {
+        id: 'isbp-e1',
+        citation: 'UCP 600 Art. 20(a) & ISBP 821 E1(a)',
+        title: 'Title of Document & Port-to-Port Carriage',
+        prompt: 'Does a document titled "Port-to-Port or Combined Transport Bill of Lading" comply when a credit calls for a Marine Bill of Lading?',
+        rule: 'Yes! Under UCP 600 Art. 20(a) and ISBP 821 E1(a), a Bill of Lading, however named (e.g., "Marine B/L", "Ocean B/L", or "Port-to-Port or Combined Transport B/L"), is acceptable provided it covers port-to-port shipment and satisfies all requirements of Article 20.',
+        trapNote: 'Trap: Never reject a B/L solely because its pre-printed title includes "Combined Transport" when the fields show a port-to-port shipment.'
+      },
+      {
+        id: 'isbp-e5',
+        citation: 'UCP 600 Art. 20(a)(i) & ISBP 821 E5',
+        title: 'Carrier Identity & Agent Signing Capacity',
+        prompt: 'How must a Bill of Lading be signed when signed by an agent on behalf of the carrier?',
+        rule: 'Under UCP 600 Art. 20(a)(i) and ISBP 821 E5, a B/L must indicate the name of the carrier and be signed by the carrier, master, or a named agent for or on behalf of the carrier/master. When an agent signs, BOTH the agent\'s capacity ("as agent for the carrier") AND the name of the carrier must be stated.',
+        trapNote: 'Compliance Note: "Maersk Line Mediterranean SpA as agents for the carrier Maersk A/S" clearly states both capacity and carrier name.'
+      },
+      {
+        id: 'isbp-e6',
+        citation: 'UCP 600 Art. 20(a)(ii) & ISBP 821 E6(d)',
+        title: 'On-Board Notations & Different Place of Receipt',
+        prompt: 'What extra details are mandatory in an on-board notation when the B/L shows a Place of Receipt different from the Port of Loading?',
+        rule: 'Under UCP 600 Art. 20(a)(ii) and ISBP 821 E6(d), if a B/L indicates a place of receipt or taking in charge different from the port of loading, the on-board notation MUST also include the port of loading stated in the credit AND the name of the vessel on which the goods have been loaded (even if pre-printed elsewhere on the B/L).',
+        trapNote: 'High-Yield Discrepancy: A dated "ON BOARD" stamp alone is discrepant whenever Place of Receipt differs from Port of Loading!'
+      },
+      {
+        id: 'isbp-e9',
+        citation: 'UCP 600 Art. 14(k) & ISBP 821 E9',
+        title: 'Shipper / Consignor Identity',
+        prompt: 'Must the Shipper named on a Bill of Lading be the Beneficiary of the Documentary Credit?',
+        rule: 'No! Under UCP 600 sub-article 14(k) and ISBP 821 E9, the shipper or consignor of the goods indicated on any document need NOT be the beneficiary of the credit (e.g., a freight forwarder or third-party supplier may appear as shipper).',
+        trapNote: 'Trap: Raising a discrepancy because a freight forwarder appears in the Shipper box is a false positive.'
+      },
+      {
+        id: 'isbp-e11',
+        citation: 'UCP 600 Art. 20(a)(iv) & ISBP 821 E11',
+        title: 'Full Set of Originals Requirement',
+        prompt: 'How do banks verify that a "Full Set" of Bills of Lading has been presented?',
+        rule: 'Under UCP 600 Art. 20(a)(iv) and ISBP 821 E11, a B/L must be the sole original or, if issued in more than one original, the full set as indicated on the bill of lading (e.g., "Number of Original Bs/L: THREE (3)" requires all 3 originals to be presented).',
+        trapNote: 'Rule: Banks rely on the number of originals stated on the face of the B/L itself.'
+      },
+      {
+        id: 'isbp-e12-e13',
+        citation: 'UCP 600 Art. 20(a)(v) & ISBP 821 E12–E13',
+        title: 'Consignee ("To Order") & Endorsement',
+        prompt: 'When a credit requires a B/L made out "To Order" and blank endorsed, who must endorse it?',
+        rule: 'Under ISBP 821 E12 & E13, when a B/L is issued "To Order" (without naming a specific party), it is deemed to be to the order of the shipper and MUST be endorsed by the shipper (or by a named party signing for/on behalf of the shipper).',
+        trapNote: 'Distinction: If made out "To Order of [Issuing Bank]", no endorsement by the shipper is required.'
+      },
+      {
+        id: 'isbp-e17-e18',
+        citation: 'UCP 600 Art. 20(c)(ii) & ISBP 821 E17–E18',
+        title: 'Transhipment Prohibition vs. Containerized Cargo',
+        prompt: 'If Field 43T states "Transhipment: Not Allowed", can a B/L indicate that transhipment will take place?',
+        rule: 'YES, if containerized! Under UCP 600 Art. 20(c)(ii) and ISBP 821 E17–E18, even if the credit prohibits transhipment, a B/L indicating that transhipment will or may take place is ACCEPTABLE provided the entire ocean carriage is covered by one and the same B/L AND the goods have been shipped in containers, trailers, or LASH barges as evidenced by the B/L. Standard carrier liberty clauses (Art. 20(d)) are always disregarded.',
+        trapNote: 'Exam Classic: Art. 20(c)(ii) overrides Field 43T "Transhipment Not Allowed" whenever cargo is in containers under a single B/L!'
+      },
+      {
+        id: 'isbp-e20',
+        citation: 'UCP 600 Art. 27 & ISBP 821 E20(b)',
+        title: 'Clean Bill of Lading & Second-Hand Packaging',
+        prompt: 'Does a clause stating "Packed in second-hand reconditioned steel drums" render a B/L unclean?',
+        rule: 'No! Under UCP 600 Article 27 and ISBP 821 E20(b), a clean transport document is one bearing no clause or notation expressly declaring a defective condition of the goods or their packaging. Clauses stating that packaging is second-hand, used, or reconditioned do NOT constitute a defective condition.',
+        trapNote: 'Trap: "Second-hand drums" = Clean (Complies); "Leaking / dented drums" = Unclean (Discrepant).'
+      },
+      {
+        id: 'isbp-e22',
+        citation: 'UCP 600 Art. 26(a) & ISBP 821 E22',
+        title: 'On-Deck Shipment vs. Liberty to Load on Deck',
+        prompt: 'What is the difference between "Cargo stowed on deck" and "Goods may be carried on deck"?',
+        rule: 'Under UCP 600 Art. 26(a) and ISBP 821 E22, a transport document MUST NOT indicate that the goods are or will be loaded on deck ("Cargo stowed on deck" = DISCREPANT). However, a clause stating that the goods MAY be carried on deck is acceptable.',
+        trapNote: 'Rule: Actual/stated on-deck loading is always discrepant unless expressly authorized by the credit.'
+      },
+      {
+        id: 'isbp-e25',
+        citation: 'ISBP 821 Paragraph E25(a)',
+        title: 'Corrections & Alterations on a Bill of Lading',
+        prompt: 'Are corrections or alterations on a Bill of Lading acceptable, and who must authenticate them?',
+        rule: 'Yes! Under ISBP 821 E25(a), any correction or alteration on a Bill of Lading MUST be authenticated by the carrier, master, or any of their named agents (who may be different from the agent that signed the B/L), provided the agent indicates its capacity as agent for the carrier/master.',
+        trapNote: 'Compare: Alterations on a Draft (ISBP B14) are NEVER acceptable; alterations on a B/L (ISBP E25) ARE acceptable if properly authenticated with capacity!'
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * DATA: 8 LIGHTNING TRUE / FALSE DRILL QUESTIONS
+     * =========================================================================
+     */
+    const TF_QUESTIONS = [
+      {
+        id: 'bol-tf-1',
+        statement: 'When a Bill of Lading shows a Place of Receipt different from the Port of Loading, a dated "ON BOARD" notation complies even if it omits the Port of Loading and vessel name.',
+        answer: false,
+        citation: 'UCP 600 Art. 20(a)(ii) & ISBP 821 E6(d)',
+        explanation: 'FALSE. When a B/L indicates a place of receipt different from the port of loading, the on-board notation MUST also include the port of loading stated in the credit and the name of the vessel (even if already pre-printed).'
+      },
+      {
+        id: 'bol-tf-2',
+        statement: 'Even when Field 43T states "Transhipment: Not Allowed", a B/L indicating that transhipment will take place is acceptable if the goods are shipped in containers and covered by one single B/L.',
+        answer: true,
+        citation: 'UCP 600 Art. 20(c)(ii) & ISBP 821 E17',
+        explanation: 'TRUE. Under UCP 600 sub-article 20(c)(ii), a B/L indicating transhipment will or may take place is acceptable despite a transhipment prohibition if the goods are shipped in containers, trailers, or LASH barges under a single B/L.'
+      },
+      {
+        id: 'bol-tf-3',
+        statement: 'A clause on a Bill of Lading reading "Cargo stowed on deck at shipper\'s risk" is acceptable under UCP 600 Article 26(a).',
+        answer: false,
+        citation: 'UCP 600 Art. 26(a) & ISBP 821 E22',
+        explanation: 'FALSE. A transport document must NOT indicate that goods are or will be loaded on deck (only a clause stating goods "may" be carried on deck is acceptable).'
+      },
+      {
+        id: 'bol-tf-4',
+        statement: 'A clause stating "Goods packed in second-hand reconditioned steel drums" renders a Bill of Lading unclean under UCP 600 Article 27.',
+        answer: false,
+        citation: 'UCP 600 Art. 27 & ISBP 821 E20(b)',
+        explanation: 'FALSE. Under ISBP 821 E20(b), a clause declaring packaging to be second-hand or reconditioned does not render a transport document unclean unless it expressly declares a defective condition.'
+      },
+      {
+        id: 'bol-tf-5',
+        statement: 'Under UCP 600 Article 14(k) and ISBP 821 E9, the shipper shown on a Bill of Lading may be a party other than the beneficiary of the credit.',
+        answer: true,
+        citation: 'UCP 600 Art. 14(k) & ISBP 821 E9',
+        explanation: 'TRUE. The shipper or consignor indicated on any document need not be the beneficiary of the credit.'
+      },
+      {
+        id: 'bol-tf-6',
+        statement: 'Banks examine the fine-print terms and conditions of carriage printed on the reverse of a long-form Bill of Lading to ensure they do not conflict with the LC.',
+        answer: false,
+        citation: 'UCP 600 Art. 20(a)(v) & ISBP 821 E16',
+        explanation: 'FALSE. Under UCP 600 sub-article 20(a)(v), contents of terms and conditions of carriage will NOT be examined by banks (both long-form and short-form/blank-back Bs/L are acceptable).'
+      },
+      {
+        id: 'bol-tf-7',
+        statement: 'Unlike a Bill of Exchange (Draft), an alteration to gross weight on a Bill of Lading is acceptable if authenticated by a named agent indicating its capacity as agent for the carrier.',
+        answer: true,
+        citation: 'ISBP 821 Paragraph E25(a)',
+        explanation: 'TRUE. Under ISBP 821 E25(a), alterations on a B/L are acceptable if authenticated by the carrier, master, or any of their named agents with capacity indicated.'
+      },
+      {
+        id: 'bol-tf-8',
+        statement: 'When a credit states "Charter Party Bills of Lading Not Acceptable", a B/L bearing the notation "Freight payable as per Charter Party" is discrepant.',
+        answer: true,
+        citation: 'UCP 600 Art. 20(a)(vi) & ISBP 821 E2(a)',
+        explanation: 'TRUE. A Bill of Lading examined under Article 20 must contain NO indication that it is subject to a charter party.'
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * DATA: 4 INTERACTIVE BILL OF LADING EXAMINATION CASES
+     * =========================================================================
+     */
+    const CASES = [
+      {
+        id: 'bol-case-1',
+        shortTitle: 'Case 1: On-Board & Transhipment',
+        difficulty: 'Beginner / Intermediate • Art. 20(a)(ii) & Art. 20(c)(ii)',
+        title: 'Case 1: The Shipped on Board Notation & Transhipment Case',
+        scenario: 'Examine this Marine Bill of Lading against SWIFT MT700 fields. Pay close attention to the Place of Receipt vs. Port of Loading box and the on-board stamp, as well as the containerized transhipment rule under UCP 600 Art. 20(c)(ii)!',
+        bolDocTitle: 'Marine Bill of Lading',
+        bolRef: 'B/L NO: MAEU92048112',
+        isCleanPresentation: false,
+        swiftFields: [
+          { tag: ':20:', name: 'Documentary Credit Number', value: 'LC2026DE00419', linkedZone: null },
+          { tag: ':43T:', name: 'Transhipment', value: 'NOT ALLOWED', linkedZone: 'zone-transhipment' },
+          { tag: ':44E:', name: 'Port of Loading', value: 'GENOA, ITALY', linkedZone: 'zone-onboard' },
+          { tag: ':44F:', name: 'Port of Discharge', value: 'HAMBURG, GERMANY', linkedZone: 'zone-onboard' },
+          { tag: ':44C:', name: 'Latest Date of Shipment', value: '261015 (15 OCT 2026)', linkedZone: 'zone-onboard' },
+          { tag: ':45A:', name: 'Description of Goods', value: 'AUTOMOTIVE PRECISION GEARS IN 1 X 40\' HC CONTAINER', linkedZone: 'zone-transhipment' },
+          { tag: ':46A:', name: 'Documents Required', value: '+ FULL SET 3/3 ORIGINAL CLEAN ON BOARD MARINE BILLS OF LADING MADE OUT TO ORDER AND BLANK ENDORSED, NOTIFY APPLICANT', linkedZone: 'zone-consignee' },
+          { tag: ':50:', name: 'Applicant', value: 'HANSEATIC AUTO PARTS GMBH, HAMBURG, GERMANY', linkedZone: 'zone-consignee' }
+        ],
+        discrepancyOptions: [
+          { id: 'disc-onboard-missing-port-vessel', label: 'Place of receipt (La Spezia) differs from Port of Loading (Genoa), but On-Board notation omits Port of Loading & Vessel Name (UCP 600 Art. 20(a)(ii) & ISBP 821 E6(d))' },
+          { id: 'disc-transhipment-container', label: 'Transhipment is prohibited in Field 43T but B/L indicates transhipment in Antwerp (UCP 600 Art. 20(c)(ii))' },
+          { id: 'disc-agent-signature', label: 'B/L is signed by an agent rather than the carrier directly (UCP 600 Art. 20(a)(i) & ISBP 821 E5)' },
+          { id: 'disc-blank-endorsement', label: 'B/L consigned "To Order" is improperly endorsed (UCP 600 Art. 20(a)(v) & ISBP 821 E13)' }
+        ],
+        zones: [
+          {
+            id: 'zone-carrier-sign',
+            label: 'Zone 1 • Carrier Identity & Agent Signing Block',
+            swiftRefTag: 'UCP 600 Art. 20(a)(i) & ISBP 821 E5',
+            swiftRefSnippet: 'Must identify carrier and indicate agent capacity + carrier name when signed by agent',
+            htmlContent: `
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div class="text-[10px] font-bold uppercase text-slate-400">Carrier:</div>
+                  <div class="text-sm font-extrabold text-slate-900">MAERSK A/S</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-[10px] font-bold uppercase text-slate-400">Signed by:</div>
+                  <div class="text-xs font-bold text-slate-800">MAERSK LINE MEDITERRANEAN SPA</div>
+                  <div class="text-[11px] font-semibold text-indigo-700">AS AGENTS FOR THE CARRIER MAERSK A/S</div>
+                </div>
+              </div>
+            `,
+            isDiscrepant: false,
+            expectedReasonId: null,
+            ruleId: 'isbp-e5',
+            explanation: 'COMPLIANT (UCP 600 Art. 20(a)(i) & ISBP 821 E5): The carrier (Maersk A/S) is clearly named, and the signing party indicates both its capacity ("as agents for the carrier") and the name of the carrier. Raising a discrepancy here is a false positive!'
+          },
+          {
+            id: 'zone-onboard',
+            label: 'Zone 2 • Place of Receipt, Port of Loading & On-Board Notation',
+            swiftRefTag: 'MT700 Fields 44E, 44F & 44C | UCP 600 Art. 20(a)(ii)',
+            swiftRefSnippet: '44E: GENOA, ITALY | 44F: HAMBURG, GERMANY | Latest Shipment: 15 OCT 2026',
+            htmlContent: `
+              <div class="space-y-2">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs bg-white p-2.5 rounded-lg border border-slate-200">
+                  <div><span class="text-[10px] font-bold uppercase text-slate-400 block">Place of Receipt:</span><span class="font-bold text-rose-700">LA SPEZIA, ITALY</span></div>
+                  <div><span class="text-[10px] font-bold uppercase text-slate-400 block">Port of Loading:</span><span class="font-bold text-slate-900">GENOA, ITALY</span></div>
+                  <div><span class="text-[10px] font-bold uppercase text-slate-400 block">Ocean Vessel:</span><span class="font-bold text-slate-900">MV MAERSK BALTIC V.614</span></div>
+                </div>
+                <div class="text-xs text-slate-700">
+                  <span class="font-semibold">Pre-printed wording:</span> "RECEIVED IN APPARENT GOOD ORDER AND CONDITION for carriage..."
+                </div>
+                <div class="inline-block px-3 py-1.5 rounded border-2 border-indigo-600 bg-indigo-50/70 font-mono-swift text-xs font-extrabold text-indigo-950">
+                  STAMP: SHIPPED ON BOARD — 12 OCT 2026
+                </div>
+              </div>
+            `,
+            isDiscrepant: true,
+            expectedReasonId: 'disc-onboard-missing-port-vessel',
+            ruleId: 'isbp-e6',
+            explanation: 'DISCREPANT (UCP 600 Art. 20(a)(ii) & ISBP 821 E6(d)): Because the B/L shows a Place of Receipt (La Spezia, Italy) different from the Port of Loading (Genoa, Italy), a dated "SHIPPED ON BOARD" stamp alone is insufficient! Under Art. 20(a)(ii) and ISBP E6(d), the on-board notation MUST also state the Port of Loading (Genoa, Italy) AND the name of the vessel (MV Maersk Baltic), even though both are pre-printed in the boxes above.'
+          },
+          {
+            id: 'zone-transhipment',
+            label: 'Zone 3 • Transhipment Clause & Containerized Cargo',
+            swiftRefTag: 'MT700 Field 43T (Transhipment: NOT ALLOWED)',
+            swiftRefSnippet: '43T: NOT ALLOWED | Cargo: 1 x 40\' HC Container',
+            htmlContent: `
+              <div class="space-y-1.5 text-xs">
+                <div class="font-bold text-slate-900">Container No: MSKU9044128 • 1 X 40' HC CONTAINER (CY/CY)</div>
+                <div class="text-slate-700">
+                  <span class="font-semibold text-amber-800">Routing / Transhipment Note:</span> Container will be transhipped at Antwerp onto feeder vessel for Hamburg under this single Bill of Lading.
+                </div>
+                <div class="text-[11px] text-slate-500 italic">
+                  Clause 14 (Liberty Clause): Carrier reserves the right to tranship cargo at any port.
+                </div>
+              </div>
+            `,
+            isDiscrepant: false,
+            expectedReasonId: null,
+            ruleId: 'isbp-e17-e18',
+            explanation: 'COMPLIANT (UCP 600 Art. 20(c)(ii), Art. 20(d) & ISBP 821 E17–E18): Even though Field 43T prohibits transhipment, UCP 600 sub-article 20(c)(ii) explicitly permits a B/L indicating that transhipment will take place PROVIDED the goods are shipped in containers, trailers, or LASH barges and the entire carriage is covered by one and the same B/L. Standard carrier liberty clauses are also disregarded under Art. 20(d).'
+          },
+          {
+            id: 'zone-consignee',
+            label: 'Zone 4 • Consignee ("To Order"), Notify Party & Blank Endorsement',
+            swiftRefTag: 'MT700 Field 46A & Field 50',
+            swiftRefSnippet: 'Made out TO ORDER and blank endorsed, Notify Applicant (Hanseatic Auto Parts GmbH)',
+            htmlContent: `
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                <div class="bg-white p-2.5 rounded-lg border border-slate-200">
+                  <div class="text-[10px] font-bold uppercase text-slate-400">Consignee:</div>
+                  <div class="font-extrabold text-slate-900">TO ORDER</div>
+                  <div class="mt-1 inline-block px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 font-mono-swift text-[11px]">
+                    [Reverse: Blank Endorsed by Shipper]
+                  </div>
+                </div>
+                <div class="bg-white p-2.5 rounded-lg border border-slate-200">
+                  <div class="text-[10px] font-bold uppercase text-slate-400">Notify Party:</div>
+                  <div class="font-bold text-slate-900">HANSEATIC AUTO PARTS GMBH</div>
+                  <div class="text-[11px] text-slate-600">Hamburg, Germany</div>
+                </div>
+              </div>
+            `,
+            isDiscrepant: false,
+            expectedReasonId: null,
+            ruleId: 'isbp-e12-e13',
+            explanation: 'COMPLIANT (UCP 600 Art. 20(a)(v) & ISBP 821 E12–E13): Consigned "To Order", properly blank endorsed by the shipper, and notifies the applicant.'
+          }
+        ]
+      },
+      {
+        id: 'bol-case-2',
+        shortTitle: 'Case 2: Clean, On-Deck & Freight',
+        difficulty: 'Intermediate • Art. 26(a), Art. 27 & ISBP E20/E26',
+        title: 'Case 2: Clean Clause, On-Deck Shipment & Full Set Originals',
+        scenario: 'The credit calls for a CIF Jebel Ali shipment with Freight Prepaid and a Full Set of Clean On Board Bills of Lading. Spot the genuine UCP 600 discrepancies while protecting the compliant second-hand packaging clause under ISBP 821 E20(b)!',
+        bolDocTitle: 'Ocean Bill of Lading',
+        bolRef: 'B/L NO: COSU63819204',
+        isCleanPresentation: false,
+        swiftFields: [
+          { tag: ':20:', name: 'Documentary Credit Number', value: 'LC2026AE00731', linkedZone: null },
+          { tag: ':44E:', name: 'Port of Loading', value: 'SHANGHAI, CHINA', linkedZone: 'zone-ondeck' },
+          { tag: ':44F:', name: 'Port of Discharge', value: 'JEBEL ALI, UAE', linkedZone: 'zone-freight' },
+          { tag: ':45A:', name: 'Description of Goods', value: 'INDUSTRIAL LUBRICANTS IN DRUMS — CIF JEBEL ALI, UAE (INCOTERMS 2020)', linkedZone: 'zone-freight' },
+          { tag: ':46A:', name: 'Documents Required', value: '+ FULL SET OF CLEAN ON BOARD OCEAN BILLS OF LADING MARKED "FREIGHT PREPAID"', linkedZone: 'zone-fullset' },
+          { tag: ':47A:', name: 'Additional Conditions', value: '+ CHARTER PARTY BILLS OF LADING NOT ACCEPTABLE', linkedZone: 'zone-fullset' }
+        ],
+        discrepancyOptions: [
+          { id: 'disc-ondeck-loaded', label: 'B/L states goods are stowed on deck ("CARGO STOWED ON DECK AT SHIPPER\'S RISK") — UCP 600 Art. 26(a) & ISBP 821 E22' },
+          { id: 'disc-freight-collect', label: 'B/L is marked "FREIGHT PAYABLE AT DESTINATION" instead of "FREIGHT PREPAID" — ISBP 821 E26 & UCP 600 Art. 14(d)' },
+          { id: 'disc-unclean-drums', label: 'Clause "PACKED IN SECOND-HAND RECONDITIONED STEEL DRUMS" renders B/L unclean — UCP 600 Art. 27 & ISBP 821 E20(b)' },
+          { id: 'disc-full-set', label: 'Presentation of 3/3 originals fails full set requirement — UCP 600 Art. 20(a)(iv) & ISBP 821 E11' }
+        ],
+        zones: [
+          {
+            id: 'zone-fullset',
+            label: 'Zone 1 • Full Set Originals & On-Board Date',
+            swiftRefTag: 'MT700 Field 46A | UCP 600 Art. 20(a)(iv) & ISBP 821 E11',
+            swiftRefSnippet: 'FULL SET OF CLEAN ON BOARD OCEAN BILLS OF LADING',
+            htmlContent: `
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div><span class="font-bold text-slate-800">Number of Original Bs/L:</span> THREE (3) — <span class="text-emerald-700 font-bold">3/3 Originals Presented</span></div>
+                <div><span class="font-bold text-slate-800">Shipped on Board Shanghai:</span> 18 OCT 2026 (MV COSCO HARMONY)</div>
+              </div>
+            `,
+            isDiscrepant: false,
+            expectedReasonId: null,
+            ruleId: 'isbp-e11',
+            explanation: 'COMPLIANT (UCP 600 Art. 20(a)(iv) & ISBP 821 E11): All 3/3 originals stated on the face of the B/L are presented, with a valid shipped on board notation at Shanghai.'
+          },
+          {
+            id: 'zone-ondeck',
+            label: 'Zone 2 • Stowage / On-Deck Clause',
+            swiftRefTag: 'UCP 600 Art. 26(a) & ISBP 821 E22',
+            swiftRefSnippet: 'Transport document must NOT indicate goods are or will be loaded on deck',
+            htmlContent: `
+              <div class="p-2.5 rounded-lg bg-rose-50/70 border border-rose-300 text-xs">
+                <div class="font-mono-swift font-extrabold text-rose-800">
+                  ENDORSEMENT CLAUSE: "CARGO STOWED ON DECK AT SHIPPER'S RISK"
+                </div>
+              </div>
+            `,
+            isDiscrepant: true,
+            expectedReasonId: 'disc-ondeck-loaded',
+            ruleId: 'isbp-e22',
+            explanation: 'DISCREPANT (UCP 600 Art. 26(a) & ISBP 821 E22): Under UCP 600 sub-article 26(a), a transport document must NOT indicate that the goods are or will be loaded on deck. (Note: A general liberty clause stating goods *may* be carried on deck is acceptable, whereas actual on-deck stowage is strictly discrepant.)'
+          },
+          {
+            id: 'zone-packaging',
+            label: 'Zone 3 • Packaging Condition Clause',
+            swiftRefTag: 'UCP 600 Art. 27 & ISBP 821 E20(b)',
+            swiftRefSnippet: 'Clean transport document bears no clause declaring a defective condition',
+            htmlContent: `
+              <div class="text-xs text-slate-800">
+                <span class="font-bold">Carrier Remark:</span> "PACKED IN SECOND-HAND RECONDITIONED STEEL DRUMS"
+              </div>
+            `,
+            isDiscrepant: false,
+            expectedReasonId: null,
+            ruleId: 'isbp-e20',
+            explanation: 'COMPLIANT (UCP 600 Art. 27 & ISBP 821 E20(b)): Under ISBP 821 Paragraph E20(b), a clause declaring packaging to be second-hand or reconditioned does NOT render a Bill of Lading unclean, as there is no express declaration of a defective condition of the goods or packaging. Do not raise a false discrepancy!'
+          },
+          {
+            id: 'zone-freight',
+            label: 'Zone 4 • Freight Payment & Discharge Port',
+            swiftRefTag: 'MT700 Fields 45A & 46A | ISBP 821 E26',
+            swiftRefSnippet: 'CIF JEBEL ALI | Required: MARKED "FREIGHT PREPAID"',
+            htmlContent: `
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div><span class="font-bold text-slate-700">Port of Discharge:</span> JEBEL ALI, UAE</div>
+                <div class="px-2.5 py-1 rounded bg-rose-100 text-rose-900 font-mono-swift font-extrabold border border-rose-300">
+                  FREIGHT PAYABLE AT DESTINATION
+                </div>
+              </div>
+            `,
+            isDiscrepant: true,
+            expectedReasonId: 'disc-freight-collect',
+            ruleId: 'isbp-e20',
+            explanation: 'DISCREPANT (ISBP 821 E26 & UCP 600 Art. 14(d)): Field 46A explicitly requires the Bill of Lading to be marked "FREIGHT PREPAID" (consistent with CIF terms in Field 45A). Marking the B/L "FREIGHT PAYABLE AT DESTINATION" directly conflicts with the credit.'
+          }
+        ]
+      },
+      {
+        id: 'bol-case-3',
+        shortTitle: 'Case 3: Shipper, Notify & Late Pres.',
+        difficulty: 'Intermediate / Advanced • Art. 14(c), 14(j), 14(k) & ISBP E1/E9/E15',
+        title: 'Case 3: Notify Party, Shipper Identity & Stale/Late Presentation',
+        scenario: 'Documents are presented on 25 NOV 2026 under a credit stipulating a 21-day presentation period in Field 48. Evaluate the B/L title, third-party freight forwarder shipper, notify party contact details, and presentation timeline.',
+        bolDocTitle: 'Port-to-Port or Combined Transport Bill of Lading',
+        bolRef: 'B/L NO: MSCUIT409822',
+        isCleanPresentation: false,
+        swiftFields: [
+          { tag: ':20:', name: 'Documentary Credit Number', value: 'LC2026BH00850', linkedZone: null },
+          { tag: ':44E:', name: 'Port of Loading', value: 'GENOA, ITALY', linkedZone: 'zone-title' },
+          { tag: ':44F:', name: 'Port of Discharge', value: 'KHALIFA BIN SALMAN PORT, BAHRAIN', linkedZone: 'zone-title' },
+          { tag: ':44C:', name: 'Latest Date of Shipment', value: '261101 (01 NOV 2026)', linkedZone: 'zone-shipment-date' },
+          { tag: ':48:', name: 'Period for Presentation', value: '21 DAYS AFTER SHIPMENT DATE', linkedZone: 'zone-shipment-date' },
+          { tag: ':50:', name: 'Applicant', value: 'AL MANAMA TRADING CO. W.L.L.\nP.O. BOX 4412, MANAMA, BAHRAIN\nTEL: +973-1700-1122', linkedZone: 'zone-notify' },
+          { tag: ':59:', name: 'Beneficiary', value: 'VALLORA CUCINE S.R.L., TREVISO, ITALY', linkedZone: 'zone-shipper' },
+          { tag: ':46A:', name: 'Documents Required', value: '+ FULL SET CLEAN ON BOARD MARINE BILL OF LADING, NOTIFY APPLICANT\n[BANK STAMP: PRESENTED ON 25 NOV 2026]', linkedZone: 'zone-shipment-date' }
+        ],
+        discrepancyOptions: [
+          { id: 'disc-late-presentation', label: 'Late Presentation: Shipped 01 NOV 2026 and presented 25 NOV 2026 (24 days > 21 days in Field 48) — UCP 600 Art. 14(c)' },
+          { id: 'disc-third-party-shipper', label: 'Shipper is Eurologistics Freight Forwarders S.r.l. rather than Beneficiary — UCP 600 Art. 14(k) & ISBP 821 E9' },
+          { id: 'disc-notify-phone', label: 'Notify Party omits P.O. Box and lists different telephone number from Field 50 — UCP 600 Art. 14(j) & ISBP 821 E15(b)' },
+          { id: 'disc-combined-title', label: 'Document titled "Port-to-Port or Combined Transport B/L" instead of "Marine B/L" — UCP 600 Art. 20(a) & ISBP 821 E1(a)' }
+        ],
+        zones: [
+          {
+            id: 'zone-title',
+            label: 'Zone 1 • Document Title & Port-to-Port Voyage',
+            swiftRefTag: 'UCP 600 Art. 20(a) & ISBP 821 E1(a)',
+            swiftRefSnippet: '44E: GENOA, ITALY | 44F: KHALIFA BIN SALMAN PORT, BAHRAIN',
+            htmlContent: `
+              <div class="text-xs space-y-1">
+                <div class="font-extrabold text-slate-900">Title: "PORT-TO-PORT OR COMBINED TRANSPORT BILL OF LADING"</div>
+                <div class="text-slate-700">Port of Loading: <span class="font-bold">GENOA, ITALY</span> → Port of Discharge: <span class="font-bold">KHALIFA BIN SALMAN PORT, BAHRAIN</span> (No inland Place of Receipt or Final Destination shown)</div>
+              </div>
+            `,
+            isDiscrepant: false,
+            expectedReasonId: null,
+            ruleId: 'isbp-e1',
+            explanation: 'COMPLIANT (UCP 600 Art. 20(a) & ISBP 821 E1(a)): A Bill of Lading, however named, is acceptable under Article 20 as long as it covers port-to-port carriage and meets all Art. 20 requirements.'
+          },
+          {
+            id: 'zone-shipper',
+            label: 'Zone 2 • Shipper Identity Box',
+            swiftRefTag: 'MT700 Field 59 | UCP 600 Art. 14(k) & ISBP 821 E9',
+            swiftRefSnippet: 'Beneficiary: VALLORA CUCINE S.R.L., TREVISO, ITALY',
+            htmlContent: `
+              <div class="text-xs">
+                <div class="text-[10px] font-bold uppercase text-slate-400">Shipper:</div>
+                <div class="font-bold text-slate-900">EUROLOGISTICS FREIGHT FORWARDERS S.R.L.</div>
+                <div class="text-slate-600">On behalf of Vallora Cucine S.r.l., Italy</div>
+              </div>
+            `,
+            isDiscrepant: false,
+            expectedReasonId: null,
+            ruleId: 'isbp-e9',
+            explanation: 'COMPLIANT (UCP 600 Art. 14(k) & ISBP 821 E9): The shipper or consignor on any document need NOT be the beneficiary of the credit.'
+          },
+          {
+            id: 'zone-shipment-date',
+            label: 'Zone 3 • Shipped On Board Date vs. Presentation Date',
+            swiftRefTag: 'MT700 Field 44C (01 NOV 2026) & Field 48 (21 DAYS)',
+            swiftRefSnippet: 'Latest Shipment: 01 NOV 2026 | Period for Presentation: 21 DAYS | Presented: 25 NOV 2026',
+            htmlContent: `
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div><span class="font-bold text-slate-900">Shipped on Board Genoa:</span> <span class="font-mono-swift font-bold text-slate-900">01 NOV 2026</span> (MV MSC AMELIA)</div>
+                <div class="px-2.5 py-1 rounded bg-rose-100 text-rose-900 font-mono-swift font-bold border border-rose-300">
+                  Presented to Nominated Bank: 25 NOV 2026 (Day 24)
+                </div>
+              </div>
+            `,
+            isDiscrepant: true,
+            expectedReasonId: 'disc-late-presentation',
+            ruleId: 'isbp-e6',
+            explanation: 'DISCREPANT (UCP 600 Art. 14(c)): Although shipment on 01 NOV 2026 met Field 44C, presentation on 25 NOV 2026 occurred 24 calendar days after the date of shipment—exceeding the 21-day presentation period stipulated in Field 48 (deadline was 22 NOV 2026).'
+          },
+          {
+            id: 'zone-notify',
+            label: 'Zone 4 • Notify Party Address & Contact Details',
+            swiftRefTag: 'MT700 Field 50 | UCP 600 Art. 14(j) & ISBP 821 E15(b)',
+            swiftRefSnippet: 'AL MANAMA TRADING CO. W.L.L., P.O. BOX 4412, MANAMA, BAHRAIN, TEL: +973-1700-1122',
+            htmlContent: `
+              <div class="text-xs">
+                <div class="text-[10px] font-bold uppercase text-slate-400">Notify Party:</div>
+                <div class="font-bold text-slate-900">AL MANAMA TRADING CO. W.L.L.</div>
+                <div class="text-slate-700">Manama, Bahrain • Tel: +973-1700-9988</div>
+              </div>
+            `,
+            isDiscrepant: false,
+            expectedReasonId: null,
+            ruleId: 'isbp-e12-e13',
+            explanation: 'COMPLIANT (UCP 600 Art. 14(j) & ISBP 821 E15(b)): Omitting the P.O. Box while showing Manama, Bahrain (same country) and showing a different telephone number in the Notify Party details do NOT constitute discrepancies under Art. 14(j).'
+          }
+        ]
+      },
+      {
+        id: 'bol-case-4',
+        shortTitle: 'Case 4: Alterations & Charter Party',
+        difficulty: 'Advanced • Art. 20(a)(vi), Art. 14(e) & ISBP E2/E16/E23/E25',
+        title: 'Case 4: Alterations, Corrections & Charter Party Trap',
+        scenario: 'Senior Examiner Audit: Inspect a short-form Marine B/L containing a hand-corrected gross weight authenticated by a named agent, a general goods description, a short-form terms clause, and a subtle Charter Party freight notation.',
+        bolDocTitle: 'Short-Form Marine Bill of Lading',
+        bolRef: 'B/L NO: HLCUBR2609114',
+        isCleanPresentation: false,
+        swiftFields: [
+          { tag: ':20:', name: 'Documentary Credit Number', value: 'LC2026SA00944', linkedZone: null },
+          { tag: ':44E:', name: 'Port of Loading', value: 'SANTOS, BRAZIL', linkedZone: null },
+          { tag: ':44F:', name: 'Port of Discharge', value: 'DAMMAM, SAUDI ARABIA', linkedZone: null },
+          { tag: ':45A:', name: 'Description of Goods', value: 'BRAZILIAN ARABICA GREEN COFFEE BEANS, GRADE NY 2/3, SCREEN 17/18, CROP 2026 (300 JUTE BAGS)', linkedZone: 'zone-goods-desc' },
+          { tag: ':46A:', name: 'Documents Required', value: '+ FULL SET CLEAN ON BOARD MARINE BILL OF LADING', linkedZone: 'zone-charter-party' },
+          { tag: ':47A:', name: 'Additional Conditions', value: '+ CHARTER PARTY BILLS OF LADING NOT ACCEPTABLE', linkedZone: 'zone-charter-party' }
+        ],
+        discrepancyOptions: [
+          { id: 'disc-charter-party-ref', label: 'B/L bears indication "FREIGHT PAYABLE AS PER CHARTER PARTY DATED 14 SEP 2026" — UCP 600 Art. 20(a)(vi) & ISBP 821 E2(a)' },
+          { id: 'disc-alteration-bol', label: 'Gross weight correction (18,400 KGS to 18,500 KGS) is invalid on a B/L — ISBP 821 E25(a)' },
+          { id: 'disc-general-goods', label: 'Goods description omits "Grade NY 2/3, Screen 17/18, Crop 2026" — UCP 600 Art. 14(e) & ISBP 821 E23' },
+          { id: 'disc-short-form-terms', label: 'Short-form B/L referencing website terms instead of full reverse text — UCP 600 Art. 20(a)(v) & ISBP 821 E16' }
+        ],
+        zones: [
+          {
+            id: 'zone-goods-desc',
+            label: 'Zone 1 • Description of Goods on Bill of Lading',
+            swiftRefTag: 'MT700 Field 45A | UCP 600 Art. 14(e) & ISBP 821 E23',
+            swiftRefSnippet: '45A: BRAZILIAN ARABICA GREEN COFFEE BEANS, GRADE NY 2/3, SCREEN 17/18, CROP 2026 (300 JUTE BAGS)',
+            htmlContent: `
+              <div class="text-xs space-y-1">
+                <div class="font-bold text-slate-900">300 Jute Bags — Brazilian Arabica Green Coffee Beans</div>
+                <div class="text-slate-600">Shipped on board Santos, Brazil on 22 SEP 2026 (MV HAPAG LLOYD EXPRESS)</div>
+              </div>
+            `,
+            isDiscrepant: false,
+            expectedReasonId: null,
+            ruleId: 'isbp-e1',
+            explanation: 'COMPLIANT (UCP 600 Art. 14(e) & ISBP 821 E23): Unlike the commercial invoice (Art. 18(c)), the description of goods on a Bill of Lading may be stated in general terms not conflicting with the description in the credit.'
+          },
+          {
+            id: 'zone-alteration',
+            label: 'Zone 2 • Gross Weight Alteration & Agent Authentication',
+            swiftRefTag: 'ISBP 821 Paragraph E25(a)',
+            swiftRefSnippet: 'Alterations on a B/L must be authenticated by carrier, master, or named agent with capacity',
+            htmlContent: `
+              <div class="flex flex-wrap items-center justify-between gap-2 bg-white p-2.5 rounded-lg border border-slate-200 text-xs">
+                <div>
+                  <span class="font-bold text-slate-700">Gross Weight:</span>
+                  <span class="line-through text-slate-400 mx-1">18,400 KGS</span>
+                  <span class="font-mono-swift font-extrabold text-slate-900">18,500 KGS</span>
+                </div>
+                <div class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-900 border border-indigo-200 font-mono-swift text-[11px]">
+                  [Correction Stamped &amp; Initialed: SANTOS MARITIME AGENCIES LTDA AS AGENTS FOR THE CARRIER]
+                </div>
+              </div>
+            `,
+            isDiscrepant: false,
+            expectedReasonId: null,
+            ruleId: 'isbp-e25',
+            explanation: 'COMPLIANT (ISBP 821 Paragraph E25(a)): Unlike a Bill of Exchange (where alterations are never acceptable under ISBP B14(b)), corrections and alterations on a Bill of Lading ARE acceptable provided they are authenticated by the carrier, master, or any of their named agents indicating its capacity as agent for the carrier!'
+          },
+          {
+            id: 'zone-short-form',
+            label: 'Zone 3 • Short-Form / Blank-Back Terms of Carriage',
+            swiftRefTag: 'UCP 600 Art. 20(a)(v) & ISBP 821 E16',
+            swiftRefSnippet: 'Contents of terms and conditions of carriage will not be examined',
+            htmlContent: `
+              <div class="text-xs text-slate-700">
+                <span class="font-semibold">Short-Form Clause:</span> "TERMS AND CONDITIONS OF CARRIAGE AVAILABLE AT WWW.HAPAG-LLOYD.COM/TERMS (BLANK BACK)"
+              </div>
+            `,
+            isDiscrepant: false,
+            expectedReasonId: null,
+            ruleId: 'isbp-e1',
+            explanation: 'COMPLIANT (UCP 600 Art. 20(a)(v) & ISBP 821 E16): Short-form or blank-back Bills of Lading are acceptable, and banks do not examine the contents of the terms and conditions of carriage.'
+          },
+          {
+            id: 'zone-charter-party',
+            label: 'Zone 4 • Freight & Charter Party Reference',
+            swiftRefTag: 'MT700 Field 47A | UCP 600 Art. 20(a)(vi) & ISBP 821 E2(a)',
+            swiftRefSnippet: '47A: CHARTER PARTY BILLS OF LADING NOT ACCEPTABLE',
+            htmlContent: `
+              <div class="p-2.5 rounded-lg bg-rose-50/70 border border-rose-300 text-xs">
+                <div class="font-mono-swift font-extrabold text-rose-800">
+                  FREIGHT CLAUSE: "FREIGHT PAYABLE AS PER CHARTER PARTY DATED 14 SEP 2026"
+                </div>
+              </div>
+            `,
+            isDiscrepant: true,
+            expectedReasonId: 'disc-charter-party-ref',
+            ruleId: 'isbp-e1',
+            explanation: 'DISCREPANT (UCP 600 Art. 20(a)(vi) & ISBP 821 E2(a)): Under UCP 600 sub-article 20(a)(vi) and ISBP 821 E2(a), a Bill of Lading examined under Article 20 must contain NO indication that it is subject to a charter party (such as "freight payable as per charter party").'
+          }
+        ]
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * APPLICATION STATE
+     * =========================================================================
+     */
+    const state = {
+      currentCaseIndex: 0,
+      xp: 0,
+      streak: 0,
+      completedCases: new Set(),
+      learnedRules: new Set(),
+      zoneAnnotations: {},
+      submitted: false,
+      activeZoneId: null,
+      tfAnswers: {}
+    };
+
+    /**
+     * =========================================================================
+     * DOM REFERENCES
+     * =========================================================================
+     */
+    const el = {
+      examinerRank: document.getElementById('examinerRank'),
+      xpScore: document.getElementById('xpScore'),
+      streakCount: document.getElementById('streakCount'),
+      learnedCounterBadge: document.getElementById('learnedCounterBadge'),
+      caseTabs: document.getElementById('caseTabs'),
+      caseDifficultyBadge: document.getElementById('caseDifficultyBadge'),
+      caseStatusBadge: document.getElementById('caseStatusBadge'),
+      caseTitle: document.getElementById('caseTitle'),
+      caseScenario: document.getElementById('caseScenario'),
+      inspectedCount: document.getElementById('inspectedCount'),
+      totalZonesCount: document.getElementById('totalZonesCount'),
+      swiftFieldsContainer: document.getElementById('swiftFieldsContainer'),
+      bolDocumentHeaderTitle: document.getElementById('bolDocumentHeaderTitle'),
+      bolZonesContainer: document.getElementById('bolZonesContainer'),
+      bolRefFooter: document.getElementById('bolRefFooter'),
+      evaluationResultsPanel: document.getElementById('evaluationResultsPanel'),
+      evalBannerHeader: document.getElementById('evalBannerHeader'),
+      evalVerdictIcon: document.getElementById('evalVerdictIcon'),
+      evalVerdictTitle: document.getElementById('evalVerdictTitle'),
+      evalVerdictSubtitle: document.getElementById('evalVerdictSubtitle'),
+      evalXpEarned: document.getElementById('evalXpEarned'),
+      evalBreakdownList: document.getElementById('evalBreakdownList'),
+      // Modals
+      zoneInspectModal: document.getElementById('zoneInspectModal'),
+      modalZoneTag: document.getElementById('modalZoneTag'),
+      modalZoneTitle: document.getElementById('modalZoneTitle'),
+      modalSwiftRefLabel: document.getElementById('modalSwiftRefLabel'),
+      modalSwiftRefText: document.getElementById('modalSwiftRefText'),
+      modalBolText: document.getElementById('modalBolText'),
+      discrepancyReasonBox: document.getElementById('discrepancyReasonBox'),
+      discrepancyReasonSelect: document.getElementById('discrepancyReasonSelect'),
+      finalDecisionModal: document.getElementById('finalDecisionModal'),
+      decisionSummaryBanner: document.getElementById('decisionSummaryBanner'),
+      studyLibraryModal: document.getElementById('studyLibraryModal'),
+      modalMasteryProgress: document.getElementById('modalMasteryProgress'),
+      flashcardsTabContent: document.getElementById('flashcardsTabContent'),
+      tfDrillTabContent: document.getElementById('tfDrillTabContent'),
+      tfQuestionsList: document.getElementById('tfQuestionsList'),
+      tfScoreBadge: document.getElementById('tfScoreBadge'),
+      toastMessage: document.getElementById('toastMessage'),
+      toastText: document.getElementById('toastText')
+    };
+
+    /**
+     * =========================================================================
+     * RANK, TOAST & STATS HELPERS
+     * =========================================================================
+     */
+    function getExaminerRank(xp) {
+      if (xp >= 500) return 'CDCS Master Examiner';
+      if (xp >= 250) return 'Senior Trade Checker';
+      if (xp >= 100) return 'Associate Examiner';
+      return 'Junior Checker';
+    }
+
+    function showToast(message) {
+      el.toastText.textContent = message;
+      el.toastMessage.classList.remove('hidden');
+      el.toastMessage.classList.add('flex');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        el.toastMessage.classList.add('hidden');
+        el.toastMessage.classList.remove('flex');
+      }, 2600);
+    }
+
+    function updateHeaderStats() {
+      el.xpScore.textContent = `${state.xp} XP`;
+      el.streakCount.textContent = `${state.streak} 🔥`;
+      el.examinerRank.textContent = getExaminerRank(state.xp);
+      el.learnedCounterBadge.textContent = `${state.learnedRules.size}/${RULE_FLASHCARDS.length}`;
+      el.modalMasteryProgress.textContent = `${state.learnedRules.size} / ${RULE_FLASHCARDS.length} Mastered`;
+    }
+
+    /**
+     * =========================================================================
+     * RENDER CASE TABS & CURRENT CASE WORKSPACE
+     * =========================================================================
+     */
+    function renderCaseTabs() {
+      el.caseTabs.innerHTML = CASES.map((c, idx) => {
+        const isActive = idx === state.currentCaseIndex;
+        const isDone = state.completedCases.has(c.id);
+        return `
+          <button
+            type="button"
+            onclick="selectCase(${idx})"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition flex items-center gap-1.5 border ${
+              isActive
+                ? 'bg-indigo-600 text-white border-indigo-500 shadow-xs'
+                : 'bg-slate-900/65 text-slate-300 border-slate-700 hover:bg-slate-700/70'
+            }"
+          >
+            <span>${c.shortTitle}</span>
+            ${isDone ? '<span class="text-emerald-300 font-bold">✓</span>' : ''}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCase(index) {
+      state.currentCaseIndex = index;
+      state.zoneAnnotations = {};
+      state.submitted = false;
+      state.activeZoneId = null;
+      el.evaluationResultsPanel.classList.add('hidden');
+      renderCaseTabs();
+      renderCurrentCase();
+    }
+
+    function renderCurrentCase() {
+      const currentCase = CASES[state.currentCaseIndex];
+      el.caseDifficultyBadge.textContent = currentCase.difficulty;
+      el.caseTitle.textContent = currentCase.title;
+      el.caseScenario.textContent = currentCase.scenario;
+      el.bolDocumentHeaderTitle.textContent = currentCase.bolDocTitle;
+      el.bolRefFooter.textContent = currentCase.bolRef;
+      el.totalZonesCount.textContent = currentCase.zones.length;
+
+      if (state.submitted) {
+        el.caseStatusBadge.textContent = 'Audited & Graded';
+        el.caseStatusBadge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+      } else {
+        el.caseStatusBadge.textContent = 'Pending Examination';
+        el.caseStatusBadge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600';
+      }
+
+      // 1. Render SWIFT MT700 Fields
+      el.swiftFieldsContainer.innerHTML = currentCase.swiftFields.map(field => `
+        <div
+          class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-indigo-500/60 transition cursor-pointer group"
+          onclick="highlightLinkedZone('${field.linkedZone || ''}')"
+        >
+          <div class="flex items-center justify-between text-[11px] mb-1">
+            <span class="text-indigo-400 font-bold">${field.tag} ${field.name}</span>
+            ${field.linkedZone ? '<span class="text-[10px] text-slate-500 group-hover:text-indigo-300">Compare ↗</span>' : ''}
+          </div>
+          <div class="text-slate-100 whitespace-pre-line">${field.value}</div>
+        </div>
+      `).join('');
+
+      // 2. Render Marine Bill of Lading Interactive Zones
+      const inspectedCount = Object.keys(state.zoneAnnotations).length;
+      el.inspectedCount.textContent = inspectedCount;
+
+      el.bolZonesContainer.innerHTML = currentCase.zones.map(zone => {
+        const annotation = state.zoneAnnotations[zone.id];
+        let zoneStateClass = '';
+        let statusPill = `<span class="pulse-badge text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 border border-indigo-200">Inspect</span>`;
+
+        if (!state.submitted) {
+          if (annotation?.status === 'clean') {
+            zoneStateClass = 'marked-clean';
+            statusPill = `<span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">✓ Marked Compliant</span>`;
+          } else if (annotation?.status === 'discrepant') {
+            zoneStateClass = 'marked-discrepant';
+            statusPill = `<span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300">! Discrepancy Flagged</span>`;
+          }
+        } else {
+          const userFlagged = annotation?.status === 'discrepant';
+          if (zone.isDiscrepant && userFlagged) {
+            zoneStateClass = 'eval-correct-disc';
+            statusPill = `<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-rose-600 text-white">✓ Valid Discrepancy Caught</span>`;
+          } else if (zone.isDiscrepant && !userFlagged) {
+            zoneStateClass = 'eval-missed-disc';
+            statusPill = `<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 border border-rose-400">✕ Missed Discrepancy</span>`;
+          } else if (!zone.isDiscrepant && userFlagged) {
+            zoneStateClass = 'eval-false-positive';
+            statusPill = `<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-amber-500 text-white">⚠ False Discrepancy (Complies!)</span>`;
+          } else {
+            zoneStateClass = 'eval-correct-clean';
+            statusPill = `<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-600 text-white">✓ Confirmed Compliant</span>`;
+          }
+        }
+
+        return `
+          <div
+            id="dom-${zone.id}"
+            onclick="openZoneInspectModal('${zone.id}')"
+            class="inspect-zone p-3.5 sm:p-4 bg-slate-50/75 border border-slate-200/95 ${zoneStateClass}"
+          >
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">${zone.label}</span>
+              ${statusPill}
+            </div>
+            <div>${zone.htmlContent}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function highlightLinkedZone(zoneId) {
+      if (!zoneId) return;
+      const target = document.getElementById(`dom-${zoneId}`);
+      if (!target) return;
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      target.classList.add('zone-active');
+      setTimeout(() => target.classList.remove('zone-active'), 1400);
+    }
+
+    /**
+     * =========================================================================
+     * ZONE INSPECTION MODAL LOGIC
+     * =========================================================================
+     */
+    function openZoneInspectModal(zoneId) {
+      const currentCase = CASES[state.currentCaseIndex];
+      const zone = currentCase.zones.find(z => z.id === zoneId);
+      if (!zone) return;
+
+      if (state.submitted) {
+        showToast('Case already submitted! Review the audit breakdown below or click Reset Case.');
+        return;
+      }
+
+      state.activeZoneId = zoneId;
+      el.modalZoneTag.textContent = zone.swiftRefTag;
+      el.modalZoneTitle.textContent = zone.label;
+      el.modalSwiftRefLabel.textContent = zone.swiftRefTag;
+      el.modalSwiftRefText.textContent = zone.swiftRefSnippet;
+      el.modalBolText.innerHTML = zone.htmlContent;
+
+      el.discrepancyReasonSelect.innerHTML = currentCase.discrepancyOptions.map(opt =>
+        `<option value="${opt.id}">${opt.label}</option>`
+      ).join('');
+
+      const existing = state.zoneAnnotations[zoneId];
+      if (existing?.status === 'discrepant') {
+        el.discrepancyReasonBox.classList.remove('hidden');
+        if (existing.reasonId) el.discrepancyReasonSelect.value = existing.reasonId;
+      } else {
+        el.discrepancyReasonBox.classList.add('hidden');
+      }
+
+      el.zoneInspectModal.classList.remove('hidden');
+      el.zoneInspectModal.classList.add('flex');
+    }
+
+    function closeZoneInspectModal() {
+      el.zoneInspectModal.classList.add('hidden');
+      el.zoneInspectModal.classList.remove('flex');
+      state.activeZoneId = null;
+    }
+
+    document.getElementById('closeZoneModalBtn').addEventListener('click', closeZoneInspectModal);
+
+    document.getElementById('markZoneCleanBtn').addEventListener('click', () => {
+      if (!state.activeZoneId) return;
+      state.zoneAnnotations[state.activeZoneId] = { status: 'clean', reasonId: null };
+      closeZoneInspectModal();
+      renderCurrentCase();
+      showToast('B/L clause marked Compliant under UCP 600 Art. 20 / ISBP 821 Sec. E.');
+    });
+
+    document.getElementById('markZoneDiscrepantBtn').addEventListener('click', () => {
+      el.discrepancyReasonBox.classList.remove('hidden');
+    });
+
+    document.getElementById('confirmDiscrepancyBtn').addEventListener('click', () => {
+      if (!state.activeZoneId) return;
+      const reasonId = el.discrepancyReasonSelect.value;
+      state.zoneAnnotations[state.activeZoneId] = { status: 'discrepant', reasonId };
+      closeZoneInspectModal();
+      renderCurrentCase();
+      showToast('Discrepancy flagged for Article 16 notice.');
+    });
+
+    /**
+     * =========================================================================
+     * FINAL DECISION & SCORING ENGINE
+     * =========================================================================
+     */
+    document.getElementById('openDecisionModalBtn').addEventListener('click', () => {
+      if (state.submitted) {
+        el.evaluationResultsPanel.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+      const flaggedCount = Object.values(state.zoneAnnotations).filter(a => a.status === 'discrepant').length;
+      el.decisionSummaryBanner.innerHTML = flaggedCount === 0
+        ? `You have flagged <strong>0 discrepancies</strong> across the Marine Bill of Lading. If all clauses comply, select <strong>Accept Presentation</strong>.`
+        : `You have flagged <strong>${flaggedCount} discrepanc${flaggedCount === 1 ? 'y' : 'ies'}</strong>. Select <strong>Refuse Documents (Article 16 Notice)</strong> if the Bill of Lading is discrepant.`;
+
+      el.finalDecisionModal.classList.remove('hidden');
+      el.finalDecisionModal.classList.add('flex');
+    });
+
+    document.getElementById('closeDecisionModalBtn').addEventListener('click', () => {
+      el.finalDecisionModal.classList.add('hidden');
+      el.finalDecisionModal.classList.remove('flex');
+    });
+
+    document.getElementById('submitAcceptBtn').addEventListener('click', () => evaluateSubmission('accept'));
+    document.getElementById('submitRefuseBtn').addEventListener('click', () => evaluateSubmission('refuse'));
+
+    function evaluateSubmission(decision) {
+      el.finalDecisionModal.classList.add('hidden');
+      el.finalDecisionModal.classList.remove('flex');
+
+      const currentCase = CASES[state.currentCaseIndex];
+      state.submitted = true;
+
+      let earnedXp = 0;
+      let truePositives = 0;
+      let falsePositives = 0;
+      let missedDiscrepancies = 0;
+
+      currentCase.zones.forEach(zone => {
+        const ann = state.zoneAnnotations[zone.id];
+        const userFlagged = ann?.status === 'discrepant';
+
+        if (zone.isDiscrepant && userFlagged) {
+          truePositives++;
+          earnedXp += 50;
+          if (ann.reasonId === zone.expectedReasonId) {
+            earnedXp += 25;
+          }
+        } else if (zone.isDiscrepant && !userFlagged) {
+          missedDiscrepancies++;
+        } else if (!zone.isDiscrepant && userFlagged) {
+          falsePositives++;
+          earnedXp -= 25;
+        } else {
+          earnedXp += 20;
+        }
+      });
+
+      const decisionCorrect =
+        (currentCase.isCleanPresentation && decision === 'accept') ||
+        (!currentCase.isCleanPresentation && decision === 'refuse');
+
+      if (decisionCorrect && falsePositives === 0 && missedDiscrepancies === 0) {
+        earnedXp += 60;
+        state.streak += 1;
+        state.completedCases.add(currentCase.id);
+        el.evalBannerHeader.className = 'px-5 py-4 bg-emerald-900 text-white flex flex-wrap items-center justify-between gap-3';
+        el.evalVerdictIcon.textContent = '★';
+        el.evalVerdictTitle.textContent = 'Flawless UCP 600 Art. 20 & ISBP 821 Section E Examination!';
+        el.evalVerdictSubtitle.textContent = 'You caught every valid Bill of Lading discrepancy without raising false positives.';
+      } else {
+        state.streak = 0;
+        el.evalBannerHeader.className = 'px-5 py-4 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-3';
+        el.evalVerdictIcon.textContent = '!';
+        el.evalVerdictTitle.textContent = decisionCorrect
+          ? 'Decision Right, Clause Audit Needs Refinement'
+          : 'Incorrect Presentation Decision';
+        el.evalVerdictSubtitle.textContent = `Caught: ${truePositives} • Missed: ${missedDiscrepancies} • False Discrepancies: ${falsePositives}. Review the rules below.`;
+      }
+
+      earnedXp = Math.max(10, earnedXp);
+      state.xp += earnedXp;
+      el.evalXpEarned.textContent = `+${earnedXp} XP`;
+
+      updateHeaderStats();
+      renderCaseTabs();
+      renderCurrentCase();
+      renderEvaluationBreakdown(currentCase);
+
+      el.evaluationResultsPanel.classList.remove('hidden');
+      el.evaluationResultsPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderEvaluationBreakdown(currentCase) {
+      el.evalBreakdownList.innerHTML = currentCase.zones.map(zone => {
+        const ann = state.zoneAnnotations[zone.id];
+        const userFlagged = ann?.status === 'discrepant';
+        const isLearned = state.learnedRules.has(zone.ruleId);
+        const ruleObj = RULE_FLASHCARDS.find(r => r.id === zone.ruleId);
+
+        let badgeHtml = '';
+        let cardBorder = 'border-slate-200';
+        if (zone.isDiscrepant && userFlagged) {
+          badgeHtml = '<span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800">✓ Caught Discrepancy</span>';
+          cardBorder = 'border-emerald-300 bg-emerald-50/30';
+        } else if (zone.isDiscrepant && !userFlagged) {
+          badgeHtml = '<span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-rose-100 text-rose-800">✕ Missed Discrepancy</span>';
+          cardBorder = 'border-rose-300 bg-rose-50/30';
+        } else if (!zone.isDiscrepant && userFlagged) {
+          badgeHtml = '<span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-100 text-amber-800">⚠ False Discrepancy</span>';
+          cardBorder = 'border-amber-300 bg-amber-50/30';
+        } else {
+          badgeHtml = '<span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">✓ Properly Accepted</span>';
+        }
+
+        return `
+          <div class="rounded-xl border ${cardBorder} p-4 flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-extrabold text-slate-900">${zone.label}</span>
+                ${badgeHtml}
+              </div>
+              <p class="text-xs text-slate-700 leading-relaxed">${zone.explanation}</p>
+            </div>
+
+            ${ruleObj ? `
+              <div class="pt-2 border-t border-slate-200/80 flex items-center justify-between gap-2">
+                <span class="text-[11px] font-mono-swift font-semibold text-indigo-800">${ruleObj.citation}</span>
+                <button
+                  type="button"
+                  onclick="toggleRuleLearned('${ruleObj.id}', true)"
+                  class="text-xs font-bold px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 ${
+                    isLearned
+                      ? 'bg-emerald-600 text-white'
+                      : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200'
+                  }"
+                >
+                  <span>${isLearned ? '✓ Rule Learned' : '+ I Learned This Rule'}</span>
+                </button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    /**
+     * =========================================================================
+     * STUDY LIBRARY: FLASHCARDS & LIGHTNING TRUE/FALSE DRILL
+     * =========================================================================
+     */
+    function toggleRuleLearned(ruleId, refreshAuditPanel = false) {
+      if (state.learnedRules.has(ruleId)) {
+        state.learnedRules.delete(ruleId);
+        showToast('Rule unmarked from mastered deck.');
+      } else {
+        state.learnedRules.add(ruleId);
+        state.xp += 15;
+        showToast('Section E rule marked as learned! (+15 XP)');
+      }
+      updateHeaderStats();
+      renderFlashcards();
+      if (refreshAuditPanel && state.submitted) {
+        renderEvaluationBreakdown(CASES[state.currentCaseIndex]);
+      }
+    }
+
+    function renderFlashcards() {
+      el.flashcardsTabContent.innerHTML = RULE_FLASHCARDS.map(card => {
+        const isLearned = state.learnedRules.has(card.id);
+        return `
+          <div class="bg-white rounded-2xl border-2 ${isLearned ? 'border-emerald-400' : 'border-slate-200'} p-4 sm:p-5 shadow-xs transition">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-mono-swift font-bold px-2.5 py-0.5 rounded-md bg-slate-900 text-indigo-300">
+                ${card.citation}
+              </span>
+              <label class="inline-flex items-center gap-2 cursor-pointer select-none px-3 py-1 rounded-xl border text-xs font-bold transition ${
+                isLearned
+                  ? 'bg-emerald-50 border-emerald-300 text-emerald-800'
+                  : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-indigo-50'
+              }">
+                <input
+                  type="checkbox"
+                  class="w-4 h-4 accent-emerald-600 rounded"
+                  ${isLearned ? 'checked' : ''}
+                  onchange="toggleRuleLearned('${card.id}', true)"
+                />
+                <span>I Learned This Rule</span>
+              </label>
+            </div>
+
+            <h4 class="text-sm sm:text-base font-bold text-slate-900 mb-1">${card.title}</h4>
+            <p class="text-xs font-semibold text-indigo-800 mb-2">Q: ${card.prompt}</p>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed bg-slate-50 p-3 rounded-xl border border-slate-100">
+              ${card.rule}
+            </p>
+            <div class="mt-2.5 text-[11px] font-medium text-amber-800 bg-amber-50/80 border border-amber-200/80 px-3 py-1.5 rounded-lg">
+              ${card.trapNote}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function answerTfQuestion(qId, userChoice) {
+      if (state.tfAnswers[qId] !== undefined) return;
+      const q = TF_QUESTIONS.find(item => item.id === qId);
+      if (!q) return;
+      state.tfAnswers[qId] = userChoice;
+      if (userChoice === q.answer) {
+        state.xp += 10;
+        showToast('Spot on! (+10 XP)');
+      } else {
+        showToast('Not quite — read the UCP 600 / ISBP 821 explanation!');
+      }
+      updateHeaderStats();
+      renderTfQuestions();
+    }
+
+    function renderTfQuestions() {
+      const answeredCount = Object.keys(state.tfAnswers).length;
+      el.tfScoreBadge.textContent = `Answered: ${answeredCount} / ${TF_QUESTIONS.length}`;
+
+      el.tfQuestionsList.innerHTML = TF_QUESTIONS.map((q, idx) => {
+        const userAns = state.tfAnswers[q.id];
+        const hasAnswered = userAns !== undefined;
+        const isCorrect = userAns === q.answer;
+
+        return `
+          <div class="bg-white rounded-2xl border ${
+            !hasAnswered ? 'border-slate-200' : isCorrect ? 'border-emerald-400 bg-emerald-50/20' : 'border-rose-300 bg-rose-50/20'
+          } p-4 space-y-3">
+            <div class="flex items-start justify-between gap-3">
+              <p class="text-xs sm:text-sm font-semibold text-slate-900 leading-relaxed">
+                <span class="text-indigo-700 font-extrabold mr-1">#${idx + 1}.</span> ${q.statement}
+              </p>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+              <button
+                type="button"
+                ${hasAnswered ? 'disabled' : ''}
+                onclick="answerTfQuestion('${q.id}', true)"
+                class="px-4 py-1.5 rounded-xl text-xs font-bold border transition ${
+                  !hasAnswered
+                    ? 'border-slate-300 bg-slate-50 hover:bg-emerald-50 hover:border-emerald-500 text-slate-800'
+                    : q.answer === true
+                      ? 'bg-emerald-600 text-white border-emerald-600'
+                      : userAns === true
+                        ? 'bg-rose-600 text-white border-rose-600'
+                        : 'bg-slate-100 text-slate-400 border-slate-200'
+                }"
+              >
+                TRUE
+              </button>
+              <button
+                type="button"
+                ${hasAnswered ? 'disabled' : ''}
+                onclick="answerTfQuestion('${q.id}', false)"
+                class="px-4 py-1.5 rounded-xl text-xs font-bold border transition ${
+                  !hasAnswered
+                    ? 'border-slate-300 bg-slate-50 hover:bg-rose-50 hover:border-rose-500 text-slate-800'
+                    : q.answer === false
+                      ? 'bg-emerald-600 text-white border-emerald-600'
+                      : userAns === false
+                        ? 'bg-rose-600 text-white border-rose-600'
+                        : 'bg-slate-100 text-slate-400 border-slate-200'
+                }"
+              >
+                FALSE
+              </button>
+              ${hasAnswered ? `
+                <span class="text-xs font-bold ${isCorrect ? 'text-emerald-700' : 'text-rose-700'} ml-auto">
+                  ${isCorrect ? '✓ Correct' : '✕ Incorrect'} • ${q.citation}
+                </span>
+              ` : ''}
+            </div>
+
+            ${hasAnswered ? `
+              <div class="text-xs text-slate-700 bg-slate-50 border border-slate-200 rounded-xl p-3 leading-relaxed">
+                ${q.explanation}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Modal & Tab Listeners
+    document.getElementById('openStudyModalBtn').addEventListener('click', () => {
+      renderFlashcards();
+      renderTfQuestions();
+      el.studyLibraryModal.classList.remove('hidden');
+      el.studyLibraryModal.classList.add('flex');
+    });
+
+    document.getElementById('closeStudyModalBtn').addEventListener('click', () => {
+      el.studyLibraryModal.classList.add('hidden');
+      el.studyLibraryModal.classList.remove('flex');
+    });
+
+    const tabFlashcardsBtn = document.getElementById('tabFlashcardsBtn');
+    const tabTfDrillBtn = document.getElementById('tabTfDrillBtn');
+
+    tabFlashcardsBtn.addEventListener('click', () => {
+      tabFlashcardsBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition';
+      tabTfDrillBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:bg-slate-700 transition';
+      el.flashcardsTabContent.classList.remove('hidden');
+      el.tfDrillTabContent.classList.add('hidden');
+    });
+
+    tabTfDrillBtn.addEventListener('click', () => {
+      tabTfDrillBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition';
+      tabFlashcardsBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:bg-slate-700 transition';
+      el.tfDrillTabContent.classList.remove('hidden');
+      el.flashcardsTabContent.classList.add('hidden');
+    });
+
+    document.getElementById('resetCaseBtn').addEventListener('click', () => {
+      selectCase(state.currentCaseIndex);
+      showToast('Bill of Lading workspace reset.');
+    });
+
+    document.getElementById('nextCaseBtn').addEventListener('click', () => {
+      const nextIdx = (state.currentCaseIndex + 1) % CASES.length;
+      selectCase(nextIdx);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Initialize Simulator
+    window.onload = function () {
+      updateHeaderStats();
+      renderCaseTabs();
+      renderCurrentCase();
+    };
+  </script>
+</body>
+</html>
