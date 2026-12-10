@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ISBP 821 Guide 06 · Sea Waybill Simulator</title>
+<meta name="claude:search" content="A gamified practice page for ISBP 821 non-negotiable sea waybills (Mini Study Guide 06, paragraphs F1–F25). Learners examine fictional sea waybills against MT700 extracts, decide compliant or discrepant and pick the ground from a short list, flip flashcards on Article 21, signing, consignee wording, on board notations, ports, transhipment and costs, and answer a true/false drill. It tracks XP, a daily learning streak and progress, in navy and gold.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Lato:wght@400;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: a calm, exam-serious practice desk
+   IDEA a bank's document examination desk: MT700 on the left, the presented document on the right, a decision slip below
+   PICTURE the live case itself (credit terminal + paper document), large at the top of each view
+   COLOUR Pursue Academia guide covers: navy #1c3157 dominant, gold #c9962f accent, white paper; green/red only for verdicts
+   TYPE Lora (guide titles) + Lato (guide body) + JetBrains Mono for SWIFT fields
+   LAYOUT laptop: header band, tabs, two-column desk with decision slip under it; phone: stacked credit, document, decision */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1626);--ink:light-dark(#16233d,#e6ebf3);--soft:light-dark(#55627a,#a8b3c6);
+--navy:#1c3157;--navy2:light-dark(#243c69,#1a2a48);--gold:#c9962f;--goldInk:light-dark(#8a6418,#e0b45a);
+--line:light-dark(#d9dee7,#2a3854);--tint:light-dark(#f2f4f8,#152038);--paper:light-dark(#ffffff,#f4f1e8);--paperInk:#1b2436;
+--ok:light-dark(#1f7a4d,#4fc08a);--okBg:light-dark(#e7f5ee,#0f2e22);--bad:light-dark(#b3261e,#ff7b72);--badBg:light-dark(#fbeceb,#3a1513)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Lato,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lora,Georgia,serif;line-height:1.1;letter-spacing:-.01em;margin:0}
+button,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+header{background:var(--navy);color:#fff}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;padding-block:22px 18px}
+.kick{color:var(--gold);font-weight:700;font-size:14px}
+header h1{font-size:clamp(26px,3.4vw,38px);margin-top:4px}
+.sub{color:#c8d1e2;font-size:15px;margin-top:6px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:8px 12px;min-width:118px}
+.stat b{display:block;font-size:22px;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:#c8d1e2}
+.week{display:flex;gap:4px;margin-top:6px}
+.week i{width:14px;height:14px;border-radius:4px;background:rgba(255,255,255,.15);display:block}
+.week i.on{background:var(--gold)}
+.week i.today{outline:2px solid #fff;outline-offset:1px}
+.goal{height:6px;border-radius:3px;background:rgba(255,255,255,.15);margin-top:8px;overflow:hidden}
+.goal i{display:block;height:100%;background:var(--gold);width:0;transition:width .4s}
+a.promo{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;background:rgba(201,150,47,.14);border:1px solid rgba(201,150,47,.55);border-radius:12px;padding:10px 14px;margin-bottom:14px;color:#fff;text-decoration:none;font-size:15px}
+a.promo b{color:var(--gold)}
+a.promo span.cta{background:var(--gold);color:#16233d;font-weight:900;border-radius:999px;padding:6px 14px;white-space:nowrap}
+a.promo:hover span.cta{background:#e0b45a}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:14px}
+nav button{background:transparent;color:#dfe5f0;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:9px 16px;min-height:44px;font-weight:700;font-size:15px}
+nav button[aria-selected=true]{background:#fff;color:var(--navy);border-color:#fff}
+nav small{font-weight:400;opacity:.8;margin-left:6px}
+main{padding-block:24px 48px}
+.view[hidden]{display:none}
+.sets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.setb{text-align:left;background:var(--tint);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--ink);min-height:44px}
+.setb[aria-pressed=true]{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy);background:light-dark(#fff,#1c2a48)}
+.setb b{display:block;font-size:15px}
+.setb span{font-size:13px;color:var(--soft)}
+.bar{height:5px;border-radius:3px;background:var(--line);margin-top:7px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold)}
+.casehead{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+.casehead h2{font-size:clamp(22px,2.4vw,28px)}
+.dots{display:flex;gap:6px}
+.dots button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;font-size:14px}
+.dots button.cur{border:2px solid var(--navy);color:var(--navy)}
+:root[data-theme=dark] .dots button.cur{border-color:var(--gold);color:var(--gold)}
+.dots button.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.dots button.no{background:var(--bad);color:#fff;border-color:var(--bad)}
+.brief{color:var(--soft);margin:0 0 14px;max-width:75ch}
+.desk{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;align-items:stretch}
+.swift{background:#0f1b33;color:#dfe6f2;border-radius:14px;padding:16px;font:14px/1.5 'JetBrains Mono',monospace}
+.swift h3{font:700 13px Lato,sans-serif;color:var(--gold);margin-bottom:10px}
+.fld{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px solid rgba(255,255,255,.08)}
+.fld .t{color:var(--gold)}
+.fld .n{display:block;color:#93a3bf;font-size:12px;font-family:Lato,sans-serif}
+.fld .v{white-space:pre-wrap;overflow-wrap:anywhere}
+.paper{background:var(--paper);color:var(--paperInk);border:1px solid #cfd5df;border-radius:6px;padding:20px 22px;box-shadow:0 10px 24px -12px rgba(20,30,60,.35);position:relative}
+.paper .dt{font:700 13px Lato,sans-serif;color:#6b7487;margin-bottom:8px}
+.paper h4{font:700 18px Lora,serif;margin:0 0 4px;color:#1c3157}
+.paper .lh{font-weight:900;color:#1c3157;border-bottom:2px solid #1c3157;padding-bottom:6px;margin-bottom:10px}
+.paper p{margin:6px 0}
+.paper table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+.paper td,.paper th{border:1px solid #d5dae3;padding:5px 7px;text-align:left;vertical-align:top}
+.paper td.r{text-align:right;white-space:nowrap}
+.paper .mono{font-family:'JetBrains Mono',monospace;font-size:13px}
+.paper .sig{margin-top:12px;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between}
+.paper .scrawl{font:italic 600 20px Lora,serif;color:#24407a}
+.paper .stamp{display:inline-block;border:2px solid #9b2c2c;color:#9b2c2c;border-radius:8px;padding:3px 8px;font:700 12px Lato,sans-serif;transform:rotate(-4deg)}
+.paper .box{border:1px dashed #9aa4b5;border-radius:4px;padding:8px;min-height:44px;font-size:13px;color:#6b7487}
+.paper s{color:#9b2c2c}
+.paper .hand{font:italic 600 15px Lora,serif;color:#24407a}
+.pres{margin-top:10px;font-size:14px;background:var(--tint);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.slip{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--tint)}
+.slip h3{font-size:19px;margin-bottom:10px}
+.choice{display:flex;gap:10px;flex-wrap:wrap}
+.choice button{flex:1 1 200px;min-height:48px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:900;font-size:16px}
+.choice button[aria-pressed=true].c{border-color:var(--ok);background:var(--okBg);color:var(--ok)}
+.choice button[aria-pressed=true].d{border-color:var(--bad);background:var(--badBg);color:var(--bad)}
+label.lab{display:block;font-weight:700;margin:14px 0 6px}
+select{width:100%;font-size:16px;min-height:46px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.go{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{min-height:46px;padding:10px 20px;border-radius:10px;border:0;background:var(--navy);color:#fff;font-weight:900}
+:root[data-theme=dark] .btn{background:var(--gold);color:#16233d}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.hint{font-size:14px;color:var(--soft)}
+.fb{margin-top:16px;border-radius:14px;padding:16px 18px;border:1px solid}
+.fb.ok{background:var(--okBg);border-color:var(--ok)}
+.fb.no{background:var(--badBg);border-color:var(--bad)}
+.fb h3{font-size:20px;margin-bottom:6px}
+.fb.ok h3{color:var(--ok)}.fb.no h3{color:var(--bad)}
+.fb p{margin:6px 0}
+.ref{display:inline-block;font-size:13px;font-weight:700;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:2px 10px;margin:4px 6px 0 0}
+.tip{margin-top:8px;padding:8px 12px;border-left:3px solid var(--gold);background:var(--bg);border-radius:0 8px 8px 0;font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+.card .face{padding:16px;flex:1;min-height:190px;cursor:pointer;border:0;background:transparent;text-align:left;color:var(--ink);display:block;width:100%}
+.card .front{background:var(--navy);color:#fff}
+.card .face small{display:block;font-weight:700;font-size:13px;color:var(--gold)}
+.card .front h3{font-size:21px;margin:6px 0 8px;color:#fff}
+.card .front p{margin:0;color:#d4dbe8;font-size:15px}
+.card .back ul{margin:6px 0 0;padding-left:18px;font-size:15px}
+.card .back li{margin:3px 0}
+.card .foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;border-top:1px solid var(--line);font-size:14px}
+.card.learned{border-color:var(--ok)}
+.chk{display:flex;align-items:center;gap:8px;font-weight:700;min-height:44px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--ok)}
+.flip{background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;color:var(--ink);min-height:36px}
+.cfilter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.cfilter button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 14px;min-height:40px;font-weight:700}
+.cfilter button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tfhead{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:14px}
+.tfq{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px}
+.tfq .num{font:700 20px Lora,serif;color:var(--goldInk);grid-row:span 3}
+.tfq .st{font-size:17px;font-weight:700}
+.tfb{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.tfb button{min-width:110px;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:900}
+.tfb button.right{border-color:var(--ok);background:var(--okBg);color:var(--ok)}
+.tfb button.wrong{border-color:var(--bad);background:var(--badBg);color:var(--bad)}
+.tfx{font-size:15px;margin-top:8px}
+.tfq.ok{border-color:var(--ok)}.tfq.no{border-color:var(--bad)}
+.rep{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.tile{border:1px solid var(--line);border-radius:14px;padding:16px}
+.tile b{display:block;font:700 clamp(28px,3.4vw,40px) Lora,serif;color:var(--navy);font-variant-numeric:tabular-nums}
+:root[data-theme=dark] .tile b{color:var(--gold)}
+.tile span{color:var(--soft);font-size:15px}
+.rows{display:grid;gap:10px;margin-bottom:22px}
+.prow{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) auto;gap:12px;align-items:center}
+.prow .bar{height:10px;margin:0}
+.prow em{font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+.miss{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.reset{margin-top:26px;border-top:1px solid var(--line);padding-top:18px}
+.confirm[hidden]{display:none}
+.confirm{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;margin-left:8px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(calc(100% + 40px));visibility:hidden;background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;transition:transform .3s;z-index:9;box-shadow:0 8px 20px rgba(0,0,0,.25);max-width:92vw}
+.toast.show{transform:translateX(-50%) translateY(0);visibility:visible}
+footer{border-top:1px solid var(--line);padding-block:18px 28px;font-size:14px;color:var(--soft)}
+@media(max-width:900px){.sets{grid-template-columns:repeat(2,minmax(0,1fr))}.desk{grid-template-columns:minmax(0,1fr)}.top{grid-template-columns:minmax(0,1fr)}.stats{justify-content:flex-start}}
+@media(max-width:600px){.stat{min-width:0;flex:1 1 40%}.rep{grid-template-columns:minmax(0,1fr)}.prow{grid-template-columns:minmax(0,1fr) auto}.prow .bar{grid-column:1/-1;grid-row:2}.paper{padding:16px}.paper table{font-size:13px}.paper{overflow-x:auto}.paper td.r{white-space:normal}.paper td,.paper th{padding:4px 5px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="kick">ISBP 821 Mini Study Guide No. 06 · Pursue Academia</div>
+        <h1>Sea waybill desk</h1>
+        <div class="sub">Article 21, signatures, consignee wording, on board dates, ports and costs · F1–F25 · examine, decide, revise</div>
+      </div>
+      <div class="stats" aria-live="polite">
+        <div class="stat"><b id="sXp">0</b><span id="sRank">Trainee</span></div>
+        <div class="stat"><b id="sStreak">0 days</b><span>Learning streak</span><div class="week" id="sWeek"></div></div>
+        <div class="stat"><b id="sGoal">0 / 10</b><span>Today's goal</span><div class="goal"><i id="sGoalBar"></i></div></div>
+        <div class="stat"><b id="sMastery">0%</b><span>Guide mastery</span></div>
+      </div>
+    </div>
+    <a class="promo" href="https://nas.com/pursue/challenges/get-ready-for-cdcs-in-100-days/home" target="_blank" rel="noopener"><span>Get more practical guides and simulation exercises from <b>Get Ready for CDCS in 100 Days</b>, the Pursue Academia study roadmap.</span><span class="cta">Join the 100-day challenge →</span></a>
+    <nav role="tablist" aria-label="Sections">
+      <button role="tab" id="tab-sim" data-v="sim">Examination simulator<small id="nSim">0/20</small></button>
+      <button role="tab" id="tab-cards" data-v="cards">Flashcards<small id="nCards">0/12</small></button>
+      <button role="tab" id="tab-tf" data-v="tf">True or false<small id="nTf">0/15</small></button>
+      <button role="tab" id="tab-rep" data-v="rep">My progress</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="view" id="v-sim" aria-labelledby="tab-sim">
+    <div class="sets" id="sets"></div>
+    <div class="casehead"><h2 id="cTitle"></h2><div class="dots" id="dots"></div></div>
+    <p class="brief" id="cBrief"></p>
+    <div class="desk">
+      <div class="swift"><h3>MT700 extract · fictional credit</h3><div id="cLc"></div></div>
+      <div><div class="paper" id="cDoc"></div><div class="pres" id="cPres"></div></div>
+    </div>
+    <div class="slip" id="slip">
+      <h3>Your examination decision</h3>
+      <div class="choice">
+        <button class="c" id="bC" aria-pressed="false">Compliant: honour</button>
+        <button class="d" id="bD" aria-pressed="false">Discrepant: refuse</button>
+      </div>
+      <div id="gWrap" hidden>
+        <label class="lab" for="gSel" id="gLab">Ground for refusal (UCP 600 Article 16 notice)</label>
+        <select id="gSel"></select>
+      </div>
+      <div class="go">
+        <button class="btn" id="bSubmit" disabled>Submit decision</button>
+        <span class="hint" id="hint">First attempt earns XP: 20 for the right decision, 10 more for the right ground.</span>
+      </div>
+    </div>
+    <div id="fb"></div>
+  </section>
+
+  <section class="view" id="v-cards" aria-labelledby="tab-cards" hidden>
+    <div class="cfilter" id="cf">
+      <button data-f="all" aria-pressed="true">All cards</button>
+      <button data-f="todo" aria-pressed="false">Still to learn</button>
+      <button data-f="done" aria-pressed="false">Learned</button>
+      <span class="hint">Tap a card to turn it over. Tick "I learned this" once you can explain it without looking. +10 XP each.</span>
+    </div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section class="view" id="v-tf" aria-labelledby="tab-tf" hidden>
+    <div class="tfhead">
+      <h2>Lightning true or false</h2>
+      <div class="hint">Answer streak <b id="tfStreak">0</b> · best <b id="tfBest">0</b> · +15 XP per correct first answer</div>
+    </div>
+    <div id="tfList"></div>
+  </section>
+
+  <section class="view" id="v-rep" aria-labelledby="tab-rep" hidden>
+    <h2 style="margin-bottom:14px">My progress on Guide 06</h2>
+    <div class="rep" id="repTiles"></div>
+    <div class="rows" id="repRows"></div>
+    <h3 style="margin-bottom:10px">Review your misses</h3>
+    <div id="repMiss"></div>
+    <div class="go"><button class="btn ghost" id="bCopy">Copy progress summary</button></div>
+    <div class="reset">
+      <button class="btn ghost" id="bReset">Reset all progress</button>
+      <span class="confirm" id="resetAsk" hidden>Clear XP, answers, cards and streak on this device? <button class="btn" id="bResetYes">Yes, reset</button><button class="btn ghost" id="bResetNo">Cancel</button></span>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">All credits, parties and documents are fictional. Paragraph numbers follow ISBP 821 Section F (F1–F25) as used in Mini Guide 06; check exact wording and sub-paragraph letters in your copy of ICC Publication No. 821 and UCP 600. Prepared for Pursue Academia trainees; not an ICC publication. Progress is saved in this browser only. More guides and simulations: <a href="https://nas.com/pursue/challenges/get-ready-for-cdcs-in-100-days/home" target="_blank" rel="noopener">Get Ready for CDCS in 100 Days</a>.</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* ---------------- DATA: grounds (each set shows only its own 6) ---------------- */
+const GROUPS=[['All',[
+ ['g-title','Title does not say "non-negotiable sea waybill" (F1)'],
+ ['g-charter','Sea waybill indicates it is subject to a charter party (F1, Art. 21(a)(vi))'],
+ ['g-house','Freight forwarder / house sea waybill presented (F2–F3)'],
+ ['g-instr','Not issued and signed in the way the credit expressly instructs (F3)'],
+ ['g-agentfor','Agent does not state for whom it signs (F4, Art. 21(a)(i))'],
+ ['g-master','Master\'s personal name not stated (F4(d))'],
+ ['g-toorder','"To order" wording shown on a sea waybill consigned to a named party (F11(a))'],
+ ['g-wrongconsignee','Consignee is not a party the credit allows (F11)'],
+ ['g-orig','Full set of originals not presented (F10, Art. 21(a)(iv))'],
+ ['g-noorig','Number of originals issued not stated (F10(a))'],
+ ['g-endorse','Sea waybill not endorsed by the shipper'],
+ ['g-straight','Consigned straight to the bank instead of "to order of" (F11)'],
+ ['g-notefull','On board notation does not show vessel and port of loading (F5(c))'],
+ ['g-noonboard','No dated on board notation on a "received for shipment" form (F5(b))'],
+ ['g-range','No actual named port shown within the range in the credit (F5(g))'],
+ ['g-pod','Port of discharge differs from field 44F (F7)'],
+ ['g-late','Date of shipment is later than field 44C (F5(a))'],
+ ['g-country','Country name not shown next to the port (F5(f), F8)'],
+ ['g-notify','Notify party details conflict with the credit (F12–F14)'],
+ ['g-tranship','Transhipment shown although the credit prohibits it (F15, Art. 21(c))'],
+ ['g-unclean','Clause expressly declares a defect in the goods or packaging (F18, Art. 27)'],
+ ['g-costs','Costs additional to freight shown although the credit prohibits them (F25)'],
+ ['g-agentloc','Delivery agent is not located at the port of discharge (F21)'],
+ ['g-correction','Correction not authenticated by an identified carrier, master or agent (F22)']]]];
+const GLABEL={};GROUPS.forEach(g=>g[1].forEach(o=>GLABEL[o[0]]=o[1]));
+
+const F=(t,n,v)=>({t,n,v});
+const C20=F(':20:','Credit number','SCM/DC/26/0731');
+const C43T=F(':43T:','Transhipment','NOT ALLOWED');
+const C44E=F(':44E:','Port of loading','ANY THAI PORT');
+const C44F=F(':44F:','Port of discharge','MELBOURNE, AUSTRALIA');
+const C44C=F(':44C:','Latest date of shipment','260615');
+const C46=F(':46A:','Documents required','2. FULL SET CLEAN ON BOARD NON-NEGOTIABLE\n   SEA WAYBILLS EVIDENCING GOODS CONSIGNED\n   TO SOUTHERN CROSS MERCHANT BANK LTD,\n   NOTIFY APPLICANT, MARKED FREIGHT PREPAID');
+const C47=F(':47A:','Additional conditions','1. SEA WAYBILL TO SHOW NAME, ADDRESS AND\n   TEL. NO. OF DELIVERY AGENT AT MELBOURNE.\n2. COSTS ADDITIONAL TO FREIGHT NOT\n   ACCEPTABLE.');
+const C50=F(':50:','Applicant','HARBOURLINE FOODS PTY LTD\n22 DOCKLANDS DRIVE, MELBOURNE VIC 3008');
+
+/* Sea waybill renderer: defaults reproduce the compliant sea waybill of the guide */
+const SWB=o=>{o=Object.assign({title:'SEA WAYBILL · NON-NEGOTIABLE',carrier:'ANDAMAN BLUE LINE CO., LTD. (THE CARRIER)',no:'ABL/LCB/26/3307',shipper:'SIAM GOLDEN FRUIT CO., LTD.',consignee:'SOUTHERN CROSS MERCHANT BANK LTD',notify:'HARBOURLINE FOODS PTY LTD, DOCKLANDS, MELBOURNE',
+ pre:'—',receipt:'Laem Chabang CY',vessel:'MV Coral Meridian Voy. 112S',pol:'Laem Chabang',pod:'Melbourne',delivery:'—',desc:'9,600 cartons canned fruit',cont:'6 x 20\' GP ABLU 2210276 to ABLU 2210281 · Shipper\'s load, stow and count',
+ freight:'FREIGHT PREPAID',agent:'Bayside Maritime Agencies Pty Ltd, Port Melbourne, tel +61 3 0000 4821',printed:'SHIPPED on board the vessel named above in apparent good order and condition. Delivery to the named consignee on proof of identity.',notation:'',issue:'Bangkok, 02 Jun 2026',orig:'ONE (1)',
+ signed:'Chao Phraya Freight Services Co., Ltd., as agent for Andaman Blue Line Co., Ltd., the carrier'},o);
+ const row=(a,b,c,d)=>`<tr><td><b>${a}</b><br>${b}</td><td><b>${c}</b><br>${d}</td></tr>`;
+ return `<div class="dt">Sea waybill presented</div><div class="lh">${o.carrier}</div><h4>${o.title}</h4>
+<p class="mono" style="font-size:13px">Waybill No. ${o.no} · Credit Ref. SCM/DC/26/0731</p>
+<table>${row('Shipper',o.shipper,'Consignee',o.consignee)}${row('Notify',o.notify,'Pre-carriage by / place of receipt',o.pre+' / '+o.receipt)}
+${row('Ocean vessel',o.vessel,'Port of loading',o.pol)}${row('Port of discharge',o.pod,'Place of delivery',o.delivery)}
+<tr><td colspan="2"><b>Description:</b> ${o.desc}<br><span style="font-size:13px">${o.cont}</span></td></tr>
+${row('Freight',o.freight,'Delivery agent at port of discharge',o.agent)}</table>
+<p style="font-size:14px">${o.printed}${o.clause?`<br><b class="mono" style="font-size:13px">${o.clause}</b>`:''}</p>
+${o.notation?`<p><span class="stamp" style="transform:rotate(-2deg)">${o.notation}</span></p>`:''}
+<div class="sig"><div style="font-size:14px">Place / date of issue: <b>${o.issue}</b><br>No. of original sea waybills: <b>${o.orig}</b></div><div style="font-size:14px;max-width:24em">Signed: ${o.signed}<br><span class="scrawl">P. Somchai</span></div></div>`};
+const RFS='RECEIVED by the carrier the goods described above for carriage from the place of receipt or port of loading to the port of discharge. Delivery to the named consignee on proof of identity.';
+
+/* ---------------- DATA: 4 sets x 5 cases ---------------- */
+const SETS=[
+{id:'s1',name:'Set 1',topic:'Article 21, title, issuer and signature',paras:'F1–F4 · UCP Art. 21(a), 14(l)',grounds:['g-title','g-charter','g-house','g-instr','g-agentfor','g-master'],cases:[
+ {id:'w1',title:'"Liner Waybill"',brief:'The credit calls for non-negotiable sea waybills. The carrier\'s form is headed differently.',
+  lc:[C20,C44E,C44F,C46],
+  doc:SWB({title:'LINER WAYBILL'}),
+  pres:'Sole original presented 16 JUN 2026. The form states delivery to the named consignee without surrender of an original.',
+  ans:'C',g:null,refs:['ISBP F1','UCP Art. 21'],
+  why:'Article 21 covers a non-negotiable sea waybill however named. The content (port-to-port, named consignee, delivery on proof of identity) is what counts. "Liner Waybill" is acceptable.',
+  tip:'Title traps work the same way for every transport document: content beats heading.'},
+ {id:'w2',title:'"House sea waybills not acceptable"',brief:'The credit bars house sea waybills and says nothing else about issuing or signing. A forwarder issues on its own form as carrier.',
+  lc:[C20,C44E,C44F,F(':47A:','Additional conditions','HOUSE SEA WAYBILLS NOT ACCEPTABLE.')],
+  doc:SWB({carrier:'CHAO PHRAYA FREIGHT SERVICES CO., LTD.',title:'SEA WAYBILL · NON-NEGOTIABLE',no:'CPF/BKK/26/0912',signed:'Chao Phraya Freight Services Co., Ltd., as carrier'}),
+  pres:'All other data agrees with the credit.',
+  ans:'C',g:null,refs:['ISBP F3','ISBP F2','UCP Art. 14(l)'],
+  why:'Any entity may issue a sea waybill if Article 21 is met. On its own, "house sea waybills not acceptable" says nothing about how the document must be issued or signed, so it is disregarded. The forwarder names itself and signs as carrier.',
+  tip:'"Acceptable" relaxes signing (F2(b)). "Not acceptable" alone does nothing (F3).'},
+ {id:'w3',title:'The credit names the carrier',brief:'This credit says who must issue and sign. The same forwarder signs as carrier.',
+  lc:[C20,C44E,C44F,F(':47A:','Additional conditions','SEA WAYBILL MUST BE ISSUED AND SIGNED BY\nANDAMAN BLUE LINE CO., LTD. OR ITS NAMED\nAGENT. HOUSE SEA WAYBILLS NOT ACCEPTABLE.')],
+  doc:SWB({carrier:'CHAO PHRAYA FREIGHT SERVICES CO., LTD.',no:'CPF/BKK/26/0918',signed:'Chao Phraya Freight Services Co., Ltd., as carrier'}),
+  pres:'The ocean vessel is operated by Andaman Blue Line.',
+  ans:'D',g:'g-instr',refs:['ISBP F3'],
+  why:'Now the condition has effect, because the credit states who must issue and sign. The forwarder signed as carrier in its own right, not as named agent for Andaman Blue Line.',
+  tip:'"Chao Phraya, as agent for Andaman Blue Line Co., Ltd., the carrier" on Andaman\'s form would comply.'},
+ {id:'w4',title:'"As agent"',brief:'The carrier is named in the heading. The forwarder signs below.',
+  lc:[C20,C44E,C44F,C46],
+  doc:SWB({signed:'Chao Phraya Freight Services Co., Ltd., as agent'}),
+  pres:'Sole original presented.',
+  ans:'D',g:'g-agentfor',refs:['ISBP F4(c)','UCP Art. 21(a)(i)'],
+  why:'An agent must show whether it signs for the carrier or for the master. "As agent" alone does not say for whom. "As agent for the carrier" would be enough here, because the heading already identifies the carrier.',
+  tip:'Who signed? In what capacity? For whom?'},
+ {id:'w5',title:'Signed by the captain',brief:'The sea waybill is signed by the master, with no personal name.',
+  lc:[C20,C44E,C44F,C46],
+  doc:SWB({signed:'Captain of MV Coral Meridian'}),
+  pres:'The heading names Andaman Blue Line Co., Ltd. as the carrier.',
+  ans:'C',g:null,refs:['ISBP F4(d)','UCP Art. 21(a)(i)'],
+  why:'The master may sign, identified as master or captain. The master\'s name need not be stated. The carrier is named in the heading.',
+  tip:'Missing master\'s name: fine. Missing carrier\'s name: discrepant.'}
+]},
+{id:'s2',name:'Set 2',topic:'Consignee and originals',paras:'F10–F11',grounds:['g-toorder','g-wrongconsignee','g-orig','g-noorig','g-endorse','g-straight'],cases:[
+ {id:'w6',title:'"To order of" the bank',brief:'The forwarder says "to order of" gives the bank more protection.',
+  lc:[C20,C46],
+  doc:SWB({consignee:'TO ORDER OF SOUTHERN CROSS MERCHANT BANK LTD'}),
+  pres:'Everything else complies.',
+  ans:'D',g:'g-toorder',refs:['ISBP F11(a)'],
+  why:'The credit asks for goods consigned to a named entity. A sea waybill must name that entity and must not add "to order" or "to order of" before the name, or "or order" after it. A sea waybill is not a document of title, so order wording adds nothing.',
+  tip:'Forwarder software often defaults to "to order of". One word makes it discrepant.'},
+ {id:'w7',title:'Credit uses bill of lading language',brief:'The credit asks for a sea waybill "to order of" the issuing bank. The document names the bank straight.',
+  lc:[C20,F(':46A:','Documents required','2. FULL SET NON-NEGOTIABLE SEA WAYBILLS\n   TO ORDER OF SOUTHERN CROSS MERCHANT\n   BANK LTD, NOTIFY APPLICANT')],
+  doc:SWB({}),
+  pres:'Consignee box: SOUTHERN CROSS MERCHANT BANK LTD.',
+  ans:'C',g:null,refs:['ISBP F11(b)'],
+  why:'When the credit says "to order of (named entity)", the sea waybill may show the goods consigned to that entity without the words "to order of". That is how a sea waybill gives effect to the credit.',
+  tip:'On a bill of lading this would be discrepant (E13). On a sea waybill it is exactly right.'},
+ {id:'w8',title:'"To order", applicant named',brief:'The credit asks for a sea waybill made out "to order". The checker wants the issuing bank as consignee.',
+  lc:[C20,F(':46A:','Documents required','2. NON-NEGOTIABLE SEA WAYBILL MADE OUT\n   TO ORDER, NOTIFY APPLICANT')],
+  doc:SWB({consignee:'HARBOURLINE FOODS PTY LTD',notify:'HARBOURLINE FOODS PTY LTD'}),
+  pres:'The checker\'s note: "should be consigned to the issuing bank".',
+  ans:'C',g:null,refs:['ISBP F11(c)','ISBP F13'],
+  why:'When the credit says "to order" without naming anyone, the sea waybill must name either the issuing bank or the applicant, without "to order". The applicant is one of the two allowed consignees. The checker\'s preference is not a credit term.',
+  tip:'The bank loses control of the goods here, but that is a credit-drafting issue, not a discrepancy.'},
+ {id:'w9',title:'"To order", nominated bank named',brief:'Same "to order" credit. This time the forwarder names the bank in Bangkok.',
+  lc:[C20,F(':41A:','Available with','ANY BANK IN THAILAND BY NEGOTIATION'),F(':46A:','Documents required','2. NON-NEGOTIABLE SEA WAYBILL MADE OUT\n   TO ORDER, NOTIFY APPLICANT')],
+  doc:SWB({consignee:'THAI PACIFIC BANK PCL, BANGKOK'}),
+  pres:'Presented through Thai Pacific Bank PCL, the negotiating bank.',
+  ans:'D',g:'g-wrongconsignee',refs:['ISBP F11(c)'],
+  why:'Under a "to order" requirement, only the issuing bank or the applicant may be named as consignee. The negotiating bank is neither.',
+  tip:'Two allowed answers: issuing bank or applicant. Nobody else.'},
+ {id:'w10',title:'Three issued, two presented',brief:'The form says three originals were issued.',
+  lc:[C20,C46],
+  doc:SWB({orig:'THREE (3)'}),
+  pres:'Presented: two documents marked "Original" and "Duplicate".',
+  ans:'D',g:'g-orig',refs:['ISBP F10','UCP Art. 21(a)(iv)'],
+  why:'"Duplicate" is an original, but that makes two out of three. When more than one original is issued, the full set must be presented, even for a sea waybill.',
+  tip:'No endorsement is ever needed on a sea waybill; nothing is transferred.'}
+]},
+{id:'s3',name:'Set 3',topic:'On board notation and ports',paras:'F5–F9',grounds:['g-notefull','g-noonboard','g-range','g-pod','g-late','g-country'],cases:[
+ {id:'w11',title:'Barge from Bangkok',brief:'Pre-carriage by barge is shown. The form is pre-printed "shipped on board" and has a date stamp.',
+  lc:[C20,C44E,C44F,C44C],
+  doc:SWB({pre:'BARGE',receipt:'Bangkok (PAT)',notation:'ON BOARD 05 JUN 2026',issue:'Bangkok, 06 Jun 2026'}),
+  pres:'Presented 20 JUN 2026.',
+  ans:'D',g:'g-notefull',refs:['ISBP F5(c)','UCP Art. 21(a)(ii)'],
+  why:'With pre-carriage and a place of receipt different from the port of loading, the printed wording could refer to the barge. The dated notation must also name the vessel and the port of loading. The stamp shows only a date.',
+  tip:'"Shipped on board MV Coral Meridian at Laem Chabang 05 Jun 2026" would cure it.'},
+ {id:'w12',title:'Notation after the issue date',brief:'Shipped on board form issued 08 June, with a notation dated 10 June. The checker says a notation cannot post-date the document.',
+  lc:[C20,C44E,C44F,C44C],
+  doc:SWB({notation:'Shipped on board 10 Jun 2026',issue:'Bangkok, 08 Jun 2026'}),
+  pres:'No pre-carriage. Presented 26 JUN 2026.',
+  ans:'C',g:null,refs:['ISBP F5(a)'],
+  why:'A separate dated on board notation is the date of shipment, whether it is before or after the issue date. Shipment on 10 June is within 44C (15 June), and 26 June is within 21 days.',
+  tip:'Last day for presentation: 10 Jun + 21 = 01 Jul.'},
+ {id:'w13',title:'Received at an ICD, no pre-carriage',brief:'A received for shipment form with a place of receipt inland. The notation names the vessel but not the port.',
+  lc:[C20,C44E,C44F,C44C],
+  doc:SWB({receipt:'Bangkok ICD',printed:RFS,notation:'Shipped on board MV Coral Meridian 07 Jun 2026',issue:'Bangkok, 06 Jun 2026'}),
+  pres:'No means of pre-carriage is shown anywhere on the document.',
+  ans:'C',g:null,refs:['ISBP F5(b)'],
+  why:'Where a place of receipt is shown but no means of pre-carriage, a received for shipment form needs a dated on board notation. Its date is the date of shipment (07 June). The guide treats vessel and port as not required in this case.',
+  tip:'Compare the barge case: a pre-carriage entry is the trigger for the full notation.'},
+ {id:'w14',title:'"Any Thai port"',brief:'The port of loading box repeats the credit.',
+  lc:[C20,C44E,C44F],
+  doc:SWB({pol:'Any Thai port'}),
+  pres:'All other data agrees with the credit.',
+  ans:'D',g:'g-range',refs:['ISBP F5(g)'],
+  why:'A range in the credit lets the beneficiary choose a port. The sea waybill must still show the actual port of loading, such as Laem Chabang.',
+  tip:'"Laem Chabang" without "Thailand" is fine (F5(f)).'},
+ {id:'w15',title:'Discharged in Sydney',brief:'Melbourne appears further along the form.',
+  lc:[C20,C44E,C44F],
+  doc:SWB({pod:'Sydney',delivery:'Melbourne'}),
+  pres:'No notation shows Melbourne as the port of discharge.',
+  ans:'D',g:'g-pod',refs:['ISBP F7'],
+  why:'The credit\'s port of discharge must appear as the port of discharge, or in the final destination box with a notation that it is the port of discharge. Here the sea carriage ends in Sydney.',
+  tip:'Same rule as the bill of lading (E8).'}
+]},
+{id:'s4',name:'Set 4',topic:'Notify, transhipment, clean, costs and agents',paras:'F12–F25',grounds:['g-notify','g-tranship','g-unclean','g-costs','g-agentloc','g-correction'],cases:[
+ {id:'w16',title:'Notify in Sydney',brief:'The notify box gives the applicant\'s name and a street address.',
+  lc:[C20,C50,C46],
+  doc:SWB({notify:'HARBOURLINE FOODS PTY LTD, 9 KENT ST, SYDNEY NSW'}),
+  pres:'Field 50 shows the applicant in Docklands, Melbourne.',
+  ans:'D',g:'g-notify',refs:['ISBP F14','ISBP F13'],
+  why:'The name alone would have been enough. Once the applicant\'s address appears, it must not conflict with the credit. A Sydney address conflicts with Melbourne in field 50.',
+  tip:'Compare with field 50, not with the invoice.'},
+ {id:'w17',title:'Transhipped at Tanjung Pelepas',brief:'Transhipment is prohibited. The goods change vessel on the way.',
+  lc:[C20,C43T,C44E,C44F],
+  doc:SWB({clause:'GOODS TRANSHIPPED AT TANJUNG PELEPAS'}),
+  pres:'Six 20\' containers. One sea waybill covers Laem Chabang to Melbourne.',
+  ans:'C',g:null,refs:['ISBP F15','UCP Art. 21(c)(ii)'],
+  why:'A sea waybill showing transhipment is acceptable even if the credit prohibits it, when the goods are shown to be in containers, trailers or LASH barges and one document covers the whole carriage.',
+  tip:'Break-bulk goods transhipped between the credit\'s ports would be discrepant.'},
+ {id:'w18',title:'"6 cartons wet and stained"',brief:'A remark appears in the description box.',
+  lc:[C20,C46],
+  doc:SWB({clause:'REMARKS: 6 CARTONS WET AND STAINED'}),
+  pres:'All other data agrees with the credit.',
+  ans:'D',g:'g-unclean',refs:['ISBP F18','UCP Art. 27'],
+  why:'The remark expressly declares a defective condition of the goods or packaging. The sea waybill is therefore not clean.',
+  tip:'"Packaging may not be sufficient" would be clean: a possibility, not a defect.'},
+ {id:'w19',title:'THC and demurrage',brief:'The credit prohibits costs additional to freight. Read the freight box carefully.',
+  lc:[C20,C46,C47],
+  doc:SWB({freight:'FREIGHT PAID AS ARRANGED. DESTINATION TERMINAL HANDLING CHARGES FOR CONSIGNEE\'S ACCOUNT. DEMURRAGE MAY BE CHARGED AFTER 3 FREE DAYS.'}),
+  pres:'All other data agrees with the credit.',
+  ans:'D',g:'g-costs',refs:['ISBP F25','ISBP F24'],
+  why:'"Freight paid as arranged" does not conflict with "freight prepaid". The demurrage clause is only a possible charge and is acceptable. But destination terminal handling charges are an express cost beyond freight, which 47A prohibits.',
+  tip:'Only the THC wording causes the refusal.'},
+ {id:'w20',title:'Delivery agent in Auckland',brief:'The credit wants a delivery agent at Melbourne with name, address and telephone.',
+  lc:[C20,C44F,C47],
+  doc:SWB({agent:'Tasman Line Agencies Ltd, Auckland, New Zealand, tel +64 9 000 7310'}),
+  pres:'Freight prepaid. No other clauses.',
+  ans:'C',g:null,refs:['ISBP F21'],
+  why:'A delivery agent at or for the port of discharge need not be located there, or even in the same country. Name, address and telephone number are all shown.',
+  tip:'A missing telephone number would have been the discrepancy.'}
+]}
+];
+const CASES=SETS.flatMap(s=>s.cases.map(c=>Object.assign(c,{set:s.id})));
+
+/* ---------------- DATA: flashcards ---------------- */
+const CARDS=[
+ {id:'f1',p:'F1 · Art. 21',t:'When Article 21 applies',q:'What makes it a sea waybill?',a:['Port-to-port, non-negotiable, however named.','Delivery to the named consignee on proof of identity.','Not a document of title; nothing to endorse.','No charter party reference (Art. 22 otherwise).']},
+ {id:'f2',p:'F2–F3 · Art. 14(l)',t:'Forwarders and house SWBs',q:'"Acceptable" vs "not acceptable"',a:['Any entity may issue if Art. 21 is met.','"House SWB acceptable": no capacity or carrier name needed.','"Not acceptable" alone: disregarded.','Effective only with issuing and signing instructions.']},
+ {id:'f3',p:'F4',t:'Signing',q:'Who signed, in what capacity, for whom?',a:['Carrier, master, or named agent for either.','Named branch = carrier.','"As agent" must say for carrier or master.','Master\'s name not needed.']},
+ {id:'f4',p:'F5(a)–(d)',t:'Date of shipment',q:'Issue date or notation?',a:['Shipped on board form: issue date unless a separate on board date.','Notation date prevails, before or after issue.','Received for shipment: dated notation needed.','Pre-carriage shown: date + vessel + port of loading.']},
+ {id:'f5',p:'F5(e)–(h), F6',t:'Port of loading',q:'Range, country, several ports',a:['Actual port within the range.','Country name not needed.','Several ports: a dated notation for each.','"Laden on board" = shipped on board.']},
+ {id:'f6',p:'F7–F9',t:'Port of discharge',q:'Where must Melbourne appear?',a:['Port of discharge box.','Or final destination with a port-of-discharge notation.','Actual port within a range; country not needed.']},
+ {id:'f7',p:'F10',t:'Originals',q:'Sole original or full set?',a:['Number of originals must be stated.','"Original", "Duplicate", "Triplicate" are all originals.','Often one original is issued.','If more are issued, all must be presented.']},
+ {id:'f8',p:'F11(a)',t:'Consigned to a named party',q:'What must not appear?',a:['Name the party exactly.','No "to order" or "to order of" before the name.','No "or order" after it.','Typed or pre-printed, either way discrepant.']},
+ {id:'f9',p:'F11(b)–(c)',t:'Credit uses "to order" language',q:'How does a sea waybill comply?',a:['"To order of X": show X as consignee, no order words.','"To order": issuing bank or applicant, no order words.','Nominated bank or "to order" itself: discrepant.','Opposite of the bill of lading rule (E13).']},
+ {id:'f10',p:'F12–F14',t:'Notify party',q:'How much detail?',a:['Extra notify parties allowed.','Credit silent: any notify party.','Bank or applicant: name alone is enough.','Applicant details shown must not conflict.']},
+ {id:'f11',p:'F15–F17 · Art. 21(c)',t:'Transhipment and sets',q:'Containers, vessels and dates',a:['Containers / trailers / LASH: transhipment OK even if prohibited.','Right-to-tranship clauses disregarded.','More than one vessel = partial shipment.','Prohibited: latest date. Allowed: earliest date.']},
+ {id:'f12',p:'F18–F25',t:'Clean, agent, corrections, costs',q:'The last checks',a:['Clean = no defect expressly declared.','Delivery agent may be located anywhere.','Corrections by any identified agent; copies need none.','FI/FO/FIO/FIOS and express charges = additional costs; demurrage "may" is not.']}
+];
+
+/* ---------------- DATA: true / false ---------------- */
+const TF=[
+ {id:'t1',s:'A sea waybill is a document of title.',a:false,r:'Art. 21; Guide 06',x:'It is a receipt and evidence of the contract. Goods go to the named consignee on proof of identity.'},
+ {id:'t2',s:'Article 21 applies to a non-negotiable sea waybill however it is titled.',a:true,r:'ISBP F1',x:'Content decides, not the heading.'},
+ {id:'t3',s:'"House sea waybills not acceptable", with nothing more, makes a forwarder\'s sea waybill discrepant.',a:false,r:'ISBP F3',x:'On its own the condition is disregarded.'},
+ {id:'t4',s:'A sea waybill signed by a named branch of the carrier is signed by the carrier.',a:true,r:'ISBP F4(b)',x:'A named branch is treated as the carrier.'},
+ {id:'t5',s:'If the credit requires goods consigned to the issuing bank, "to order of" the issuing bank is acceptable on a sea waybill.',a:false,r:'ISBP F11(a)',x:'No "to order" wording may appear before or after the named party.'},
+ {id:'t6',s:'If the credit says "to order of" the issuing bank, a sea waybill may simply name the issuing bank as consignee.',a:true,r:'ISBP F11(b)',x:'That is how a sea waybill gives effect to bill of lading language in the credit.'},
+ {id:'t7',s:'Where the credit says "to order", a sea waybill may name the nominated bank as consignee.',a:false,r:'ISBP F11(c)',x:'Only the issuing bank or the applicant.'},
+ {id:'t8',s:'A sea waybill must be endorsed by the shipper when made out to a bank.',a:false,r:'ISBP F11',x:'A sea waybill is never endorsed; nothing is transferred.'},
+ {id:'t9',s:'"Duplicate" on a sea waybill denotes an original.',a:true,r:'ISBP F10(b)',x:'Original, duplicate, triplicate and similar markings all denote originals.'},
+ {id:'t10',s:'An on board notation dated after the issue date is invalid.',a:false,r:'ISBP F5(a)',x:'The notation date is the date of shipment, before or after the issue date.'},
+ {id:'t11',s:'With pre-carriage by barge shown, a date-only on board stamp is enough on a "shipped on board" form.',a:false,r:'ISBP F5(c)',x:'The notation must also show the vessel and the port of loading.'},
+ {id:'t12',s:'When the credit requires "notify applicant", the applicant\'s name alone is enough.',a:true,r:'ISBP F13',x:'Details may be omitted; if shown, they must not conflict (F14).'},
+ {id:'t13',s:'A transhipment clause is acceptable despite a prohibition when the goods are in containers.',a:true,r:'ISBP F15, UCP Art. 21(c)(ii)',x:'Provided one sea waybill covers the whole carriage.'},
+ {id:'t14',s:'A delivery agent "at Melbourne" must have an office in Australia.',a:false,r:'ISBP F21',x:'It may be located elsewhere, even in another country.'},
+ {id:'t15',s:'Where costs additional to freight are prohibited, "demurrage may be charged after 3 free days" is a discrepancy.',a:false,r:'ISBP F25(c)',x:'A possible charge from delay is not an indication of additional costs.'}
+];
+
+/* ---------------- STATE ---------------- */
+const KEY='isbp821_g06_sea_waybill_v1';
+const GOAL=10;
+const blank=()=>({v:1,xp:0,cases:{},draft:{},cards:{},tf:{},tfStreak:0,tfBest:0,days:{},bonus:{},view:'sim',set:'s1',idx:0,flipped:{},cf:'all'});
+let S=blank();
+try{const raw=localStorage.getItem(KEY);if(raw){const p=JSON.parse(raw);if(p&&p.v===1)S=Object.assign(blank(),p);}}catch(e){}
+if(window.claude?.hot?.data?.v===1)S=Object.assign(blank(),window.claude.hot.data);
+window.claude?.hot?.snapshot?.(()=>S);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const dkey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>dkey(new Date());
+function streak(){let d=new Date();if(!S.days[dkey(d)])d.setDate(d.getDate()-1);let n=0;while(S.days[dkey(d)]){n++;d.setDate(d.getDate()-1)}return n}
+function activity(){const t=today();const before=S.days[t]||0;S.days[t]=before+1;if(before+1===GOAL)toast('Daily goal reached. Streak: '+streak()+' day'+(streak()===1?'':'s'))}
+const RANKS=[[0,'Trainee'],[150,'Junior checker'],[400,'Document checker'],[700,'Senior checker'],[1000,'CDCS ready']];
+const rank=x=>RANKS.filter(r=>x>=r[0]).pop()[1];
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2400)}
+
+/* ---------------- HEADER ---------------- */
+function header(){
+ $('sXp').textContent=S.xp+' XP';$('sRank').textContent=rank(S.xp);
+ const st=streak();$('sStreak').textContent=st+(st===1?' day':' days');
+ let w='';for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=dkey(d);w+=`<i class="${S.days[k]?'on':''} ${i===0?'today':''}" title="${k}"></i>`}
+ $('sWeek').innerHTML=w;
+ const g=Math.min(S.days[today()]||0,GOAL);$('sGoal').textContent=g+' / '+GOAL;$('sGoalBar').style.width=(g/GOAL*100)+'%';
+ const done=Object.keys(S.cases).length,cards=Object.values(S.cards).filter(Boolean).length,tf=Object.keys(S.tf).length;
+ const right=CASES.filter(c=>S.cases[c.id]?.correct).length+cards+TF.filter(q=>S.tf[q.id]===q.a).length;
+ $('sMastery').textContent=Math.round(right/(CASES.length+CARDS.length+TF.length)*100)+'%';
+ $('nSim').textContent=done+'/'+CASES.length;$('nCards').textContent=cards+'/'+CARDS.length;$('nTf').textContent=tf+'/'+TF.length;
+}
+
+/* ---------------- VIEWS ---------------- */
+function show(v){S.view=v;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));
+ ['sim','cards','tf','rep'].forEach(k=>$('v-'+k).hidden=k!==v);
+ if(v==='cards')renderCards();if(v==='tf')renderTF();if(v==='rep')renderRep();save()}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.v)));
+
+/* ---------------- SIMULATOR ---------------- */
+const curSet=()=>SETS.find(s=>s.id===S.set)||SETS[0];
+const curCase=()=>curSet().cases[S.idx]||curSet().cases[0];
+function renderSets(){$('sets').innerHTML=SETS.map(s=>{const d=s.cases.filter(c=>S.cases[c.id]).length,r=s.cases.filter(c=>S.cases[c.id]?.correct).length;
+ return `<button class="setb" data-s="${s.id}" aria-pressed="${s.id===S.set}"><b>${s.name}: ${s.topic}</b><span>${s.paras} · ${r}/${s.cases.length} correct${S.bonus[s.id]?' · clean set':''}</span><div class="bar"><i style="width:${d/s.cases.length*100}%"></i></div></button>`}).join('');
+ document.querySelectorAll('.setb').forEach(b=>b.addEventListener('click',()=>{S.set=b.dataset.s;S.idx=0;renderSim();save()}))}
+function renderSim(){
+ renderSets();const s=curSet(),c=curCase();
+ $('cTitle').textContent=`Case ${S.idx+1} of ${s.cases.length}: ${c.title}`;
+ $('dots').innerHTML=s.cases.map((x,i)=>{const r=S.cases[x.id];return `<button class="${i===S.idx?'cur':''} ${r?(r.correct?'ok':'no'):''}" data-i="${i}" aria-label="Case ${i+1}${r?(r.correct?', correct':', missed'):''}">${i+1}</button>`}).join('');
+ document.querySelectorAll('#dots button').forEach(b=>b.addEventListener('click',()=>{S.idx=+b.dataset.i;renderSim();save()}));
+ $('cBrief').textContent=c.brief;
+ const lb=s.labels||['Compliant: honour','Discrepant: refuse'];$('bC').textContent=lb[0];$('bD').textContent=lb[1];
+ $('gLab').textContent=s.glabel||'Ground for refusal (UCP 600 Article 16 notice)';
+ $('gSel').innerHTML='<option value="">Select from '+s.grounds.length+' options…</option>'+s.grounds.map(id=>`<option value="${id}">${GLABEL[id]}</option>`).join('');
+ $('cLc').innerHTML=c.lc.map(f=>`<div class="fld"><span class="t">${f.t}</span><span><span class="n">${f.n}</span><span class="v">${f.v}</span></span></div>`).join('');
+ $('cDoc').innerHTML=c.doc;$('cPres').textContent=c.pres;
+ const dr=S.draft[c.id]||{};
+ $('bC').setAttribute('aria-pressed',dr.choice==='C');$('bD').setAttribute('aria-pressed',dr.choice==='D');
+ $('gWrap').hidden=dr.choice!=='D';$('gSel').value=dr.g||'';
+ updSubmit();
+ const r=S.cases[c.id];$('hint').textContent=r?'Already scored. You can try again for practice; XP is not added twice.':'First attempt earns XP: 20 for the right decision, 10 more for the right ground.';
+ $('fb').innerHTML=dr.shown?feedback(c,dr):'';
+ bindNext();
+}
+function updSubmit(){const c=curCase(),dr=S.draft[c.id]||{};$('bSubmit').disabled=!(dr.choice==='C'||(dr.choice==='D'&&dr.g))}
+function setChoice(v){const c=curCase();S.draft[c.id]=Object.assign({},S.draft[c.id],{choice:v,shown:false});if(v==='C')S.draft[c.id].g='';renderSim();save()}
+$('bC').addEventListener('click',()=>setChoice('C'));$('bD').addEventListener('click',()=>setChoice('D'));
+$('gSel').addEventListener('change',e=>{const c=curCase();S.draft[c.id]=Object.assign({},S.draft[c.id],{g:e.target.value,shown:false});$('fb').innerHTML='';updSubmit();save()});
+$('bSubmit').addEventListener('click',()=>{
+ const c=curCase(),dr=S.draft[c.id];if(!dr)return;
+ const decOk=dr.choice===c.ans,gOk=c.ans==='D'?dr.g===c.g:true,correct=decOk&&gOk;
+ dr.shown=true;
+ if(!S.cases[c.id]){
+  const pts=(decOk?20:0)+(decOk&&c.ans==='D'&&gOk?10:0);
+  S.cases[c.id]={choice:dr.choice,g:dr.g||null,decOk,correct,pts,at:Date.now()};S.xp+=pts;activity();
+  const s=curSet();if(!S.bonus[s.id]&&s.cases.every(x=>S.cases[x.id]?.correct)){S.bonus[s.id]=true;S.xp+=50;toast(s.name+' cleared without a miss: +50 XP bonus')}
+  else toast(pts?'+'+pts+' XP':'No XP this time. Read the explanation below.');
+ }
+ header();renderSim();save();$('fb').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
+});
+function feedback(c,dr){
+ const decOk=dr.choice===c.ans,gOk=c.ans==='D'?dr.g===c.g:true,ok=decOk&&gOk;
+ let head,line='';const hd=curSet().handling;
+ if(hd){
+  if(ok)head=c.ans==='C'?'Correct: the bank handled it properly':'Correct: you spotted what is wrong';
+  else if(!decOk&&c.ans==='C'){head='Not quite: this treatment is correct';line=`<p>You challenged it on: <i>${GLABEL[dr.g]||'—'}</i>.</p>`}
+  else if(!decOk){head='Missed error';line=`<p>What is wrong: <b>${GLABEL[c.g]}</b></p>`}
+  else{head='Right call, wrong reason';line=`<p>You chose: <i>${GLABEL[dr.g]}</i>. What is actually wrong: <b>${GLABEL[c.g]}</b>.</p>`}
+ } else {
+ if(ok)head=c.ans==='C'?'Correct: the presentation complies':'Correct: discrepant, and the right ground';
+ else if(!decOk&&c.ans==='C'){head='False refusal: this presentation complies';line=`<p>You refused on: <i>${GLABEL[dr.g]||'—'}</i>. Refusing a compliant presentation exposes the bank to a wrongful dishonour.</p>`}
+ else if(!decOk){head='Missed discrepancy';line=`<p>The ground you should have raised: <b>${GLABEL[c.g]}</b></p>`}
+ else{head='Right decision, wrong ground';line=`<p>You chose: <i>${GLABEL[dr.g]}</i>. The ground that applies: <b>${GLABEL[c.g]}</b>. An Article 16 notice must state each discrepancy correctly.</p>`}
+ }
+ const last=S.idx===curSet().cases.length-1,si=SETS.indexOf(curSet());
+ const nextLbl=last?(si<SETS.length-1?'Go to '+SETS[si+1].name+' →':'See my progress →'):'Next case →';
+ return `<div class="fb ${ok?'ok':'no'}"><h3>${head}</h3>${line}<p>${c.why}</p><div>${c.refs.map(r=>`<span class="ref">${r}</span>`).join('')}</div><div class="tip"><b>Exam tip.</b> ${c.tip}</div><div class="go"><button class="btn" id="bNext">${nextLbl}</button><button class="btn ghost" id="bRetry">Try again</button></div></div>`;
+}
+function bindNext(){const n=$('bNext');if(!n)return;
+ n.addEventListener('click',()=>{const s=curSet(),si=SETS.indexOf(s);if(S.idx<s.cases.length-1)S.idx++;else if(si<SETS.length-1){S.set=SETS[si+1].id;S.idx=0}else{show('rep');return}renderSim();save();scrollTo({top:0,behavior:'smooth'})});
+ $('bRetry').addEventListener('click',()=>{const c=curCase();S.draft[c.id]={};renderSim();save()})}
+
+/* ---------------- FLASHCARDS ---------------- */
+function renderCards(){
+ document.querySelectorAll('#cf button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===S.cf));
+ const list=CARDS.filter(c=>S.cf==='all'||(S.cf==='done')===!!S.cards[c.id]);
+ $('cards').innerHTML=list.length?list.map(c=>{const back=S.flipped[c.id],l=!!S.cards[c.id];
+  return `<div class="card ${l?'learned':''}"><button class="face ${back?'back':'front'}" data-c="${c.id}" aria-label="${back?'Show question':'Show answer'} for ${c.t}">${back?`<small>${c.p} · key points</small><ul>${c.a.map(x=>`<li>${x}</li>`).join('')}</ul>`:`<small>${c.p}</small><h3>${c.t}</h3><p>${c.q}</p>`}</button>
+  <div class="foot"><label class="chk"><input type="checkbox" data-l="${c.id}" ${l?'checked':''}> I learned this</label><span class="hint">${back?'Tap card to turn back':'Tap card for answer'}</span></div></div>`}).join(''):`<p class="hint">${S.cf==='done'?'No cards marked as learned yet.':'Every card is learned. Well done.'}</p>`;
+ document.querySelectorAll('.face').forEach(b=>b.addEventListener('click',()=>{S.flipped[b.dataset.c]=!S.flipped[b.dataset.c];renderCards();save()}));
+ document.querySelectorAll('[data-l]').forEach(i=>i.addEventListener('change',()=>{const id=i.dataset.l;
+  if(i.checked){S.cards[id]=true;S.cardXp=S.cardXp||{};if(!S.cardXp[id]){S.cardXp[id]=1;S.xp+=10;activity();toast('+10 XP · card learned')}}else delete S.cards[id];
+  header();renderCards();save()}));
+}
+document.querySelectorAll('#cf button').forEach(b=>b.addEventListener('click',()=>{S.cf=b.dataset.f;renderCards();save()}));
+
+/* ---------------- TRUE / FALSE ---------------- */
+function renderTF(){
+ $('tfStreak').textContent=S.tfStreak;$('tfBest').textContent=S.tfBest;
+ $('tfList').innerHTML=TF.map((q,i)=>{const u=S.tf[q.id],done=u!==undefined,ok=u===q.a;
+  const cls=v=>!done?'':(v===q.a?'right':(v===u?'wrong':''));
+  return `<div class="tfq ${done?(ok?'ok':'no'):''}"><span class="num">${i+1}</span><div class="st">${q.s}</div>
+  <div class="tfb"><button data-q="${q.id}" data-a="1" class="${cls(true)}" ${done?'disabled':''}>True</button><button data-q="${q.id}" data-a="0" class="${cls(false)}" ${done?'disabled':''}>False</button></div>
+  ${done?`<div class="tfx"><b>${ok?'Correct.':'Not quite.'}</b> The statement is ${q.a?'TRUE':'FALSE'}. ${q.x} <span class="ref">${q.r}</span></div>`:''}</div>`}).join('')+
+  `<div class="go"><button class="btn ghost" id="bTfReset">Clear my answers and drill again</button><span class="hint">XP is only given the first time each statement is answered correctly.</span></div>`;
+ document.querySelectorAll('.tfb button').forEach(b=>b.addEventListener('click',()=>{
+  const q=TF.find(x=>x.id===b.dataset.q),v=b.dataset.a==='1';if(S.tf[q.id]!==undefined)return;
+  S.tf[q.id]=v;S.tfXp=S.tfXp||{};activity();
+  if(v===q.a){S.tfStreak++;S.tfBest=Math.max(S.tfBest,S.tfStreak);if(!S.tfXp[q.id]){S.tfXp[q.id]=1;S.xp+=15;toast('Correct · +15 XP · streak '+S.tfStreak)}else toast('Correct · streak '+S.tfStreak)}
+  else{S.tfStreak=0;toast('Not quite: read the explanation')}
+  header();renderTF();save()}));
+ $('bTfReset').addEventListener('click',()=>{S.tf={};S.tfStreak=0;header();renderTF();save()});
+}
+
+/* ---------------- REPORT ---------------- */
+function renderRep(){
+ const scored=CASES.filter(c=>S.cases[c.id]),right=scored.filter(c=>S.cases[c.id].correct).length;
+ const falseRef=scored.filter(c=>c.ans==='C'&&S.cases[c.id].choice==='D'&&!SETS.find(x=>x.id===c.set).handling).length;
+ const tfA=TF.filter(q=>S.tf[q.id]!==undefined),tfR=tfA.filter(q=>S.tf[q.id]===q.a).length;
+ const cards=Object.values(S.cards).filter(Boolean).length;
+ $('repTiles').innerHTML=`<div class="tile"><b>${scored.length?Math.round(right/scored.length*100):0}%</b><span>Case accuracy (first attempts, ${scored.length} of ${CASES.length} done)</span></div><div class="tile"><b>${falseRef}</b><span>False refusals of compliant presentations</span></div><div class="tile"><b>${streak()}</b><span>Day learning streak · ${S.xp} XP · ${rank(S.xp)}</span></div>`;
+ const rows=SETS.map(s=>{const n=s.cases.filter(c=>S.cases[c.id]?.correct).length;return [s.name+': '+s.topic,n,s.cases.length]});
+ rows.push(['Flashcards learned',cards,CARDS.length],['True or false correct',tfR,TF.length]);
+ $('repRows').innerHTML=rows.map(r=>`<div class="prow"><span>${r[0]}</span><div class="bar"><i style="width:${r[1]/r[2]*100}%"></i></div><em>${r[1]} / ${r[2]}</em></div>`).join('');
+ const miss=CASES.filter(c=>S.cases[c.id]&&!S.cases[c.id].correct).map(c=>{const s=SETS.find(x=>x.id===c.set);return `<div class="miss"><span><b>${s.name}, ${c.title}</b><br><span class="hint">${c.refs.join(' · ')}</span></span><button class="btn ghost" data-go="${c.id}">Review case</button></div>`});
+ const tfm=TF.filter(q=>S.tf[q.id]!==undefined&&S.tf[q.id]!==q.a).map(q=>`<div class="miss"><span>${q.s}<br><span class="hint">Answer: ${q.a?'True':'False'} · ${q.r}</span></span></div>`);
+ $('repMiss').innerHTML=(miss.concat(tfm).join(''))||'<p class="hint">No misses recorded yet. Cases and statements you get wrong will appear here for revision.</p>';
+ document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{const c=CASES.find(x=>x.id===b.dataset.go);S.set=c.set;S.idx=curSet().cases.indexOf(c);S.draft[c.id]={};show('sim');renderSim();scrollTo({top:0})}));
+}
+$('bCopy').addEventListener('click',async()=>{
+ const scored=CASES.filter(c=>S.cases[c.id]),right=scored.filter(c=>S.cases[c.id].correct).length;
+ const txt=`ISBP 821 Mini Guide 06 – Sea Waybill\nXP: ${S.xp} (${rank(S.xp)}) · Streak: ${streak()} days\nCases: ${right}/${CASES.length} correct (${scored.length} attempted)\nFlashcards learned: ${Object.values(S.cards).filter(Boolean).length}/${CARDS.length}\nTrue/false correct: ${TF.filter(q=>S.tf[q.id]===q.a).length}/${TF.length}`;
+ try{await navigator.clipboard.writeText(txt);toast('Summary copied')}catch(e){toast('Copy was blocked by the browser')}
+});
+$('bReset').addEventListener('click',()=>{$('resetAsk').hidden=false});
+$('bResetNo').addEventListener('click',()=>{$('resetAsk').hidden=true});
+$('bResetYes').addEventListener('click',()=>{S=blank();save();$('resetAsk').hidden=true;header();renderSim();show('rep');toast('Progress cleared')});
+
+/* ---------------- BOOT ---------------- */
+header();renderSim();show(S.view||'sim');
+}
+</script>
+</body>
+</html>
