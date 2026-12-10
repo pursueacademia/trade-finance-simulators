@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ISBP 821 Guide 07 · Charter Party B/L Simulator</title>
+<meta name="claude:search" content="A gamified practice page for ISBP 821 charter party bills of lading (Mini Study Guide 07, paragraphs G1–G27). Learners examine fictional bulk tanker bills of lading against MT700 extracts, decide compliant or discrepant and pick the ground from a short list, flip flashcards on Article 22, charter party indications, signing, ports, commingling, costs and charter party contracts, and answer a true/false drill. It tracks XP, a daily learning streak and progress, in navy and gold.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Lato:wght@400;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: a calm, exam-serious practice desk
+   IDEA a bank's document examination desk: MT700 on the left, the presented document on the right, a decision slip below
+   PICTURE the live case itself (credit terminal + paper document), large at the top of each view
+   COLOUR Pursue Academia guide covers: navy #1c3157 dominant, gold #c9962f accent, white paper; green/red only for verdicts
+   TYPE Lora (guide titles) + Lato (guide body) + JetBrains Mono for SWIFT fields
+   LAYOUT laptop: header band, tabs, two-column desk with decision slip under it; phone: stacked credit, document, decision */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1626);--ink:light-dark(#16233d,#e6ebf3);--soft:light-dark(#55627a,#a8b3c6);
+--navy:#1c3157;--navy2:light-dark(#243c69,#1a2a48);--gold:#c9962f;--goldInk:light-dark(#8a6418,#e0b45a);
+--line:light-dark(#d9dee7,#2a3854);--tint:light-dark(#f2f4f8,#152038);--paper:light-dark(#ffffff,#f4f1e8);--paperInk:#1b2436;
+--ok:light-dark(#1f7a4d,#4fc08a);--okBg:light-dark(#e7f5ee,#0f2e22);--bad:light-dark(#b3261e,#ff7b72);--badBg:light-dark(#fbeceb,#3a1513)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Lato,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lora,Georgia,serif;line-height:1.1;letter-spacing:-.01em;margin:0}
+button,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+header{background:var(--navy);color:#fff}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;padding-block:22px 18px}
+.kick{color:var(--gold);font-weight:700;font-size:14px}
+header h1{font-size:clamp(26px,3.4vw,38px);margin-top:4px}
+.sub{color:#c8d1e2;font-size:15px;margin-top:6px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:8px 12px;min-width:118px}
+.stat b{display:block;font-size:22px;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:#c8d1e2}
+.week{display:flex;gap:4px;margin-top:6px}
+.week i{width:14px;height:14px;border-radius:4px;background:rgba(255,255,255,.15);display:block}
+.week i.on{background:var(--gold)}
+.week i.today{outline:2px solid #fff;outline-offset:1px}
+.goal{height:6px;border-radius:3px;background:rgba(255,255,255,.15);margin-top:8px;overflow:hidden}
+.goal i{display:block;height:100%;background:var(--gold);width:0;transition:width .4s}
+a.promo{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;background:rgba(201,150,47,.14);border:1px solid rgba(201,150,47,.55);border-radius:12px;padding:10px 14px;margin-bottom:14px;color:#fff;text-decoration:none;font-size:15px}
+a.promo b{color:var(--gold)}
+a.promo span.cta{background:var(--gold);color:#16233d;font-weight:900;border-radius:999px;padding:6px 14px;white-space:nowrap}
+a.promo:hover span.cta{background:#e0b45a}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:14px}
+nav button{background:transparent;color:#dfe5f0;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:9px 16px;min-height:44px;font-weight:700;font-size:15px}
+nav button[aria-selected=true]{background:#fff;color:var(--navy);border-color:#fff}
+nav small{font-weight:400;opacity:.8;margin-left:6px}
+main{padding-block:24px 48px}
+.view[hidden]{display:none}
+.sets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.setb{text-align:left;background:var(--tint);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--ink);min-height:44px}
+.setb[aria-pressed=true]{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy);background:light-dark(#fff,#1c2a48)}
+.setb b{display:block;font-size:15px}
+.setb span{font-size:13px;color:var(--soft)}
+.bar{height:5px;border-radius:3px;background:var(--line);margin-top:7px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold)}
+.casehead{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+.casehead h2{font-size:clamp(22px,2.4vw,28px)}
+.dots{display:flex;gap:6px}
+.dots button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;font-size:14px}
+.dots button.cur{border:2px solid var(--navy);color:var(--navy)}
+:root[data-theme=dark] .dots button.cur{border-color:var(--gold);color:var(--gold)}
+.dots button.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.dots button.no{background:var(--bad);color:#fff;border-color:var(--bad)}
+.brief{color:var(--soft);margin:0 0 14px;max-width:75ch}
+.desk{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;align-items:stretch}
+.swift{background:#0f1b33;color:#dfe6f2;border-radius:14px;padding:16px;font:14px/1.5 'JetBrains Mono',monospace}
+.swift h3{font:700 13px Lato,sans-serif;color:var(--gold);margin-bottom:10px}
+.fld{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px solid rgba(255,255,255,.08)}
+.fld .t{color:var(--gold)}
+.fld .n{display:block;color:#93a3bf;font-size:12px;font-family:Lato,sans-serif}
+.fld .v{white-space:pre-wrap;overflow-wrap:anywhere}
+.paper{background:var(--paper);color:var(--paperInk);border:1px solid #cfd5df;border-radius:6px;padding:20px 22px;box-shadow:0 10px 24px -12px rgba(20,30,60,.35);position:relative}
+.paper .dt{font:700 13px Lato,sans-serif;color:#6b7487;margin-bottom:8px}
+.paper h4{font:700 18px Lora,serif;margin:0 0 4px;color:#1c3157}
+.paper .lh{font-weight:900;color:#1c3157;border-bottom:2px solid #1c3157;padding-bottom:6px;margin-bottom:10px}
+.paper p{margin:6px 0}
+.paper table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+.paper td,.paper th{border:1px solid #d5dae3;padding:5px 7px;text-align:left;vertical-align:top}
+.paper td.r{text-align:right;white-space:nowrap}
+.paper .mono{font-family:'JetBrains Mono',monospace;font-size:13px}
+.paper .sig{margin-top:12px;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between}
+.paper .scrawl{font:italic 600 20px Lora,serif;color:#24407a}
+.paper .stamp{display:inline-block;border:2px solid #9b2c2c;color:#9b2c2c;border-radius:8px;padding:3px 8px;font:700 12px Lato,sans-serif;transform:rotate(-4deg)}
+.paper .box{border:1px dashed #9aa4b5;border-radius:4px;padding:8px;min-height:44px;font-size:13px;color:#6b7487}
+.paper s{color:#9b2c2c}
+.paper .hand{font:italic 600 15px Lora,serif;color:#24407a}
+.pres{margin-top:10px;font-size:14px;background:var(--tint);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.slip{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--tint)}
+.slip h3{font-size:19px;margin-bottom:10px}
+.choice{display:flex;gap:10px;flex-wrap:wrap}
+.choice button{flex:1 1 200px;min-height:48px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:900;font-size:16px}
+.choice button[aria-pressed=true].c{border-color:var(--ok);background:var(--okBg);color:var(--ok)}
+.choice button[aria-pressed=true].d{border-color:var(--bad);background:var(--badBg);color:var(--bad)}
+label.lab{display:block;font-weight:700;margin:14px 0 6px}
+select{width:100%;font-size:16px;min-height:46px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.go{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{min-height:46px;padding:10px 20px;border-radius:10px;border:0;background:var(--navy);color:#fff;font-weight:900}
+:root[data-theme=dark] .btn{background:var(--gold);color:#16233d}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.hint{font-size:14px;color:var(--soft)}
+.fb{margin-top:16px;border-radius:14px;padding:16px 18px;border:1px solid}
+.fb.ok{background:var(--okBg);border-color:var(--ok)}
+.fb.no{background:var(--badBg);border-color:var(--bad)}
+.fb h3{font-size:20px;margin-bottom:6px}
+.fb.ok h3{color:var(--ok)}.fb.no h3{color:var(--bad)}
+.fb p{margin:6px 0}
+.ref{display:inline-block;font-size:13px;font-weight:700;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:2px 10px;margin:4px 6px 0 0}
+.tip{margin-top:8px;padding:8px 12px;border-left:3px solid var(--gold);background:var(--bg);border-radius:0 8px 8px 0;font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+.card .face{padding:16px;flex:1;min-height:190px;cursor:pointer;border:0;background:transparent;text-align:left;color:var(--ink);display:block;width:100%}
+.card .front{background:var(--navy);color:#fff}
+.card .face small{display:block;font-weight:700;font-size:13px;color:var(--gold)}
+.card .front h3{font-size:21px;margin:6px 0 8px;color:#fff}
+.card .front p{margin:0;color:#d4dbe8;font-size:15px}
+.card .back ul{margin:6px 0 0;padding-left:18px;font-size:15px}
+.card .back li{margin:3px 0}
+.card .foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;border-top:1px solid var(--line);font-size:14px}
+.card.learned{border-color:var(--ok)}
+.chk{display:flex;align-items:center;gap:8px;font-weight:700;min-height:44px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--ok)}
+.flip{background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;color:var(--ink);min-height:36px}
+.cfilter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.cfilter button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 14px;min-height:40px;font-weight:700}
+.cfilter button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tfhead{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:14px}
+.tfq{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px}
+.tfq .num{font:700 20px Lora,serif;color:var(--goldInk);grid-row:span 3}
+.tfq .st{font-size:17px;font-weight:700}
+.tfb{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.tfb button{min-width:110px;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:900}
+.tfb button.right{border-color:var(--ok);background:var(--okBg);color:var(--ok)}
+.tfb button.wrong{border-color:var(--bad);background:var(--badBg);color:var(--bad)}
+.tfx{font-size:15px;margin-top:8px}
+.tfq.ok{border-color:var(--ok)}.tfq.no{border-color:var(--bad)}
+.rep{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.tile{border:1px solid var(--line);border-radius:14px;padding:16px}
+.tile b{display:block;font:700 clamp(28px,3.4vw,40px) Lora,serif;color:var(--navy);font-variant-numeric:tabular-nums}
+:root[data-theme=dark] .tile b{color:var(--gold)}
+.tile span{color:var(--soft);font-size:15px}
+.rows{display:grid;gap:10px;margin-bottom:22px}
+.prow{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) auto;gap:12px;align-items:center}
+.prow .bar{height:10px;margin:0}
+.prow em{font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+.miss{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.reset{margin-top:26px;border-top:1px solid var(--line);padding-top:18px}
+.confirm[hidden]{display:none}
+.confirm{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;margin-left:8px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(calc(100% + 40px));visibility:hidden;background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;transition:transform .3s;z-index:9;box-shadow:0 8px 20px rgba(0,0,0,.25);max-width:92vw}
+.toast.show{transform:translateX(-50%) translateY(0);visibility:visible}
+footer{border-top:1px solid var(--line);padding-block:18px 28px;font-size:14px;color:var(--soft)}
+@media(max-width:900px){.sets{grid-template-columns:repeat(2,minmax(0,1fr))}.desk{grid-template-columns:minmax(0,1fr)}.top{grid-template-columns:minmax(0,1fr)}.stats{justify-content:flex-start}}
+@media(max-width:600px){.stat{min-width:0;flex:1 1 40%}.rep{grid-template-columns:minmax(0,1fr)}.prow{grid-template-columns:minmax(0,1fr) auto}.prow .bar{grid-column:1/-1;grid-row:2}.paper{padding:16px}.paper table{font-size:13px}.paper{overflow-x:auto}.paper td.r{white-space:normal}.paper td,.paper th{padding:4px 5px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="kick">ISBP 821 Mini Study Guide No. 07 · Pursue Academia</div>
+        <h1>Charter party B/L desk</h1>
+        <div class="sub">Article 22, charter party indications, signatures, ports, bulk cargo and costs · G1–G27 · examine, decide, revise</div>
+      </div>
+      <div class="stats" aria-live="polite">
+        <div class="stat"><b id="sXp">0</b><span id="sRank">Trainee</span></div>
+        <div class="stat"><b id="sStreak">0 days</b><span>Learning streak</span><div class="week" id="sWeek"></div></div>
+        <div class="stat"><b id="sGoal">0 / 10</b><span>Today's goal</span><div class="goal"><i id="sGoalBar"></i></div></div>
+        <div class="stat"><b id="sMastery">0%</b><span>Guide mastery</span></div>
+      </div>
+    </div>
+    <a class="promo" href="https://nas.com/pursue/challenges/get-ready-for-cdcs-in-100-days/home" target="_blank" rel="noopener"><span>Get more practical guides and simulation exercises from <b>Get Ready for CDCS in 100 Days</b>, the Pursue Academia study roadmap.</span><span class="cta">Join the 100-day challenge →</span></a>
+    <nav role="tablist" aria-label="Sections">
+      <button role="tab" id="tab-sim" data-v="sim">Examination simulator<small id="nSim">0/20</small></button>
+      <button role="tab" id="tab-cards" data-v="cards">Flashcards<small id="nCards">0/12</small></button>
+      <button role="tab" id="tab-tf" data-v="tf">True or false<small id="nTf">0/15</small></button>
+      <button role="tab" id="tab-rep" data-v="rep">My progress</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="view" id="v-sim" aria-labelledby="tab-sim">
+    <div class="sets" id="sets"></div>
+    <div class="casehead"><h2 id="cTitle"></h2><div class="dots" id="dots"></div></div>
+    <p class="brief" id="cBrief"></p>
+    <div class="desk">
+      <div class="swift"><h3>MT700 extract · fictional credit</h3><div id="cLc"></div></div>
+      <div><div class="paper" id="cDoc"></div><div class="pres" id="cPres"></div></div>
+    </div>
+    <div class="slip" id="slip">
+      <h3>Your examination decision</h3>
+      <div class="choice">
+        <button class="c" id="bC" aria-pressed="false">Compliant: honour</button>
+        <button class="d" id="bD" aria-pressed="false">Discrepant: refuse</button>
+      </div>
+      <div id="gWrap" hidden>
+        <label class="lab" for="gSel" id="gLab">Ground for refusal (UCP 600 Article 16 notice)</label>
+        <select id="gSel"></select>
+      </div>
+      <div class="go">
+        <button class="btn" id="bSubmit" disabled>Submit decision</button>
+        <span class="hint" id="hint">First attempt earns XP: 20 for the right decision, 10 more for the right ground.</span>
+      </div>
+    </div>
+    <div id="fb"></div>
+  </section>
+
+  <section class="view" id="v-cards" aria-labelledby="tab-cards" hidden>
+    <div class="cfilter" id="cf">
+      <button data-f="all" aria-pressed="true">All cards</button>
+      <button data-f="todo" aria-pressed="false">Still to learn</button>
+      <button data-f="done" aria-pressed="false">Learned</button>
+      <span class="hint">Tap a card to turn it over. Tick "I learned this" once you can explain it without looking. +10 XP each.</span>
+    </div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section class="view" id="v-tf" aria-labelledby="tab-tf" hidden>
+    <div class="tfhead">
+      <h2>Lightning true or false</h2>
+      <div class="hint">Answer streak <b id="tfStreak">0</b> · best <b id="tfBest">0</b> · +15 XP per correct first answer</div>
+    </div>
+    <div id="tfList"></div>
+  </section>
+
+  <section class="view" id="v-rep" aria-labelledby="tab-rep" hidden>
+    <h2 style="margin-bottom:14px">My progress on Guide 07</h2>
+    <div class="rep" id="repTiles"></div>
+    <div class="rows" id="repRows"></div>
+    <h3 style="margin-bottom:10px">Review your misses</h3>
+    <div id="repMiss"></div>
+    <div class="go"><button class="btn ghost" id="bCopy">Copy progress summary</button></div>
+    <div class="reset">
+      <button class="btn ghost" id="bReset">Reset all progress</button>
+      <span class="confirm" id="resetAsk" hidden>Clear XP, answers, cards and streak on this device? <button class="btn" id="bResetYes">Yes, reset</button><button class="btn ghost" id="bResetNo">Cancel</button></span>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">All credits, parties and documents are fictional. Paragraph numbers follow ISBP 821 Section G (G1–G27) as used in Mini Guide 07; check exact wording and sub-paragraph letters in your copy of ICC Publication No. 821 and UCP 600. Prepared for Pursue Academia trainees; not an ICC publication. Progress is saved in this browser only. More guides and simulations: <a href="https://nas.com/pursue/challenges/get-ready-for-cdcs-in-100-days/home" target="_blank" rel="noopener">Get Ready for CDCS in 100 Days</a>.</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* ---------------- DATA: grounds (each set shows only its own 6) ---------------- */
+const GROUPS=[['All',[
+ ['g-cpunder20','Bill of lading indicates it is subject to a charter party, but the credit calls for an Art. 20 bill of lading (G1–G2)'],
+ ['g-title','Not titled "charter party bill of lading" (G1)'],
+ ['g-owner','Agent signs for the owner or charterer without naming it (G4(c)(ii))'],
+ ['g-carriercap','Signature identified "as carrier", not as master, owner or charterer (G4(b))'],
+ ['g-agentfor','Agent does not state for whom it signs (G4, Art. 22(a)(i))'],
+ ['g-master','Master\'s personal name not stated (G4(c)(i))'],
+ ['g-polrange','No actual port of loading shown within the range in the credit (G5(g))'],
+ ['g-podwider','Port of discharge shown wider than, or different from, field 44F (G7–G9)'],
+ ['g-late','Date of shipment is later than field 44C (G5(a))'],
+ ['g-orig','Full set of originals not presented (G10, Art. 22(a)(iv))'],
+ ['g-country','Country name not shown next to the port (G8)'],
+ ['g-noonboard','No dated on board notation (G5(b))'],
+ ['g-endorse','"To order of shipper" bill not endorsed by or for the shipper (G12)'],
+ ['g-goods','Goods description conflicts with the credit (G20, Art. 14(e))'],
+ ['g-commingle','Goods shown as commingled with other cargo, without segregation (G21)'],
+ ['g-partial','Shipment on more than one vessel although partial shipments are prohibited (G16)'],
+ ['g-notify','Notify party details conflict with the credit (G13–G15)'],
+ ['g-unclean','Clause expressly declares a defect in the goods or packaging (G18, Art. 27)'],
+ ['g-correction','Correction not authenticated by the master, owner, charterer or a named agent (G22)'],
+ ['g-costs','Costs additional to freight shown although the credit prohibits them (G25)'],
+ ['g-cpcontract','Charter party contract conflicts with the bill of lading or invoice (G27, Art. 22(b))'],
+ ['g-release','Another bill of lading needed to release the goods is not presented (G26)'],
+ ['g-freight','Freight wording conflicts with the credit (G24)'],
+ ['g-demurrage','Demurrage clause shown (G25(c))']]]];
+const GLABEL={};GROUPS.forEach(g=>g[1].forEach(o=>GLABEL[o[0]]=o[1]));
+
+const F=(t,n,v)=>({t,n,v});
+const C20=F(':20:','Credit number','WGC/LC/26/4417');
+const C43P=F(':43P:','Partial shipments','NOT ALLOWED');
+const C44E=F(':44E:','Port of loading','ANY UAE PORT');
+const C44F=F(':44F:','Port of discharge','NHAVA SHEVA OR KANDLA, INDIA');
+const C44C=F(':44C:','Latest date of shipment','260915');
+const C45=F(':45A:','Description of goods','20,000 METRIC TONS (5 PCT MORE OR LESS)\nBASE OIL GROUP II N150 IN BULK,\nCFR NHAVA SHEVA OR KANDLA, INCOTERMS 2020');
+const C46=F(':46A:','Documents required','2. FULL SET CLEAN ON BOARD CHARTER PARTY\n   BILLS OF LADING MADE OUT TO ORDER OF\n   SHIPPER AND ENDORSED TO THE ORDER OF\n   WESTERN GHATS COMMERCIAL BANK LTD,\n   NOTIFY APPLICANT, MARKED FREIGHT PREPAID\n4. COPY OF CHARTER PARTY CONTRACT');
+const C47=F(':47A:','Additional conditions','COSTS ADDITIONAL TO FREIGHT NOT ACCEPTABLE.');
+const C48=F(':48:','Presentation period','21 DAYS AFTER SHIPMENT DATE');
+
+/* Charter party B/L renderer: defaults reproduce the compliant document of the guide */
+const CP=o=>{o=Object.assign({title:'BILL OF LADING',code:'Charter party form · Code name: OCEANCHART B/L 2026',no:'GC/FJR/26/014',shipper:'GULF CRESCENT PETROLEUM TRADING FZE, FUJAIRAH',consignee:'TO ORDER OF SHIPPER',notify:'KONKAN LUBRICANTS LTD, MIDC TALOJA, NAVI MUMBAI',
+ vessel:'MT Saffron Tide',pol:'Fujairah',pod:'Nhava Sheva or Kandla',desc:'Base oil in bulk · shipped commingled with other cargo, without segregation',qty:'20,350.000 MT · weight, measure, quality, quantity, condition, contents and value unknown',
+ freight:'Freight payable as per CHARTER PARTY dated 18 August 2026. FREIGHT PREPAID',shipped:'06 September 2026',issue:'Fujairah, 07 September 2026',orig:'THREE (3)',
+ signed:'Bluefin Marine Agencies LLC, as agent for and on behalf of the master of MT Saffron Tide',reverse:'Deliver to the order of Western Ghats Commercial Bank Ltd, for and on behalf of Gulf Crescent Petroleum Trading FZE (authorised signature)'},o);
+ const row=(a,b,c,d)=>`<tr><td><b>${a}</b><br>${b}</td><td><b>${c}</b><br>${d}</td></tr>`;
+ return `<div class="dt">Charter party bill of lading presented</div><div class="lh">${o.code}</div><h4>${o.title}</h4>
+<p class="mono" style="font-size:13px">B/L No. ${o.no} · Ref. WGC/LC/26/4417</p>
+<table>${row('Shipper',o.shipper,'Consignee',o.consignee)}${row('Notify address',o.notify,'Vessel',o.vessel)}
+${row('Port of loading',o.pol,'Port of discharge',o.pod)}
+<tr><td colspan="2"><b>Description:</b> ${o.desc}<br><span style="font-size:13px">${o.qty}</span></td></tr>
+<tr><td colspan="2"><b>Freight:</b> ${o.freight}</td></tr></table>
+<p style="font-size:14px">SHIPPED at the port of loading in apparent good order and condition on board the vessel named above.${o.clause?`<br><b class="mono" style="font-size:13px">${o.clause}</b>`:''}</p>
+<p><span class="stamp" style="transform:rotate(-2deg)">Date shipped on board: ${o.shipped}</span></p>
+<div class="sig"><div style="font-size:14px">Place / date of issue: <b>${o.issue}</b><br>No. of original B/L: <b>${o.orig}</b></div><div style="font-size:14px;max-width:24em">Signed: ${o.signed}<br><span class="scrawl">K. Haddad</span></div></div>
+${o.reverse?`<p style="font-size:13px;border-top:1px dashed currentColor;padding-top:8px;margin-top:10px"><b>Reverse:</b> ${o.reverse}</p>`:''}`};
+const STEEL=F(':46A:','Documents required','2. FULL SET CLEAN ON BOARD OCEAN BILLS\n   OF LADING TO ORDER OF THE ISSUING BANK');
+
+/* ---------------- DATA: 4 sets x 5 cases ---------------- */
+const SETS=[
+{id:'s1',name:'Set 1',topic:'Article 22 or 20, charter party indication and signature',paras:'G1–G4 · UCP Art. 20(a)(vi), 22(a)(i)',grounds:['g-cpunder20','g-title','g-owner','g-carriercap','g-agentfor','g-master'],cases:[
+ {id:'c1',title:'Steel billets, "as per charter party"',brief:'A liner credit for steel billets. Nothing in the credit mentions charter parties.',
+  lc:[F(':20:','Credit number','WGC/LC/26/4502'),F(':44E:','Port of loading','JEBEL ALI, UAE'),F(':44F:','Port of discharge','NHAVA SHEVA, INDIA'),STEEL],
+  doc:CP({code:'NORTHSTAR LINE (the carrier)',no:'NSL/JEA/26/220',consignee:'TO ORDER OF WESTERN GHATS COMMERCIAL BANK LTD',vessel:'MV Northstar Pearl',pol:'Jebel Ali',pod:'Nhava Sheva',desc:'5,000 MT steel billets',qty:'Break-bulk',freight:'FREIGHT PAYABLE AS PER CHARTER PARTY',signed:'Northstar Line, the carrier',reverse:''}),
+  pres:'The shipping line\'s ordinary form. All other data agrees with the credit.',
+  ans:'D',g:'g-cpunder20',refs:['ISBP G1','ISBP G2(b)','UCP Art. 20(a)(vi)'],
+  why:'The credit neither requires nor allows a charter party bill of lading, so Article 20 applies. "Freight payable as per charter party" is an indication that the document is subject to a charter party, which Article 20 forbids.',
+  tip:'Had 47A said "charter party bills of lading acceptable", Article 22 would apply instead.'},
+ {id:'c2',title:'"Tanker bill of lading"',brief:'A liner credit for chemicals. The heading reads "Tanker Bill of Lading". The checker wants to refuse under Art. 20(a)(vi).',
+  lc:[F(':20:','Credit number','WGC/LC/26/4519'),F(':44E:','Port of loading','JEBEL ALI, UAE'),F(':44F:','Port of discharge','KANDLA, INDIA'),STEEL],
+  doc:CP({code:'MERIDIAN CHEMICAL CARRIERS (the carrier)',title:'TANKER BILL OF LADING',no:'MCC/JEA/26/077',consignee:'TO ORDER OF WESTERN GHATS COMMERCIAL BANK LTD',vessel:'MT Opal Current',pol:'Jebel Ali',pod:'Kandla',desc:'2,400 MT industrial solvents in bulk',qty:'Quantity and quality unknown',freight:'FREIGHT PREPAID',signed:'Bluefin Marine Agencies LLC, as agent for Meridian Chemical Carriers, the carrier',reverse:''}),
+  pres:'No other reference to a charter appears anywhere on the document.',
+  ans:'C',g:null,refs:['ISBP G3','UCP Art. 20'],
+  why:'A form name commonly associated with charter parties, such as "Tanker bill of lading" or "Congenbill", is not by itself an indication of a charter party. With no actual charter party reference, the document is examined under Article 20 and complies.',
+  tip:'Look for a real reference: "as per charter party", "charter party dated", or incorporation of its terms.'},
+ {id:'c3',title:'Not titled "charter party"',brief:'The credit calls for charter party bills of lading. The heading says only "Bill of Lading".',
+  lc:[C20,C44E,C44F,C46],
+  doc:CP({}),
+  pres:'Full set of 3 originals presented 22 SEP 2026. The freight box refers to a charter party dated 18 August 2026.',
+  ans:'C',g:null,refs:['ISBP G1','ISBP G2','UCP Art. 22'],
+  why:'Article 22 covers a charter party bill of lading however named. The charter party reference in the freight box makes it one. The title need not say "charter party".',
+  tip:'A charter party reference is fatal under Art. 20 and exactly what Art. 22 expects.'},
+ {id:'c4',title:'Agent for "the owner"',brief:'The agent signs for the owner. Look for the owner\'s name anywhere on the document.',
+  lc:[C20,C44E,C44F,C46],
+  doc:CP({signed:'Bluefin Marine Agencies LLC, as agent for the owner'}),
+  pres:'The owner, Azure Meridian Tankers Inc., is not named anywhere on the document.',
+  ans:'D',g:'g-owner',refs:['ISBP G4(c)(ii)','UCP Art. 22(a)(i)'],
+  why:'An agent may sign for the owner or the charterer, but the name of that owner or charterer must be stated. The master\'s name is never needed; the owner\'s name is.',
+  tip:'"As agent for Azure Meridian Tankers Inc., the owner" or "as agent for the master" would comply.'},
+ {id:'c5',title:'The owner signs "as carrier"',brief:'The vessel owner signs the document itself.',
+  lc:[C20,C44E,C44F,C46],
+  doc:CP({signed:'Azure Meridian Tankers Inc., as carrier'}),
+  pres:'All other data agrees with the credit.',
+  ans:'D',g:'g-carriercap',refs:['ISBP G4(b)','UCP Art. 22(a)(i)'],
+  why:'Article 22 lists master, owner, charterer or a named agent for one of them. "Carrier" is not among those capacities, so a signature identified only "as carrier" does not meet Article 22.',
+  tip:'"Azure Meridian Tankers Inc., owner" would comply.'}
+]},
+{id:'s2',name:'Set 2',topic:'Shipment date, ports and originals',paras:'G5–G10',grounds:['g-polrange','g-podwider','g-late','g-orig','g-country','g-noonboard'],cases:[
+ {id:'c6',title:'"Nhava Sheva or Kandla"',brief:'The port of discharge repeats the credit\'s range. A checker used to liner bills wants an actual port.',
+  lc:[C20,C44E,C44F,C46],
+  doc:CP({}),
+  pres:'Port of loading: Fujairah. Port of discharge: Nhava Sheva or Kandla.',
+  ans:'C',g:null,refs:['ISBP G9','UCP Art. 22(a)(iii)','ISBP G5(g)'],
+  why:'For a charter party bill of lading, when the credit states a range of discharge ports, the document may show the same range. Fujairah is an actual port within "any UAE port".',
+  tip:'The range concession is for the port of discharge only.'},
+ {id:'c7',title:'"Any UAE port" as port of loading',brief:'The port of loading box repeats the credit\'s area.',
+  lc:[C20,C44E,C44F],
+  doc:CP({pol:'Any UAE port'}),
+  pres:'All other data agrees with the credit.',
+  ans:'D',g:'g-polrange',refs:['ISBP G5(g)','UCP Art. 22(a)(ii)'],
+  why:'The port of loading must always be an actual port within the range or area in the credit. Only the port of discharge may repeat a range.',
+  tip:'Loading: actual port. Discharge: actual port or the same range.'},
+ {id:'c8',title:'Wider than the credit',brief:'The credit gives two discharge ports. The bill of lading widens it.',
+  lc:[C20,C44E,C44F],
+  doc:CP({pod:'Any Indian port'}),
+  pres:'All other data agrees with the credit.',
+  ans:'D',g:'g-podwider',refs:['ISBP G9'],
+  why:'A range may be repeated only as the credit states it. "Any Indian port" is wider than "Nhava Sheva or Kandla".',
+  tip:'A range shown where the credit names one port is also discrepant.'},
+ {id:'c9',title:'Issued after 44C',brief:'The document was issued on 17 September. The latest shipment date is 15 September.',
+  lc:[C20,C44E,C44F,C44C,C48],
+  doc:CP({shipped:'14 September 2026',issue:'Fujairah, 17 September 2026'}),
+  pres:'Presented 30 SEP 2026.',
+  ans:'C',g:null,refs:['ISBP G5(a)'],
+  why:'On a "shipped" form, a separate date shipped on board is the date of shipment, not the issue date. 14 September is within 44C, and 30 September is within 21 days (last day 05 October).',
+  tip:'The on board date may appear in a designated box, as here.'},
+ {id:'c10',title:'Two of three',brief:'Three originals are stated on the document.',
+  lc:[C20,C46],
+  doc:CP({}),
+  pres:'Presented: "Original" and "Duplicate" only.',
+  ans:'D',g:'g-orig',refs:['ISBP G10','UCP Art. 22(a)(iv)'],
+  why:'"Duplicate" is an original, but that makes two of the three issued. The full set is required.',
+  tip:'With a "to order" bill, any one missing original can be used to claim the cargo.'}
+]},
+{id:'s3',name:'Set 3',topic:'Endorsement, goods, commingling and partials',paras:'G11–G21',grounds:['g-endorse','g-goods','g-commingle','g-partial','g-notify','g-unclean'],cases:[
+ {id:'c11',title:'Blank reverse',brief:'The credit wants a bill to order of shipper, endorsed to the bank.',
+  lc:[C20,C46],
+  doc:CP({reverse:'(blank: no endorsement)'}),
+  pres:'Full set presented.',
+  ans:'D',g:'g-endorse',refs:['ISBP G12'],
+  why:'A bill of lading made out "to order of shipper" must be endorsed by, or for, the shipper. Here the credit also requires the endorsement to be to the order of the issuing bank. The reverse is blank.',
+  tip:'Without the endorsement, the bank has no title to the cargo.'},
+ {id:'c12',title:'Endorsed by the shipper\'s agent',brief:'The endorsement is signed by a named company acting for the shipper.',
+  lc:[C20,C46],
+  doc:CP({reverse:'Deliver to the order of Western Ghats Commercial Bank Ltd. Crescent Shipping & Chartering LLC, for and on behalf of Gulf Crescent Petroleum Trading FZE (signature)'}),
+  pres:'Full set presented.',
+  ans:'C',g:null,refs:['ISBP G12'],
+  why:'An endorsement may be made by a named entity for or on behalf of the shipper. It is to the order of the issuing bank, as 46A requires.',
+  tip:'The endorser need not be the shipper itself, but must act for it.'},
+ {id:'c13',title:'"Commingled, without segregation"',brief:'The description says the cargo is part of a larger bulk.',
+  lc:[C20,C45],
+  doc:CP({desc:'Lubricating base oil in bulk · commingled with other cargo, without segregation'}),
+  pres:'The checker\'s note: "goods not identified separately".',
+  ans:'C',g:null,refs:['ISBP G21','ISBP G20'],
+  why:'A charter party bill of lading may show that the goods are part of a larger consignment, with words such as "commingled" or "without segregation". "Lubricating base oil" is a general description that does not conflict with 45A.',
+  tip:'Bulk liquids from several shippers often share tanks.'},
+ {id:'c14',title:'"Fuel oil in bulk"',brief:'The description is general. Is it general enough?',
+  lc:[C20,C45],
+  doc:CP({desc:'Fuel oil in bulk'}),
+  pres:'Quantity 20,350.000 MT, as on the invoice.',
+  ans:'D',g:'g-goods',refs:['ISBP G20','UCP Art. 14(e)'],
+  why:'General terms are allowed only if they do not conflict with the credit. Fuel oil is a different product from base oil.',
+  tip:'"Base oil in bulk" or "petroleum products in bulk" would not conflict.'},
+ {id:'c15',title:'Two tankers, same day',brief:'Partial shipments are prohibited. Two bills of lading are presented together.',
+  lc:[C20,C43P,C44E,C44F],
+  doc:CP({vessel:'MT Saffron Tide',desc:'Base oil in bulk · 12,000.000 MT',qty:'Second B/L GC/FJR/26/016: MT Amber Reef, Fujairah, 8,350.000 MT, shipped 06 September 2026'}),
+  pres:'Both vessels sailed on 06 September for Nhava Sheva.',
+  ans:'D',g:'g-partial',refs:['ISBP G16','UCP Art. 31(b)'],
+  why:'Shipment on more than one vessel is a partial shipment, even if the vessels leave on the same day for the same port. The credit prohibits partial shipments.',
+  tip:'Same vessel, same voyage, different dates: not partial (latest date counts).'}
+]},
+{id:'s4',name:'Set 4',topic:'Corrections, freight, costs, release and the charter party copy',paras:'G22–G27 · UCP Art. 22(b)',grounds:['g-correction','g-costs','g-cpcontract','g-release','g-freight','g-demurrage'],cases:[
+ {id:'c16',title:'Corrected by the terminal',brief:'The quantity was altered and stamped "Corrected".',
+  lc:[C20,C45,C46],
+  doc:CP({qty:'<s>20,305.000</s> 20,350.000 MT · "Corrected" + stamp: Fujairah Tank Terminal LLC'}),
+  pres:'The terminal\'s capacity or link to the master, owner or charterer is not shown.',
+  ans:'D',g:'g-correction',refs:['ISBP G22'],
+  why:'A correction must appear to be authenticated by the master, owner, charterer or a named agent of one of them. A terminal with no stated link to them cannot authenticate it.',
+  tip:'"Bluefin Marine Agencies LLC, as agent for the master" would be fine, even if a different agent signed the bill.'},
+ {id:'c17',title:'"As per charter party" and demurrage',brief:'The credit wants freight prepaid and bars costs additional to freight.',
+  lc:[C20,C46,C47],
+  doc:CP({freight:'Freight payable as per CHARTER PARTY dated 18 August 2026. FREIGHT PREPAID. Demurrage, if any, as per charter party.'}),
+  pres:'All other data agrees with the credit.',
+  ans:'C',g:null,refs:['ISBP G24','ISBP G25(c)'],
+  why:'"As per charter party" shows where the freight terms are; the "freight prepaid" marking meets 46A. A demurrage reference is a possible cost from delay, not an indication of costs additional to freight.',
+  tip:'Demurrage wording is never such a cost under G25(c).'},
+ {id:'c18',title:'FIOS',brief:'Same credit. Different freight box.',
+  lc:[C20,C46,C47],
+  doc:CP({freight:'Freight payable as per CHARTER PARTY dated 18 August 2026. FREIGHT PREPAID. FIOS'}),
+  pres:'All other data agrees with the credit.',
+  ans:'D',g:'g-costs',refs:['ISBP G25(b)'],
+  why:'FI, FO, FIO and FIOS show that loading or discharging costs are outside the freight. They indicate costs additional to freight, which 47A prohibits.',
+  tip:'Without the 47A prohibition, FIOS would be acceptable.'},
+ {id:'c19',title:'The charter party copy says 25,000 MT',brief:'The copy of the charter party shows a different cargo size and "one safe port India". The issuing bank refuses for conflict.',
+  lc:[C20,C45,C46],
+  doc:CP({}),
+  pres:'Charter party copy: "25,000 MT +/- 10% at owner\'s option, one safe port India". The credit does not exclude UCP 600 Art. 22(b).',
+  ans:'C',g:null,refs:['ISBP G27','UCP Art. 22(b)'],
+  why:'Banks do not examine charter party contracts, even when the credit requires them. Only if the credit excluded Art. 22(b) and said which data to examine would a difference count. The refusal is not valid.',
+  tip:'The bank checks that the copy is presented, not what it says.'},
+ {id:'c20',title:'Released only with B/L 015',brief:'A typed clause links this bill to another one.',
+  lc:[C20,F(':43P:','Partial shipments','ALLOWED'),C46],
+  doc:CP({qty:'12,000.000 MT',clause:'CARGO UNDER THIS B/L AND B/L NO. GC/FJR/26/015 TO BE RELEASED ONLY AGAINST SURRENDER OF BOTH BILLS.'}),
+  pres:'B/L 015 was sold to another buyer and is not presented.',
+  ans:'D',g:'g-release',refs:['ISBP G26'],
+  why:'The clause makes release depend on surrender of another charter party bill of lading. That is acceptable only if every bill it names is in the same presentation under the same credit.',
+  tip:'A "commingled" statement is not a release clause.'}
+]}
+];
+const CASES=SETS.flatMap(s=>s.cases.map(c=>Object.assign(c,{set:s.id})));
+
+/* ---------------- DATA: flashcards ---------------- */
+const CARDS=[
+ {id:'f1',p:'G1 · Art. 22',t:'When Article 22 applies',q:'Which checklist do you use?',a:['Credit requires or allows a CP B/L, and one is presented.','Credit silent + CP reference = discrepant under Art. 20(a)(vi).','Art. 22 applies however named.']},
+ {id:'f2',p:'G2–G3',t:'Indication of a charter party',q:'What triggers it, and what does not?',a:['"Freight payable as per charter party", with or without a date.','A box "charter party dated", or incorporation of CP terms.','Form or code names alone ("Congenbill", "Tanker B/L"): not an indication.']},
+ {id:'f3',p:'G4 · Art. 22(a)(i)',t:'Signing',q:'Whose signatures are allowed?',a:['Master, owner, charterer, or a named agent for one of them.','Agent for the master: master\'s name not needed.','Agent for the owner or charterer: name the owner or charterer.','"As carrier" is not an Art. 22 capacity.']},
+ {id:'f4',p:'G5(a)–(d)',t:'Date of shipment',q:'Issue date or on board date?',a:['Shipped form: issue date, unless a separate on board date.','On board date box counts as a notation.','Received form: dated on board notation needed.']},
+ {id:'f5',p:'G5(e)–(h)',t:'Port of loading',q:'Can a range appear?',a:['No: always an actual port within the range.','Country not needed.','Several ports: a dated notation for each.']},
+ {id:'f6',p:'G7–G9 · Art. 22(a)(iii)',t:'Port of discharge',q:'The key Art. 22 difference',a:['Actual port, or the same range as the credit.','Never wider than the credit.','No range if the credit names one port.']},
+ {id:'f7',p:'G10–G12',t:'Originals, consignee, endorsement',q:'Who endorses?',a:['Full set of stated originals.','"To order" / "to order of shipper": endorsed by or for the shipper.','"To order of" a bank: no shipper endorsement needed.']},
+ {id:'f8',p:'G13–G16',t:'Notify and partials',q:'Party details and vessels',a:['Name only for bank or applicant; details must not conflict.','Extra notify parties allowed.','More than one vessel = partial shipment.','Prohibited: latest date. Allowed: earliest date.']},
+ {id:'f9',p:'G18–G21',t:'Clean, goods and commingling',q:'Bulk cargo realities',a:['Clean = no defect expressly declared.','"Quantity, quality unknown" is not a defect.','General description, no conflict.','"Commingled" / "without segregation" is acceptable.']},
+ {id:'f10',p:'G22–G23',t:'Corrections',q:'Who may authenticate?',a:['Master, owner, charterer, or any of their named agents.','Not necessarily the agent that signed.','Copies need no authentication.']},
+ {id:'f11',p:'G24–G26',t:'Freight, costs and release',q:'What breaks the cost prohibition?',a:['"As per charter party" + "freight prepaid" marking.','FI / FO / FIO / FIOS = costs additional to freight.','Demurrage "if any" is not.','Linked release clause: all bills in the same presentation.']},
+ {id:'f12',p:'G27 · Art. 22(b)',t:'Charter party contracts',q:'Does the bank read the contract?',a:['No, even if presentation is required.','Only if Art. 22(b) is excluded AND the credit says what to examine.','Excluding 22(b) alone gives nothing to examine.']}
+];
+
+/* ---------------- DATA: true / false ---------------- */
+const TF=[
+ {id:'t1',s:'Under a credit calling only for an ocean bill of lading, "freight payable as per charter party" makes the document discrepant.',a:true,r:'ISBP G1–G2, UCP Art. 20(a)(vi)',x:'It indicates the document is subject to a charter party.'},
+ {id:'t2',s:'A bill of lading headed "Congenbill" is a charter party bill of lading for that reason alone.',a:false,r:'ISBP G3',x:'A code or form name alone is not an indication of a charter party.'},
+ {id:'t3',s:'A charter party bill of lading must be titled "charter party bill of lading".',a:false,r:'ISBP G1, UCP Art. 22',x:'Article 22 applies however named.'},
+ {id:'t4',s:'An agent signing for the owner must state the owner\'s name.',a:true,r:'ISBP G4(c)(ii)',x:'For the owner or charterer, the principal must be named.'},
+ {id:'t5',s:'An agent signing for the master must state the master\'s name.',a:false,r:'ISBP G4(c)(i)',x:'The master\'s name is not needed.'},
+ {id:'t6',s:'A charter party bill of lading signed "as carrier" meets Article 22(a)(i).',a:false,r:'ISBP G4(b)',x:'Carrier is not one of the Article 22 capacities.'},
+ {id:'t7',s:'If 44F gives a range of ports, a charter party bill of lading may show that same range.',a:true,r:'ISBP G9, UCP Art. 22(a)(iii)',x:'Unlike Art. 20, where an actual port is required.'},
+ {id:'t8',s:'If 44E gives a range, a charter party bill of lading may show that range as the port of loading.',a:false,r:'ISBP G5(g)',x:'The port of loading must always be an actual port.'},
+ {id:'t9',s:'"Commingled with other cargo, without segregation" is acceptable on a charter party bill of lading.',a:true,r:'ISBP G21',x:'It shows the goods are part of a larger bulk.'},
+ {id:'t10',s:'Two tankers leaving the same port on the same day for the same port of discharge are not a partial shipment.',a:false,r:'ISBP G16',x:'More than one vessel is a partial shipment.'},
+ {id:'t11',s:'A correction may be authenticated by a named agent of the charterer even if a different agent signed the bill.',a:true,r:'ISBP G22',x:'Any named agent of the master, owner or charterer.'},
+ {id:'t12',s:'"Demurrage, if any, as per charter party" is a cost additional to freight.',a:false,r:'ISBP G25(c)',x:'A possible cost from delay is not such a cost.'},
+ {id:'t13',s:'Where the credit is silent on costs, "freight prepaid. FIO" is acceptable.',a:true,r:'ISBP G25(a)',x:'The prohibition applies only if the credit states it.'},
+ {id:'t14',s:'Banks examine a charter party contract when the credit requires it to be presented.',a:false,r:'UCP Art. 22(b), ISBP G27',x:'They do not, unless 22(b) is excluded and the credit says what to examine.'},
+ {id:'t15',s:'Excluding UCP Art. 22(b), without more, makes the bank examine the whole charter party.',a:false,r:'ISBP G27',x:'The credit must also state which data to examine and to what extent.'}
+];
+
+/* ---------------- STATE ---------------- */
+const KEY='isbp821_g07_charter_party_bl_v1';
+const GOAL=10;
+const blank=()=>({v:1,xp:0,cases:{},draft:{},cards:{},tf:{},tfStreak:0,tfBest:0,days:{},bonus:{},view:'sim',set:'s1',idx:0,flipped:{},cf:'all'});
+let S=blank();
+try{const raw=localStorage.getItem(KEY);if(raw){const p=JSON.parse(raw);if(p&&p.v===1)S=Object.assign(blank(),p);}}catch(e){}
+if(window.claude?.hot?.data?.v===1)S=Object.assign(blank(),window.claude.hot.data);
+window.claude?.hot?.snapshot?.(()=>S);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const dkey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>dkey(new Date());
+function streak(){let d=new Date();if(!S.days[dkey(d)])d.setDate(d.getDate()-1);let n=0;while(S.days[dkey(d)]){n++;d.setDate(d.getDate()-1)}return n}
+function activity(){const t=today();const before=S.days[t]||0;S.days[t]=before+1;if(before+1===GOAL)toast('Daily goal reached. Streak: '+streak()+' day'+(streak()===1?'':'s'))}
+const RANKS=[[0,'Trainee'],[150,'Junior checker'],[400,'Document checker'],[700,'Senior checker'],[1000,'CDCS ready']];
+const rank=x=>RANKS.filter(r=>x>=r[0]).pop()[1];
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2400)}
+
+/* ---------------- HEADER ---------------- */
+function header(){
+ $('sXp').textContent=S.xp+' XP';$('sRank').textContent=rank(S.xp);
+ const st=streak();$('sStreak').textContent=st+(st===1?' day':' days');
+ let w='';for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=dkey(d);w+=`<i class="${S.days[k]?'on':''} ${i===0?'today':''}" title="${k}"></i>`}
+ $('sWeek').innerHTML=w;
+ const g=Math.min(S.days[today()]||0,GOAL);$('sGoal').textContent=g+' / '+GOAL;$('sGoalBar').style.width=(g/GOAL*100)+'%';
+ const done=Object.keys(S.cases).length,cards=Object.values(S.cards).filter(Boolean).length,tf=Object.keys(S.tf).length;
+ const right=CASES.filter(c=>S.cases[c.id]?.correct).length+cards+TF.filter(q=>S.tf[q.id]===q.a).length;
+ $('sMastery').textContent=Math.round(right/(CASES.length+CARDS.length+TF.length)*100)+'%';
+ $('nSim').textContent=done+'/'+CASES.length;$('nCards').textContent=cards+'/'+CARDS.length;$('nTf').textContent=tf+'/'+TF.length;
+}
+
+/* ---------------- VIEWS ---------------- */
+function show(v){S.view=v;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));
+ ['sim','cards','tf','rep'].forEach(k=>$('v-'+k).hidden=k!==v);
+ if(v==='cards')renderCards();if(v==='tf')renderTF();if(v==='rep')renderRep();save()}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.v)));
+
+/* ---------------- SIMULATOR ---------------- */
+const curSet=()=>SETS.find(s=>s.id===S.set)||SETS[0];
+const curCase=()=>curSet().cases[S.idx]||curSet().cases[0];
+function renderSets(){$('sets').innerHTML=SETS.map(s=>{const d=s.cases.filter(c=>S.cases[c.id]).length,r=s.cases.filter(c=>S.cases[c.id]?.correct).length;
+ return `<button class="setb" data-s="${s.id}" aria-pressed="${s.id===S.set}"><b>${s.name}: ${s.topic}</b><span>${s.paras} · ${r}/${s.cases.length} correct${S.bonus[s.id]?' · clean set':''}</span><div class="bar"><i style="width:${d/s.cases.length*100}%"></i></div></button>`}).join('');
+ document.querySelectorAll('.setb').forEach(b=>b.addEventListener('click',()=>{S.set=b.dataset.s;S.idx=0;renderSim();save()}))}
+function renderSim(){
+ renderSets();const s=curSet(),c=curCase();
+ $('cTitle').textContent=`Case ${S.idx+1} of ${s.cases.length}: ${c.title}`;
+ $('dots').innerHTML=s.cases.map((x,i)=>{const r=S.cases[x.id];return `<button class="${i===S.idx?'cur':''} ${r?(r.correct?'ok':'no'):''}" data-i="${i}" aria-label="Case ${i+1}${r?(r.correct?', correct':', missed'):''}">${i+1}</button>`}).join('');
+ document.querySelectorAll('#dots button').forEach(b=>b.addEventListener('click',()=>{S.idx=+b.dataset.i;renderSim();save()}));
+ $('cBrief').textContent=c.brief;
+ const lb=s.labels||['Compliant: honour','Discrepant: refuse'];$('bC').textContent=lb[0];$('bD').textContent=lb[1];
+ $('gLab').textContent=s.glabel||'Ground for refusal (UCP 600 Article 16 notice)';
+ $('gSel').innerHTML='<option value="">Select from '+s.grounds.length+' options…</option>'+s.grounds.map(id=>`<option value="${id}">${GLABEL[id]}</option>`).join('');
+ $('cLc').innerHTML=c.lc.map(f=>`<div class="fld"><span class="t">${f.t}</span><span><span class="n">${f.n}</span><span class="v">${f.v}</span></span></div>`).join('');
+ $('cDoc').innerHTML=c.doc;$('cPres').textContent=c.pres;
+ const dr=S.draft[c.id]||{};
+ $('bC').setAttribute('aria-pressed',dr.choice==='C');$('bD').setAttribute('aria-pressed',dr.choice==='D');
+ $('gWrap').hidden=dr.choice!=='D';$('gSel').value=dr.g||'';
+ updSubmit();
+ const r=S.cases[c.id];$('hint').textContent=r?'Already scored. You can try again for practice; XP is not added twice.':'First attempt earns XP: 20 for the right decision, 10 more for the right ground.';
+ $('fb').innerHTML=dr.shown?feedback(c,dr):'';
+ bindNext();
+}
+function updSubmit(){const c=curCase(),dr=S.draft[c.id]||{};$('bSubmit').disabled=!(dr.choice==='C'||(dr.choice==='D'&&dr.g))}
+function setChoice(v){const c=curCase();S.draft[c.id]=Object.assign({},S.draft[c.id],{choice:v,shown:false});if(v==='C')S.draft[c.id].g='';renderSim();save()}
+$('bC').addEventListener('click',()=>setChoice('C'));$('bD').addEventListener('click',()=>setChoice('D'));
+$('gSel').addEventListener('change',e=>{const c=curCase();S.draft[c.id]=Object.assign({},S.draft[c.id],{g:e.target.value,shown:false});$('fb').innerHTML='';updSubmit();save()});
+$('bSubmit').addEventListener('click',()=>{
+ const c=curCase(),dr=S.draft[c.id];if(!dr)return;
+ const decOk=dr.choice===c.ans,gOk=c.ans==='D'?dr.g===c.g:true,correct=decOk&&gOk;
+ dr.shown=true;
+ if(!S.cases[c.id]){
+  const pts=(decOk?20:0)+(decOk&&c.ans==='D'&&gOk?10:0);
+  S.cases[c.id]={choice:dr.choice,g:dr.g||null,decOk,correct,pts,at:Date.now()};S.xp+=pts;activity();
+  const s=curSet();if(!S.bonus[s.id]&&s.cases.every(x=>S.cases[x.id]?.correct)){S.bonus[s.id]=true;S.xp+=50;toast(s.name+' cleared without a miss: +50 XP bonus')}
+  else toast(pts?'+'+pts+' XP':'No XP this time. Read the explanation below.');
+ }
+ header();renderSim();save();$('fb').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
+});
+function feedback(c,dr){
+ const decOk=dr.choice===c.ans,gOk=c.ans==='D'?dr.g===c.g:true,ok=decOk&&gOk;
+ let head,line='';const hd=curSet().handling;
+ if(hd){
+  if(ok)head=c.ans==='C'?'Correct: the bank handled it properly':'Correct: you spotted what is wrong';
+  else if(!decOk&&c.ans==='C'){head='Not quite: this treatment is correct';line=`<p>You challenged it on: <i>${GLABEL[dr.g]||'—'}</i>.</p>`}
+  else if(!decOk){head='Missed error';line=`<p>What is wrong: <b>${GLABEL[c.g]}</b></p>`}
+  else{head='Right call, wrong reason';line=`<p>You chose: <i>${GLABEL[dr.g]}</i>. What is actually wrong: <b>${GLABEL[c.g]}</b>.</p>`}
+ } else {
+ if(ok)head=c.ans==='C'?'Correct: the presentation complies':'Correct: discrepant, and the right ground';
+ else if(!decOk&&c.ans==='C'){head='False refusal: this presentation complies';line=`<p>You refused on: <i>${GLABEL[dr.g]||'—'}</i>. Refusing a compliant presentation exposes the bank to a wrongful dishonour.</p>`}
+ else if(!decOk){head='Missed discrepancy';line=`<p>The ground you should have raised: <b>${GLABEL[c.g]}</b></p>`}
+ else{head='Right decision, wrong ground';line=`<p>You chose: <i>${GLABEL[dr.g]}</i>. The ground that applies: <b>${GLABEL[c.g]}</b>. An Article 16 notice must state each discrepancy correctly.</p>`}
+ }
+ const last=S.idx===curSet().cases.length-1,si=SETS.indexOf(curSet());
+ const nextLbl=last?(si<SETS.length-1?'Go to '+SETS[si+1].name+' →':'See my progress →'):'Next case →';
+ return `<div class="fb ${ok?'ok':'no'}"><h3>${head}</h3>${line}<p>${c.why}</p><div>${c.refs.map(r=>`<span class="ref">${r}</span>`).join('')}</div><div class="tip"><b>Exam tip.</b> ${c.tip}</div><div class="go"><button class="btn" id="bNext">${nextLbl}</button><button class="btn ghost" id="bRetry">Try again</button></div></div>`;
+}
+function bindNext(){const n=$('bNext');if(!n)return;
+ n.addEventListener('click',()=>{const s=curSet(),si=SETS.indexOf(s);if(S.idx<s.cases.length-1)S.idx++;else if(si<SETS.length-1){S.set=SETS[si+1].id;S.idx=0}else{show('rep');return}renderSim();save();scrollTo({top:0,behavior:'smooth'})});
+ $('bRetry').addEventListener('click',()=>{const c=curCase();S.draft[c.id]={};renderSim();save()})}
+
+/* ---------------- FLASHCARDS ---------------- */
+function renderCards(){
+ document.querySelectorAll('#cf button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===S.cf));
+ const list=CARDS.filter(c=>S.cf==='all'||(S.cf==='done')===!!S.cards[c.id]);
+ $('cards').innerHTML=list.length?list.map(c=>{const back=S.flipped[c.id],l=!!S.cards[c.id];
+  return `<div class="card ${l?'learned':''}"><button class="face ${back?'back':'front'}" data-c="${c.id}" aria-label="${back?'Show question':'Show answer'} for ${c.t}">${back?`<small>${c.p} · key points</small><ul>${c.a.map(x=>`<li>${x}</li>`).join('')}</ul>`:`<small>${c.p}</small><h3>${c.t}</h3><p>${c.q}</p>`}</button>
+  <div class="foot"><label class="chk"><input type="checkbox" data-l="${c.id}" ${l?'checked':''}> I learned this</label><span class="hint">${back?'Tap card to turn back':'Tap card for answer'}</span></div></div>`}).join(''):`<p class="hint">${S.cf==='done'?'No cards marked as learned yet.':'Every card is learned. Well done.'}</p>`;
+ document.querySelectorAll('.face').forEach(b=>b.addEventListener('click',()=>{S.flipped[b.dataset.c]=!S.flipped[b.dataset.c];renderCards();save()}));
+ document.querySelectorAll('[data-l]').forEach(i=>i.addEventListener('change',()=>{const id=i.dataset.l;
+  if(i.checked){S.cards[id]=true;S.cardXp=S.cardXp||{};if(!S.cardXp[id]){S.cardXp[id]=1;S.xp+=10;activity();toast('+10 XP · card learned')}}else delete S.cards[id];
+  header();renderCards();save()}));
+}
+document.querySelectorAll('#cf button').forEach(b=>b.addEventListener('click',()=>{S.cf=b.dataset.f;renderCards();save()}));
+
+/* ---------------- TRUE / FALSE ---------------- */
+function renderTF(){
+ $('tfStreak').textContent=S.tfStreak;$('tfBest').textContent=S.tfBest;
+ $('tfList').innerHTML=TF.map((q,i)=>{const u=S.tf[q.id],done=u!==undefined,ok=u===q.a;
+  const cls=v=>!done?'':(v===q.a?'right':(v===u?'wrong':''));
+  return `<div class="tfq ${done?(ok?'ok':'no'):''}"><span class="num">${i+1}</span><div class="st">${q.s}</div>
+  <div class="tfb"><button data-q="${q.id}" data-a="1" class="${cls(true)}" ${done?'disabled':''}>True</button><button data-q="${q.id}" data-a="0" class="${cls(false)}" ${done?'disabled':''}>False</button></div>
+  ${done?`<div class="tfx"><b>${ok?'Correct.':'Not quite.'}</b> The statement is ${q.a?'TRUE':'FALSE'}. ${q.x} <span class="ref">${q.r}</span></div>`:''}</div>`}).join('')+
+  `<div class="go"><button class="btn ghost" id="bTfReset">Clear my answers and drill again</button><span class="hint">XP is only given the first time each statement is answered correctly.</span></div>`;
+ document.querySelectorAll('.tfb button').forEach(b=>b.addEventListener('click',()=>{
+  const q=TF.find(x=>x.id===b.dataset.q),v=b.dataset.a==='1';if(S.tf[q.id]!==undefined)return;
+  S.tf[q.id]=v;S.tfXp=S.tfXp||{};activity();
+  if(v===q.a){S.tfStreak++;S.tfBest=Math.max(S.tfBest,S.tfStreak);if(!S.tfXp[q.id]){S.tfXp[q.id]=1;S.xp+=15;toast('Correct · +15 XP · streak '+S.tfStreak)}else toast('Correct · streak '+S.tfStreak)}
+  else{S.tfStreak=0;toast('Not quite: read the explanation')}
+  header();renderTF();save()}));
+ $('bTfReset').addEventListener('click',()=>{S.tf={};S.tfStreak=0;header();renderTF();save()});
+}
+
+/* ---------------- REPORT ---------------- */
+function renderRep(){
+ const scored=CASES.filter(c=>S.cases[c.id]),right=scored.filter(c=>S.cases[c.id].correct).length;
+ const falseRef=scored.filter(c=>c.ans==='C'&&S.cases[c.id].choice==='D'&&!SETS.find(x=>x.id===c.set).handling).length;
+ const tfA=TF.filter(q=>S.tf[q.id]!==undefined),tfR=tfA.filter(q=>S.tf[q.id]===q.a).length;
+ const cards=Object.values(S.cards).filter(Boolean).length;
+ $('repTiles').innerHTML=`<div class="tile"><b>${scored.length?Math.round(right/scored.length*100):0}%</b><span>Case accuracy (first attempts, ${scored.length} of ${CASES.length} done)</span></div><div class="tile"><b>${falseRef}</b><span>False refusals of compliant presentations</span></div><div class="tile"><b>${streak()}</b><span>Day learning streak · ${S.xp} XP · ${rank(S.xp)}</span></div>`;
+ const rows=SETS.map(s=>{const n=s.cases.filter(c=>S.cases[c.id]?.correct).length;return [s.name+': '+s.topic,n,s.cases.length]});
+ rows.push(['Flashcards learned',cards,CARDS.length],['True or false correct',tfR,TF.length]);
+ $('repRows').innerHTML=rows.map(r=>`<div class="prow"><span>${r[0]}</span><div class="bar"><i style="width:${r[1]/r[2]*100}%"></i></div><em>${r[1]} / ${r[2]}</em></div>`).join('');
+ const miss=CASES.filter(c=>S.cases[c.id]&&!S.cases[c.id].correct).map(c=>{const s=SETS.find(x=>x.id===c.set);return `<div class="miss"><span><b>${s.name}, ${c.title}</b><br><span class="hint">${c.refs.join(' · ')}</span></span><button class="btn ghost" data-go="${c.id}">Review case</button></div>`});
+ const tfm=TF.filter(q=>S.tf[q.id]!==undefined&&S.tf[q.id]!==q.a).map(q=>`<div class="miss"><span>${q.s}<br><span class="hint">Answer: ${q.a?'True':'False'} · ${q.r}</span></span></div>`);
+ $('repMiss').innerHTML=(miss.concat(tfm).join(''))||'<p class="hint">No misses recorded yet. Cases and statements you get wrong will appear here for revision.</p>';
+ document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{const c=CASES.find(x=>x.id===b.dataset.go);S.set=c.set;S.idx=curSet().cases.indexOf(c);S.draft[c.id]={};show('sim');renderSim();scrollTo({top:0})}));
+}
+$('bCopy').addEventListener('click',async()=>{
+ const scored=CASES.filter(c=>S.cases[c.id]),right=scored.filter(c=>S.cases[c.id].correct).length;
+ const txt=`ISBP 821 Mini Guide 07 – Charter Party Bill of Lading\nXP: ${S.xp} (${rank(S.xp)}) · Streak: ${streak()} days\nCases: ${right}/${CASES.length} correct (${scored.length} attempted)\nFlashcards learned: ${Object.values(S.cards).filter(Boolean).length}/${CARDS.length}\nTrue/false correct: ${TF.filter(q=>S.tf[q.id]===q.a).length}/${TF.length}`;
+ try{await navigator.clipboard.writeText(txt);toast('Summary copied')}catch(e){toast('Copy was blocked by the browser')}
+});
+$('bReset').addEventListener('click',()=>{$('resetAsk').hidden=false});
+$('bResetNo').addEventListener('click',()=>{$('resetAsk').hidden=true});
+$('bResetYes').addEventListener('click',()=>{S=blank();save();$('resetAsk').hidden=true;header();renderSim();show('rep');toast('Progress cleared')});
+
+/* ---------------- BOOT ---------------- */
+header();renderSim();show(S.view||'sim');
+}
+</script>
+</body>
+</html>
