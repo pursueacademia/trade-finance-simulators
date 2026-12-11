@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ISBP 821 Guide 09 · Road, Rail and Inland Waterway Simulator</title>
+<meta name="claude:search" content="A gamified practice page for ISBP 821 road, rail and inland waterway transport documents (Mini Study Guide 09, paragraphs J1–J16 and UCP 600 Article 24). Learners examine fictional road and rail consignment notes against MT700 extracts, decide compliant or discrepant and pick the ground from a short list, flip flashcards on signatures and railway stamps, receipt dates, originals and duplicates, consignee, transhipment and costs, and answer a true/false drill. It tracks XP, a daily learning streak and progress, in navy and gold.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Lato:wght@400;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: a calm, exam-serious practice desk
+   IDEA a bank's document examination desk: MT700 on the left, the presented document on the right, a decision slip below
+   PICTURE the live case itself (credit terminal + paper document), large at the top of each view
+   COLOUR Pursue Academia guide covers: navy #1c3157 dominant, gold #c9962f accent, white paper; green/red only for verdicts
+   TYPE Lora (guide titles) + Lato (guide body) + JetBrains Mono for SWIFT fields
+   LAYOUT laptop: header band, tabs, two-column desk with decision slip under it; phone: stacked credit, document, decision */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1626);--ink:light-dark(#16233d,#e6ebf3);--soft:light-dark(#55627a,#a8b3c6);
+--navy:#1c3157;--navy2:light-dark(#243c69,#1a2a48);--gold:#c9962f;--goldInk:light-dark(#8a6418,#e0b45a);
+--line:light-dark(#d9dee7,#2a3854);--tint:light-dark(#f2f4f8,#152038);--paper:light-dark(#ffffff,#f4f1e8);--paperInk:#1b2436;
+--ok:light-dark(#1f7a4d,#4fc08a);--okBg:light-dark(#e7f5ee,#0f2e22);--bad:light-dark(#b3261e,#ff7b72);--badBg:light-dark(#fbeceb,#3a1513)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Lato,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lora,Georgia,serif;line-height:1.1;letter-spacing:-.01em;margin:0}
+button,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+header{background:var(--navy);color:#fff}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;padding-block:22px 18px}
+.kick{color:var(--gold);font-weight:700;font-size:14px}
+header h1{font-size:clamp(26px,3.4vw,38px);margin-top:4px}
+.sub{color:#c8d1e2;font-size:15px;margin-top:6px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:8px 12px;min-width:118px}
+.stat b{display:block;font-size:22px;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:#c8d1e2}
+.week{display:flex;gap:4px;margin-top:6px}
+.week i{width:14px;height:14px;border-radius:4px;background:rgba(255,255,255,.15);display:block}
+.week i.on{background:var(--gold)}
+.week i.today{outline:2px solid #fff;outline-offset:1px}
+.goal{height:6px;border-radius:3px;background:rgba(255,255,255,.15);margin-top:8px;overflow:hidden}
+.goal i{display:block;height:100%;background:var(--gold);width:0;transition:width .4s}
+a.promo{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;background:rgba(201,150,47,.14);border:1px solid rgba(201,150,47,.55);border-radius:12px;padding:10px 14px;margin-bottom:14px;color:#fff;text-decoration:none;font-size:15px}
+a.promo b{color:var(--gold)}
+a.promo span.cta{background:var(--gold);color:#16233d;font-weight:900;border-radius:999px;padding:6px 14px;white-space:nowrap}
+a.promo:hover span.cta{background:#e0b45a}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:14px}
+nav button{background:transparent;color:#dfe5f0;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:9px 16px;min-height:44px;font-weight:700;font-size:15px}
+nav button[aria-selected=true]{background:#fff;color:var(--navy);border-color:#fff}
+nav small{font-weight:400;opacity:.8;margin-left:6px}
+main{padding-block:24px 48px}
+.view[hidden]{display:none}
+.sets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.setb{text-align:left;background:var(--tint);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--ink);min-height:44px}
+.setb[aria-pressed=true]{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy);background:light-dark(#fff,#1c2a48)}
+.setb b{display:block;font-size:15px}
+.setb span{font-size:13px;color:var(--soft)}
+.bar{height:5px;border-radius:3px;background:var(--line);margin-top:7px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold)}
+.casehead{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+.casehead h2{font-size:clamp(22px,2.4vw,28px)}
+.dots{display:flex;gap:6px}
+.dots button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;font-size:14px}
+.dots button.cur{border:2px solid var(--navy);color:var(--navy)}
+:root[data-theme=dark] .dots button.cur{border-color:var(--gold);color:var(--gold)}
+.dots button.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.dots button.no{background:var(--bad);color:#fff;border-color:var(--bad)}
+.brief{color:var(--soft);margin:0 0 14px;max-width:75ch}
+.desk{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;align-items:stretch}
+.swift{background:#0f1b33;color:#dfe6f2;border-radius:14px;padding:16px;font:14px/1.5 'JetBrains Mono',monospace}
+.swift h3{font:700 13px Lato,sans-serif;color:var(--gold);margin-bottom:10px}
+.fld{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px solid rgba(255,255,255,.08)}
+.fld .t{color:var(--gold)}
+.fld .n{display:block;color:#93a3bf;font-size:12px;font-family:Lato,sans-serif}
+.fld .v{white-space:pre-wrap;overflow-wrap:anywhere}
+.paper{background:var(--paper);color:var(--paperInk);border:1px solid #cfd5df;border-radius:6px;padding:20px 22px;box-shadow:0 10px 24px -12px rgba(20,30,60,.35);position:relative}
+.paper .dt{font:700 13px Lato,sans-serif;color:#6b7487;margin-bottom:8px}
+.paper h4{font:700 18px Lora,serif;margin:0 0 4px;color:#1c3157}
+.paper .lh{font-weight:900;color:#1c3157;border-bottom:2px solid #1c3157;padding-bottom:6px;margin-bottom:10px}
+.paper p{margin:6px 0}
+.paper table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+.paper td,.paper th{border:1px solid #d5dae3;padding:5px 7px;text-align:left;vertical-align:top}
+.paper td.r{text-align:right;white-space:nowrap}
+.paper .mono{font-family:'JetBrains Mono',monospace;font-size:13px}
+.paper .sig{margin-top:12px;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between}
+.paper .scrawl{font:italic 600 20px Lora,serif;color:#24407a}
+.paper .stamp{display:inline-block;border:2px solid #9b2c2c;color:#9b2c2c;border-radius:8px;padding:3px 8px;font:700 12px Lato,sans-serif;transform:rotate(-4deg)}
+.paper .box{border:1px dashed #9aa4b5;border-radius:4px;padding:8px;min-height:44px;font-size:13px;color:#6b7487}
+.paper s{color:#9b2c2c}
+.paper .hand{font:italic 600 15px Lora,serif;color:#24407a}
+.pres{margin-top:10px;font-size:14px;background:var(--tint);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.slip{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--tint)}
+.slip h3{font-size:19px;margin-bottom:10px}
+.choice{display:flex;gap:10px;flex-wrap:wrap}
+.choice button{flex:1 1 200px;min-height:48px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:900;font-size:16px}
+.choice button[aria-pressed=true].c{border-color:var(--ok);background:var(--okBg);color:var(--ok)}
+.choice button[aria-pressed=true].d{border-color:var(--bad);background:var(--badBg);color:var(--bad)}
+label.lab{display:block;font-weight:700;margin:14px 0 6px}
+select{width:100%;font-size:16px;min-height:46px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.go{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{min-height:46px;padding:10px 20px;border-radius:10px;border:0;background:var(--navy);color:#fff;font-weight:900}
+:root[data-theme=dark] .btn{background:var(--gold);color:#16233d}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.hint{font-size:14px;color:var(--soft)}
+.fb{margin-top:16px;border-radius:14px;padding:16px 18px;border:1px solid}
+.fb.ok{background:var(--okBg);border-color:var(--ok)}
+.fb.no{background:var(--badBg);border-color:var(--bad)}
+.fb h3{font-size:20px;margin-bottom:6px}
+.fb.ok h3{color:var(--ok)}.fb.no h3{color:var(--bad)}
+.fb p{margin:6px 0}
+.ref{display:inline-block;font-size:13px;font-weight:700;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:2px 10px;margin:4px 6px 0 0}
+.tip{margin-top:8px;padding:8px 12px;border-left:3px solid var(--gold);background:var(--bg);border-radius:0 8px 8px 0;font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+.card .face{padding:16px;flex:1;min-height:190px;cursor:pointer;border:0;background:transparent;text-align:left;color:var(--ink);display:block;width:100%}
+.card .front{background:var(--navy);color:#fff}
+.card .face small{display:block;font-weight:700;font-size:13px;color:var(--gold)}
+.card .front h3{font-size:21px;margin:6px 0 8px;color:#fff}
+.card .front p{margin:0;color:#d4dbe8;font-size:15px}
+.card .back ul{margin:6px 0 0;padding-left:18px;font-size:15px}
+.card .back li{margin:3px 0}
+.card .foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;border-top:1px solid var(--line);font-size:14px}
+.card.learned{border-color:var(--ok)}
+.chk{display:flex;align-items:center;gap:8px;font-weight:700;min-height:44px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--ok)}
+.flip{background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;color:var(--ink);min-height:36px}
+.cfilter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.cfilter button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 14px;min-height:40px;font-weight:700}
+.cfilter button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tfhead{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:14px}
+.tfq{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px}
+.tfq .num{font:700 20px Lora,serif;color:var(--goldInk);grid-row:span 3}
+.tfq .st{font-size:17px;font-weight:700}
+.tfb{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.tfb button{min-width:110px;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:900}
+.tfb button.right{border-color:var(--ok);background:var(--okBg);color:var(--ok)}
+.tfb button.wrong{border-color:var(--bad);background:var(--badBg);color:var(--bad)}
+.tfx{font-size:15px;margin-top:8px}
+.tfq.ok{border-color:var(--ok)}.tfq.no{border-color:var(--bad)}
+.rep{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.tile{border:1px solid var(--line);border-radius:14px;padding:16px}
+.tile b{display:block;font:700 clamp(28px,3.4vw,40px) Lora,serif;color:var(--navy);font-variant-numeric:tabular-nums}
+:root[data-theme=dark] .tile b{color:var(--gold)}
+.tile span{color:var(--soft);font-size:15px}
+.rows{display:grid;gap:10px;margin-bottom:22px}
+.prow{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) auto;gap:12px;align-items:center}
+.prow .bar{height:10px;margin:0}
+.prow em{font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+.miss{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.reset{margin-top:26px;border-top:1px solid var(--line);padding-top:18px}
+.confirm[hidden]{display:none}
+.confirm{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;margin-left:8px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(calc(100% + 40px));visibility:hidden;background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;transition:transform .3s;z-index:9;box-shadow:0 8px 20px rgba(0,0,0,.25);max-width:92vw}
+.toast.show{transform:translateX(-50%) translateY(0);visibility:visible}
+footer{border-top:1px solid var(--line);padding-block:18px 28px;font-size:14px;color:var(--soft)}
+@media(max-width:900px){.sets{grid-template-columns:repeat(2,minmax(0,1fr))}.desk{grid-template-columns:minmax(0,1fr)}.top{grid-template-columns:minmax(0,1fr)}.stats{justify-content:flex-start}}
+@media(max-width:600px){.stat{min-width:0;flex:1 1 40%}.rep{grid-template-columns:minmax(0,1fr)}.prow{grid-template-columns:minmax(0,1fr) auto}.prow .bar{grid-column:1/-1;grid-row:2}.paper{padding:16px}.paper table{font-size:13px}.paper{overflow-x:auto}.paper td.r{white-space:normal}.paper td,.paper th{padding:4px 5px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="kick">ISBP 821 Mini Study Guide No. 09 · Pursue Academia</div>
+        <h1>Road, rail and inland waterway desk</h1>
+        <div class="sub">Article 24, signatures and stamps, receipt dates, originals, consignee and costs · J1–J16 · examine, decide, revise</div>
+      </div>
+      <div class="stats" aria-live="polite">
+        <div class="stat"><b id="sXp">0</b><span id="sRank">Trainee</span></div>
+        <div class="stat"><b id="sStreak">0 days</b><span>Learning streak</span><div class="week" id="sWeek"></div></div>
+        <div class="stat"><b id="sGoal">0 / 10</b><span>Today's goal</span><div class="goal"><i id="sGoalBar"></i></div></div>
+        <div class="stat"><b id="sMastery">0%</b><span>Guide mastery</span></div>
+      </div>
+    </div>
+    <a class="promo" href="https://nas.com/pursue/challenges/get-ready-for-cdcs-in-100-days/home" target="_blank" rel="noopener"><span>Get more practical guides and simulation exercises from <b>Get Ready for CDCS in 100 Days</b>, the Pursue Academia study roadmap.</span><span class="cta">Join the 100-day challenge →</span></a>
+    <nav role="tablist" aria-label="Sections">
+      <button role="tab" id="tab-sim" data-v="sim">Examination simulator<small id="nSim">0/20</small></button>
+      <button role="tab" id="tab-cards" data-v="cards">Flashcards<small id="nCards">0/12</small></button>
+      <button role="tab" id="tab-tf" data-v="tf">True or false<small id="nTf">0/15</small></button>
+      <button role="tab" id="tab-rep" data-v="rep">My progress</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="view" id="v-sim" aria-labelledby="tab-sim">
+    <div class="sets" id="sets"></div>
+    <div class="casehead"><h2 id="cTitle"></h2><div class="dots" id="dots"></div></div>
+    <p class="brief" id="cBrief"></p>
+    <div class="desk">
+      <div class="swift"><h3>MT700 extract · fictional credit</h3><div id="cLc"></div></div>
+      <div><div class="paper" id="cDoc"></div><div class="pres" id="cPres"></div></div>
+    </div>
+    <div class="slip" id="slip">
+      <h3>Your examination decision</h3>
+      <div class="choice">
+        <button class="c" id="bC" aria-pressed="false">Compliant: honour</button>
+        <button class="d" id="bD" aria-pressed="false">Discrepant: refuse</button>
+      </div>
+      <div id="gWrap" hidden>
+        <label class="lab" for="gSel" id="gLab">Ground for refusal (UCP 600 Article 16 notice)</label>
+        <select id="gSel"></select>
+      </div>
+      <div class="go">
+        <button class="btn" id="bSubmit" disabled>Submit decision</button>
+        <span class="hint" id="hint">First attempt earns XP: 20 for the right decision, 10 more for the right ground.</span>
+      </div>
+    </div>
+    <div id="fb"></div>
+  </section>
+
+  <section class="view" id="v-cards" aria-labelledby="tab-cards" hidden>
+    <div class="cfilter" id="cf">
+      <button data-f="all" aria-pressed="true">All cards</button>
+      <button data-f="todo" aria-pressed="false">Still to learn</button>
+      <button data-f="done" aria-pressed="false">Learned</button>
+      <span class="hint">Tap a card to turn it over. Tick "I learned this" once you can explain it without looking. +10 XP each.</span>
+    </div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section class="view" id="v-tf" aria-labelledby="tab-tf" hidden>
+    <div class="tfhead">
+      <h2>Lightning true or false</h2>
+      <div class="hint">Answer streak <b id="tfStreak">0</b> · best <b id="tfBest">0</b> · +15 XP per correct first answer</div>
+    </div>
+    <div id="tfList"></div>
+  </section>
+
+  <section class="view" id="v-rep" aria-labelledby="tab-rep" hidden>
+    <h2 style="margin-bottom:14px">My progress on Guide 09</h2>
+    <div class="rep" id="repTiles"></div>
+    <div class="rows" id="repRows"></div>
+    <h3 style="margin-bottom:10px">Review your misses</h3>
+    <div id="repMiss"></div>
+    <div class="go"><button class="btn ghost" id="bCopy">Copy progress summary</button></div>
+    <div class="reset">
+      <button class="btn ghost" id="bReset">Reset all progress</button>
+      <span class="confirm" id="resetAsk" hidden>Clear XP, answers, cards and streak on this device? <button class="btn" id="bResetYes">Yes, reset</button><button class="btn ghost" id="bResetNo">Cancel</button></span>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">All credits, parties and documents are fictional. Paragraph numbers follow ISBP 821 Section J (J1–J16) and UCP 600 Article 24 as used in Mini Guide 09; check exact wording and sub-paragraph letters in your copy of ICC Publication No. 821 and UCP 600. Prepared for Pursue Academia trainees; not an ICC publication. Progress is saved in this browser only. More guides and simulations: <a href="https://nas.com/pursue/challenges/get-ready-for-cdcs-in-100-days/home" target="_blank" rel="noopener">Get Ready for CDCS in 100 Days</a>.</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* ---------------- DATA: grounds (each set shows only its own 6) ---------------- */
+const GROUPS=[['All',[
+ ['g-agentfor','Agent does not show for which carrier it acts (J2–J3, Art. 24(a)(i))'],
+ ['g-signer','Signer not identified as carrier or named agent (Art. 24(a)(i))'],
+ ['g-carriername','Carrier not named on the document (J2–J3)'],
+ ['g-master','Not signed by a master or captain'],
+ ['g-title','Not titled "road transport document" as in the credit (J1)'],
+ ['g-nosig','No separate signature beside the carrier\'s stamp'],
+ ['g-late','Date of shipment is later than field 44C (Art. 24(a)(ii))'],
+ ['g-range','Actual place of shipment not shown within the area in the credit (Art. 24(a)(iii))'],
+ ['g-copy','Road document is not the original for consignor or shipper (J4, Art. 24(b)(i))'],
+ ['g-latepres','Presented more than 21 days after the date of shipment (Art. 14(c))'],
+ ['g-dup','Rail document marked "duplicate" instead of "original" (J4)'],
+ ['g-fullset','Number of originals not stated, so the full set is not shown (Art. 24(c))'],
+ ['g-consignee','Consignee is not the party the credit requires (J5)'],
+ ['g-notify','Notify party details conflict with the credit (J6–J7, Art. 14(j))'],
+ ['g-tranship','Transhipment shown although the credit prohibits it (Art. 24(d)–(e))'],
+ ['g-partial','Dispatch on more than one means of conveyance although partial shipments are prohibited (J8–J9)'],
+ ['g-toorder','"To order of" wording missing from the consignee box (J5)'],
+ ['g-endorse','Document not endorsed to the issuing bank'],
+ ['g-unclean','Clause expressly declares a defect in the goods or packaging (J10–J11, Art. 27)'],
+ ['g-costs','Costs additional to freight shown although the credit prohibits them (J15–J16)'],
+ ['g-correction','Correction not authenticated by the carrier or a named agent (J13–J14)'],
+ ['g-freight','Freight wording conflicts with "freight prepaid" (J15–J16)'],
+ ['g-goods','Goods description conflicts with the credit (J12)'],
+ ['g-storage','Storage charges clause shown (J15–J16)']]]];
+const GLABEL={};GROUPS.forEach(g=>g[1].forEach(o=>GLABEL[o[0]]=o[1]));
+
+const F=(t,n,v)=>({t,n,v});
+const C20=F(':20:','Credit number','GBL/DXB/26/0612');
+const C43P=F(':43P:','Partial shipments','NOT ALLOWED');
+const C43T=F(':43T:','Transhipment','NOT ALLOWED');
+const C44A=F(':44A:','Place of taking in charge','SOHAR, OMAN');
+const C44B=F(':44B:','Place of final destination','DUBAI, UAE');
+const C44C=F(':44C:','Latest date of shipment','261120');
+const C45=F(':45A:','Description of goods','600 PEACH BRAND LAPTOPS WITH RETINA\nDISPLAY AND ACCESSORIES, CPT DUBAI\nINCOTERMS 2020');
+const C46=F(':46A:','Documents required','2. ROAD TRANSPORT DOCUMENT CONSIGNED TO\n   GLOBAL BANK LTD, DUBAI, NOTIFY\n   APPLICANT, MARKED FREIGHT PREPAID');
+const C46R=F(':46A:','Documents required','2. RAIL TRANSPORT DOCUMENT CONSIGNED TO\n   GLOBAL BANK LTD, DUBAI, NOTIFY\n   APPLICANT, MARKED FREIGHT PREPAID');
+const C47=F(':47A:','Additional conditions','COSTS ADDITIONAL TO FREIGHT ARE NOT\nACCEPTABLE.');
+const C48=F(':48:','Presentation period','21 DAYS AFTER THE DATE OF SHIPMENT');
+const C50=F(':50:','Applicant','COMPUTER ACCESSORY COMPANY\n2060 MAIN HIGHWAY, ELECTRIC TOWN, DUBAI');
+
+/* Road / rail consignment note renderer: defaults reproduce the compliant road note of the guide */
+const RCN=o=>{o=Object.assign({title:'INTERNATIONAL ROAD CONSIGNMENT NOTE',carrier:'SWIFT HAUL ROAD TRANSPORT LLC (the carrier)',no:'SH-RCN-260487',copy:'COPY 1 · ORIGINAL FOR CONSIGNOR',sender:'PC BENEFICIARY LTD., GREENTOWN, CHINA (Sohar depot)',consignee:'GLOBAL BANK LTD, DUBAI, UAE',notify:'Computer Accessory Company, 2060 Main Highway, Electric Town, Dubai',
+ from:'Sohar, Oman',to:'Dubai, UAE',vehicle:'SH 4471 / trailer T-208',goods:'600 Peach Brand laptops with retina display and accessories · 24 pallets',weight:'4,850 kg',
+ freight:'Carriage paid by sender',other:'(blank)',reserv:'Pallets shrink-wrapped.',instr:'Requested collection: 12 Nov 2026',issue:'Sohar, 15 Nov 2026',stamp:'SWIFT HAUL ROAD TRANSPORT LLC · GOODS RECEIVED 14 NOV 2026 · SOHAR DEPOT',
+ signed:'Gulf Freight Agents LLC, as agent for Swift Haul Road Transport LLC, the carrier',fromLbl:'Place of taking over the goods',toLbl:'Place designated for delivery'},o);
+ const row=(a,b,c,d)=>`<tr><td><b>${a}</b><br>${b}</td><td><b>${c}</b><br>${d}</td></tr>`;
+ return `<div class="dt">Transport document presented</div><div class="lh">${o.carrier}</div><h4>${o.title}</h4>
+<p class="mono" style="font-size:13px">No. ${o.no} · ${o.copy}</p>
+<table>${row('1 Sender',o.sender,'2 Consignee',o.consignee)}${row('2a Notify party',o.notify,'19 Vehicle / wagon',o.vehicle)}
+${row('3 '+o.fromLbl,o.from,'4 '+o.toLbl,o.to)}
+<tr><td colspan="2"><b>9 Nature of the goods:</b> ${o.goods} · <b>11 Gross weight:</b> ${o.weight}</td></tr>
+${row('14 Freight',o.freight,'15 Other charges',o.other)}${row('18 Carrier\'s reservations',o.reserv,'13 Sender\'s instructions',o.instr)}</table>
+${o.stamp?`<p><span class="stamp" style="transform:rotate(-2deg)">${o.stamp}</span></p>`:''}
+<div class="sig"><div style="font-size:14px">21 Established in / on: <b>${o.issue}</b></div><div style="font-size:14px;max-width:24em">${o.signed?`Signed: ${o.signed}<br><span class="scrawl">A. Al Balushi</span>`:'(no signature)'}</div></div>`};
+const RAIL={title:'RAIL CONSIGNMENT NOTE',carrier:'CRESCENT RAIL',no:'CR-SOH-26-01942',copy:'DUPLICATE',fromLbl:'Station of departure',toLbl:'Station of destination',from:'Sohar Freight Terminal',to:'Dubai Freight Terminal',vehicle:'Train 4G-17, wagons CR 22841 and CR 22856',freight:'Charges paid by consignor up to destination',instr:'—'};
+
+/* ---------------- DATA: 4 sets x 5 cases ---------------- */
+const SETS=[
+{id:'s1',name:'Set 1',topic:'Signature, carrier and the railway stamp',paras:'J1–J3 · UCP Art. 24(a)(i)',grounds:['g-agentfor','g-signer','g-carriername','g-master','g-title','g-nosig'],cases:[
+ {id:'r1',title:'"As agents"',brief:'A freight agent signs the road consignment note.',
+  lc:[C20,C44A,C44B,C46],
+  doc:RCN({stamp:'',signed:'Gulf Freight Agents LLC, as agents',issue:'Sohar, 14 Nov 2026'}),
+  pres:'The heading names Swift Haul, but the signature does not say for whom the agent acts.',
+  ans:'D',g:'g-agentfor',refs:['ISBP J2–J3','UCP Art. 24(a)(i)'],
+  why:'An agent must sign "as agent for" or "on behalf of" a named carrier. "As agents" alone does not show for which carrier it acts.',
+  tip:'Who signed? In what capacity? For which named carrier?'},
+ {id:'r2',title:'A stamp instead of a signature',brief:'The carrier stamped receipt of the goods. Nobody signed separately.',
+  lc:[C20,C44A,C44B,C46],
+  doc:RCN({signed:''}),
+  pres:'Box 22 carries the carrier\'s dated receipt stamp.',
+  ans:'C',g:null,refs:['UCP Art. 24(a)(i)','ISBP J2–J3'],
+  why:'Article 24 offers two routes: a signature by the carrier or a named agent, or an indication of receipt by signature, stamp or notation of the carrier. The carrier\'s receipt stamp does the work of a signature.',
+  tip:'A road or rail document can comply with no handwritten signature at all.'},
+ {id:'r3',title:'Station stamp, no carrier named',brief:'A rail credit. The document carries only the stamp of the departure station.',
+  lc:[C20,C44A,C44B,C46R],
+  doc:RCN(Object.assign({},RAIL,{carrier:'&nbsp;',stamp:'SOHAR FREIGHT TERMINAL · 13 NOV 2026',signed:''})),
+  pres:'No carrier or agent is named anywhere on the document.',
+  ans:'C',g:null,refs:['ISBP J2–J3','UCP Art. 24(a)(i)'],
+  why:'A rail document signed or stamped by the railway company or the station of departure need not name the carrier or an agent. The station stamp is accepted as evidence of signature by the carrier.',
+  tip:'This exception is for rail only.'},
+ {id:'r4',title:'A personal name only',brief:'The signature box carries a signature with a typed personal name.',
+  lc:[C20,C44A,C44B,C46],
+  doc:RCN({stamp:'',signed:'Ahmed Al Balushi',issue:'Sohar, 14 Nov 2026'}),
+  pres:'No company name or capacity appears with the signature.',
+  ans:'D',g:'g-signer',refs:['UCP Art. 24(a)(i)'],
+  why:'The signer must be identified as the carrier or as a named agent for the carrier. A personal name with no company or capacity does neither, and there is no carrier receipt stamp.',
+  tip:'A carrier receipt stamp would have rescued it.'},
+ {id:'r5',title:'"Issuing carrier"',brief:'The credit asks for a road document signed by the issuing carrier.',
+  lc:[C20,C44A,C44B,F(':46A:','Documents required','2. ROAD TRANSPORT DOCUMENT SIGNED BY THE\n   ISSUING CARRIER, CONSIGNED TO GLOBAL\n   BANK LTD, DUBAI')],
+  doc:RCN({signed:'Swift Haul Road Transport LLC, as carrier'}),
+  pres:'The document says "carrier", not "issuing carrier".',
+  ans:'C',g:null,refs:['ISBP J2–J3'],
+  why:'Terms such as "issuing carrier", "actual carrier" or "contracting carrier" all identify a carrier. A document naming the company as "carrier" satisfies a credit asking for the issuing carrier.',
+  tip:'No master or captain under Article 24.'}
+]},
+{id:'s2',name:'Set 2',topic:'Date of shipment, places and originals',paras:'Art. 24(a)(ii)–(iii), (b)–(c) · J4',grounds:['g-late','g-range','g-copy','g-latepres','g-dup','g-fullset'],cases:[
+ {id:'r6',title:'Issued late, received on time',brief:'A system outage delayed printing. The checker sees an issue date after 44C.',
+  lc:[C20,C44A,C44B,C44C,C48],
+  doc:RCN({stamp:'SWIFT HAUL ROAD TRANSPORT LLC · GOODS RECEIVED 19 NOV 2026',issue:'Sohar, 22 Nov 2026',instr:'—'}),
+  pres:'Presented 08 DEC 2026.',
+  ans:'C',g:null,refs:['UCP Art. 24(a)(ii)'],
+  why:'A carrier\'s reception stamp shows the date of receipt for carriage, so 19 November is the date of shipment, within 44C. Field 48 runs from 19 November: the last day is 10 December.',
+  tip:'This is where Article 24 differs from air: a carrier\'s receipt date counts.'},
+ {id:'r7',title:'Requested collection date',brief:'No receipt stamp. The sender\'s instructions show an earlier date.',
+  lc:[C20,C44A,C44B,C44C],
+  doc:RCN({stamp:'',issue:'Sohar, 22 Nov 2026',instr:'Requested collection: 18 Nov 2026'}),
+  pres:'Signed by the agent for the named carrier.',
+  ans:'D',g:'g-late',refs:['UCP Art. 24(a)(ii)'],
+  why:'A requested or planned collection date is an instruction, not a receipt by the carrier. With no reception stamp or date of receipt, the issue date (22 November) is the date of shipment, later than 44C.',
+  tip:'Ignore "requested", "planned" and "estimated" dates.'},
+ {id:'r8',title:'"Any place in Oman"',brief:'The credit lets the goods be dispatched from anywhere in Oman.',
+  lc:[C20,F(':44A:','Place of taking in charge','ANY PLACE IN OMAN'),C44B],
+  doc:RCN({from:'Any place in Oman'}),
+  pres:'All other data agrees with the credit.',
+  ans:'D',g:'g-range',refs:['UCP Art. 24(a)(iii)'],
+  why:'When the credit gives an area, the document must show the actual place within it, such as Sohar or Nizwa. Repeating the area leaves the place of shipment unknown.',
+  tip:'Same principle for ports, airports and places.'},
+ {id:'r9',title:'The carrier\'s copy',brief:'One road consignment note is presented.',
+  lc:[C20,C44A,C44B,C46],
+  doc:RCN({copy:'COPY 3 · FOR CARRIER'}),
+  pres:'No other copy is presented.',
+  ans:'D',g:'g-copy',refs:['ISBP J4','UCP Art. 24(b)(i)'],
+  why:'A road document must appear to be the original for consignor or shipper, or bear no marking showing for whom it was prepared. The carrier\'s copy does not qualify.',
+  tip:'The "duplicate" concession applies to rail only.'},
+ {id:'r10',title:'Rail "DUPLICATE"',brief:'A rail credit asks for a full set. One sheet marked "Duplicate" is presented.',
+  lc:[C20,C44A,C44B,F(':46A:','Documents required','2. FULL SET RAIL TRANSPORT DOCUMENTS\n   CONSIGNED TO GLOBAL BANK LTD, DUBAI')],
+  doc:RCN(Object.assign({},RAIL,{stamp:'CRESCENT RAIL · SOHAR FREIGHT TERMINAL · 13 NOV 2026',signed:'Crescent Rail, carrier'})),
+  pres:'The document does not state how many originals were issued.',
+  ans:'C',g:null,refs:['ISBP J4','UCP Art. 24(b)(ii)','UCP Art. 24(c)'],
+  why:'A rail document marked "duplicate" is accepted as an original. When no number of originals is stated, the number presented is the full set.',
+  tip:'Rail and inland waterway documents are accepted whether marked original or not.'}
+]},
+{id:'s3',name:'Set 3',topic:'Consignee, notify, transhipment and partials',paras:'J5–J9 · UCP Art. 24(d)–(e)',grounds:['g-consignee','g-notify','g-tranship','g-partial','g-toorder','g-endorse'],cases:[
+ {id:'r11',title:'"To order of Global Bank Ltd"',brief:'The credit uses order wording. The consignee box names the bank straight.',
+  lc:[C20,F(':46A:','Documents required','2. ROAD TRANSPORT DOCUMENT ISSUED TO\n   ORDER OF GLOBAL BANK LTD, NOTIFY\n   APPLICANT')],
+  doc:RCN({}),
+  pres:'Consignee: GLOBAL BANK LTD, DUBAI, UAE. No endorsement.',
+  ans:'C',g:null,refs:['ISBP J5'],
+  why:'A road document is not a document of title, so order wording has no function on it. When the credit requires "to order of" a named entity, the document may show the goods consigned to that entity.',
+  tip:'No endorsement is needed either.'},
+ {id:'r12',title:'A different street',brief:'The notify box gives the applicant\'s address.',
+  lc:[C20,C50,C46],
+  doc:RCN({notify:'Computer Accessory Company, 1863 Driveway Avenue, Dubai'}),
+  pres:'Field 50 shows 2060 Main Highway, Electric Town, Dubai.',
+  ans:'D',g:'g-notify',refs:['ISBP J6–J7','UCP Art. 14(j)'],
+  why:'The applicant\'s name alone would have been enough. Once its address is shown, it must not conflict with the credit. A different street conflicts.',
+  tip:'Compare with field 50, not the invoice.'},
+ {id:'r13',title:'New tractor at the border',brief:'Transhipment is prohibited. The trailer changes truck at the border.',
+  lc:[C20,C43T,C44A,C44B],
+  doc:RCN({vehicle:'Oman leg: SH 4471 / T-208 · UAE leg: DXB 77120 / T-208',instr:'Trailer T-208 to be coupled to UAE tractor unit at the border post'}),
+  pres:'One consignment note covers Sohar to Dubai.',
+  ans:'C',g:null,refs:['UCP Art. 24(d)','UCP Art. 24(e)(ii)'],
+  why:'Even if this is treated as transhipment within the road mode, one document covers the whole carriage. A document showing transhipment is then acceptable even though the credit prohibits it.',
+  tip:'Two notes, one per leg, would fail. Trailer onto a train would be two modes (Art. 19).'},
+ {id:'r14',title:'Two trucks, one note',brief:'The pallets did not fit on one truck. One consignment note lists both.',
+  lc:[C20,C43P,C44A,C44B],
+  doc:RCN({vehicle:'SH 4471 / T-208 and SH 5530 / T-311'}),
+  pres:'Both trucks left Sohar for Dubai on 14 November.',
+  ans:'D',g:'g-partial',refs:['ISBP J8–J9'],
+  why:'Shipment on more than one means of conveyance is a partial shipment, even on the same day to the same destination. It makes no difference that only one document is presented.',
+  tip:'Several wagons on one train are one means of conveyance. Two trucks are two.'},
+ {id:'r15',title:'Consigned to the applicant',brief:'The credit wants the goods consigned to the issuing bank.',
+  lc:[C20,C46],
+  doc:RCN({consignee:'COMPUTER ACCESSORY COMPANY, DUBAI'}),
+  pres:'Global Bank Ltd does not appear in the consignee box.',
+  ans:'D',g:'g-consignee',refs:['ISBP J5'],
+  why:'The consignee must be as the credit requires. The goods are delivered to the named consignee, so naming the applicant hands it the goods without the bank\'s control.',
+  tip:'Under a bare "to order", the applicant would have been allowed.'}
+]},
+{id:'s4',name:'Set 4',topic:'Clean, goods, corrections, freight and costs',paras:'J10–J16',grounds:['g-unclean','g-costs','g-correction','g-freight','g-goods','g-storage'],cases:[
+ {id:'r16',title:'Torn wrapping',brief:'Read the carrier\'s reservations box.',
+  lc:[C20,C46],
+  doc:RCN({reserv:'3 pallets received with torn wrapping and crushed cartons'}),
+  pres:'All other data agrees with the credit.',
+  ans:'D',g:'g-unclean',refs:['ISBP J10–J11','UCP Art. 27'],
+  why:'The reservation expressly declares a defective condition of the packaging and goods. The document is not clean.',
+  tip:'"Packaging may not be sufficient for unpaved roads" would be clean.'},
+ {id:'r17',title:'"Carriage paid by sender"',brief:'The credit requires the document marked "freight prepaid".',
+  lc:[C20,C45,C46],
+  doc:RCN({}),
+  pres:'Box 14 reads "Carriage paid by sender".',
+  ans:'C',g:null,refs:['ISBP J15–J16'],
+  why:'A freight statement need not be identical to the credit but must not conflict with it. "Carriage paid by sender" means freight prepaid, and fits CPT.',
+  tip:'"To be paid by consignee" would conflict.'},
+ {id:'r18',title:'Unloading for the consignee',brief:'The credit prohibits costs additional to freight.',
+  lc:[C20,C46,C47],
+  doc:RCN({other:'Unloading at Dubai for consignee\'s account'}),
+  pres:'All other data agrees with the credit.',
+  ans:'D',g:'g-costs',refs:['ISBP J15–J16','UCP Art. 26(c)'],
+  why:'Unloading charges for the consignee\'s account are costs additional to freight, which 47A prohibits.',
+  tip:'Without the 47A prohibition, they would be acceptable.'},
+ {id:'r19',title:'Initialled weight',brief:'The gross weight was changed by hand at the depot.',
+  lc:[C20,C46],
+  doc:RCN({weight:'<s>4,800</s> 4,850 kg (initials only)'}),
+  pres:'No stamp or wording identifies who made the change.',
+  ans:'D',g:'g-correction',refs:['ISBP J13–J14'],
+  why:'A correction must appear to be authenticated by the carrier or a named agent for it. Bare initials do not identify either.',
+  tip:'"Corrected: Gulf Freight Agents LLC as agent for the carrier" would be fine.'},
+ {id:'r20',title:'General description, storage clause',brief:'Same cost prohibition. The goods are described briefly, and there is a storage note.',
+  lc:[C20,C45,C47],
+  doc:RCN({goods:'Laptops and accessories · 24 pallets',other:'Storage charges if goods not collected within 48 hours'}),
+  pres:'All other data agrees with the credit.',
+  ans:'C',g:null,refs:['ISBP J12','ISBP J15–J16'],
+  why:'Goods may be described in general terms that do not conflict with the credit. A storage charge that arises only after delivery, if the goods are not collected, is not a cost additional to freight.',
+  tip:'"600 tablet computers" would conflict with 45A.'}
+]}
+];
+const CASES=SETS.flatMap(s=>s.cases.map(c=>Object.assign(c,{set:s.id})));
+
+/* ---------------- DATA: flashcards ---------------- */
+const CARDS=[
+ {id:'f1',p:'J1 · Art. 24',t:'When Article 24 applies',q:'Road, rail or inland waterway?',a:['Credit calls for a road, rail or inland waterway document.','44A and 44B name places, not ports or airports.','No particular title is needed.','Two modes on one document = Article 19.']},
+ {id:'f2',p:'J2–J3 · Art. 24(a)(i)',t:'Signature or receipt',q:'Two routes to compliance',a:['Signed by the carrier or a named agent for the carrier.','Or receipt shown by signature, stamp or notation of the carrier or agent.','A carrier\'s receipt stamp can replace a signature.']},
+ {id:'f3',p:'J2–J3',t:'Carrier and agent',q:'How is the carrier identified?',a:['Carrier named; signature or stamp identified as the carrier\'s.','"Issuing", "actual", "contracting" carrier all count.','Agent names itself and the carrier it acts for.','No master or captain under Art. 24.']},
+ {id:'f4',p:'J2–J3 (rail)',t:'The railway stamp',q:'What is special about rail?',a:['Stamp of the railway company or departure station is enough.','No need to name the carrier or an agent.','The stamp date is usually the date of receipt.']},
+ {id:'f5',p:'Art. 24(a)(ii)',t:'Date of shipment',q:'Stamp, receipt date or issue date?',a:['Reception stamp, date of receipt or shipment date counts.','Otherwise the issue date.','Requested, planned, estimated or customs dates are ignored.','Field 48 also runs from the stamp date.']},
+ {id:'f6',p:'Art. 24(a)(iii)',t:'Places',q:'How are places checked?',a:['Place of shipment and destination as in 44A / 44B.','Area in the credit: show the actual place.','A named terminal within the place is consistent.']},
+ {id:'f7',p:'J4 · Art. 24(b)–(c)',t:'Originals',q:'Which copy is the original?',a:['Road: consignor\'s copy, or no marking.','Rail: "duplicate" accepted as original.','Rail and inland waterway: marked original or not.','No number stated: what is presented is the full set.']},
+ {id:'f8',p:'J5',t:'Consignee',q:'Order wording in the credit',a:['Not a document of title; no endorsement needed.','"To order of X": show X as consignee.','"To order": issuing bank or applicant.','Otherwise, exactly as the credit requires.']},
+ {id:'f9',p:'J6–J7',t:'Notify party',q:'How much detail?',a:['Extra notify parties allowed.','Credit silent: any notify party, or none.','Name only for bank or applicant.','Details shown must not conflict with field 50.']},
+ {id:'f10',p:'Art. 24(d)–(e)',t:'Transhipment',q:'Within the same mode',a:['Unloading and reloading between conveyances of the same mode.','Acceptable even if prohibited, with one document for the whole carriage.','Two documents, one per leg: fails.']},
+ {id:'f11',p:'J8–J9',t:'Partials and dates',q:'Trucks, trains and dates',a:['More than one truck, train or vessel = partial shipment.','Even on one document.','Wagons on the same train = one conveyance.','Prohibited: latest date. Allowed: earliest date.']},
+ {id:'f12',p:'J10–J16',t:'Clean, goods, corrections, freight',q:'The last checks',a:['Clean = no defect expressly declared; read the reservations box.','General description, no conflict.','Corrections by the carrier or a named agent.','"Carriage paid" = prepaid; unloading for consignee = additional cost; storage after delivery is not.']}
+];
+
+/* ---------------- DATA: true / false ---------------- */
+const TF=[
+ {id:'t1',s:'A road transport document must be titled "road transport document" if the credit uses that term.',a:false,r:'ISBP J1',x:'No particular title is needed.'},
+ {id:'t2',s:'A carrier\'s receipt stamp can satisfy the signature requirement of Article 24.',a:true,r:'UCP Art. 24(a)(i)',x:'Receipt by signature, stamp or notation of the carrier is an alternative to signing.'},
+ {id:'t3',s:'A rail document stamped by the station of departure must still name the carrier.',a:false,r:'ISBP J2–J3',x:'The railway or station stamp is enough by itself.'},
+ {id:'t4',s:'An agent signing "as agents", without naming the carrier it acts for, is acceptable.',a:false,r:'ISBP J2–J3',x:'The agent must show for which named carrier it acts.'},
+ {id:'t5',s:'Under Article 24, a carrier\'s receipt stamp date is the date of shipment even if the document is issued later.',a:true,r:'UCP Art. 24(a)(ii)',x:'The stamp or receipt date counts; the issue date only applies without one.'},
+ {id:'t6',s:'A "requested collection date" on the document is the date of shipment.',a:false,r:'UCP Art. 24(a)(ii)',x:'It is an instruction, not a receipt by the carrier.'},
+ {id:'t7',s:'A road consignment note marked "copy for carrier" meets Article 24(b)(i).',a:false,r:'ISBP J4',x:'It must be the consignor\'s original or bear no marking.'},
+ {id:'t8',s:'A rail document marked "duplicate" is accepted as an original.',a:true,r:'ISBP J4, UCP Art. 24(b)(ii)',x:'No further authentication is required for that purpose.'},
+ {id:'t9',s:'If no number of originals is stated, the number presented is the full set.',a:true,r:'UCP Art. 24(c)',x:'One unmarked consignor copy satisfies "full set".'},
+ {id:'t10',s:'Where the credit says "to order of Global Bank Ltd", a road document naming Global Bank Ltd as consignee is discrepant.',a:false,r:'ISBP J5',x:'The document may show the goods consigned to that entity without order words.'},
+ {id:'t11',s:'Under Article 24, transhipment means a change from truck to train.',a:false,r:'UCP Art. 24(d)',x:'That is a change of mode. Transhipment is within the same mode.'},
+ {id:'t12',s:'A road document showing transhipment is acceptable even if 43T prohibits it, when one document covers the whole carriage.',a:true,r:'UCP Art. 24(e)(ii)',x:'No container condition applies.'},
+ {id:'t13',s:'Two trucks leaving on the same day for the same destination are not a partial shipment.',a:false,r:'ISBP J8–J9',x:'More than one means of conveyance is a partial shipment.'},
+ {id:'t14',s:'"Carriage paid by sender" satisfies a requirement for "freight prepaid".',a:true,r:'ISBP J15–J16',x:'It does not conflict and means the same.'},
+ {id:'t15',s:'Storage charges if goods are not collected within 48 hours are costs additional to freight.',a:false,r:'ISBP J15–J16',x:'A charge arising after delivery from delay is not such a cost.'}
+];
+
+/* ---------------- STATE ---------------- */
+const KEY='isbp821_g09_road_rail_v1';
+const GOAL=10;
+const blank=()=>({v:1,xp:0,cases:{},draft:{},cards:{},tf:{},tfStreak:0,tfBest:0,days:{},bonus:{},view:'sim',set:'s1',idx:0,flipped:{},cf:'all'});
+let S=blank();
+try{const raw=localStorage.getItem(KEY);if(raw){const p=JSON.parse(raw);if(p&&p.v===1)S=Object.assign(blank(),p);}}catch(e){}
+if(window.claude?.hot?.data?.v===1)S=Object.assign(blank(),window.claude.hot.data);
+window.claude?.hot?.snapshot?.(()=>S);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const dkey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>dkey(new Date());
+function streak(){let d=new Date();if(!S.days[dkey(d)])d.setDate(d.getDate()-1);let n=0;while(S.days[dkey(d)]){n++;d.setDate(d.getDate()-1)}return n}
+function activity(){const t=today();const before=S.days[t]||0;S.days[t]=before+1;if(before+1===GOAL)toast('Daily goal reached. Streak: '+streak()+' day'+(streak()===1?'':'s'))}
+const RANKS=[[0,'Trainee'],[150,'Junior checker'],[400,'Document checker'],[700,'Senior checker'],[1000,'CDCS ready']];
+const rank=x=>RANKS.filter(r=>x>=r[0]).pop()[1];
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2400)}
+
+/* ---------------- HEADER ---------------- */
+function header(){
+ $('sXp').textContent=S.xp+' XP';$('sRank').textContent=rank(S.xp);
+ const st=streak();$('sStreak').textContent=st+(st===1?' day':' days');
+ let w='';for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=dkey(d);w+=`<i class="${S.days[k]?'on':''} ${i===0?'today':''}" title="${k}"></i>`}
+ $('sWeek').innerHTML=w;
+ const g=Math.min(S.days[today()]||0,GOAL);$('sGoal').textContent=g+' / '+GOAL;$('sGoalBar').style.width=(g/GOAL*100)+'%';
+ const done=Object.keys(S.cases).length,cards=Object.values(S.cards).filter(Boolean).length,tf=Object.keys(S.tf).length;
+ const right=CASES.filter(c=>S.cases[c.id]?.correct).length+cards+TF.filter(q=>S.tf[q.id]===q.a).length;
+ $('sMastery').textContent=Math.round(right/(CASES.length+CARDS.length+TF.length)*100)+'%';
+ $('nSim').textContent=done+'/'+CASES.length;$('nCards').textContent=cards+'/'+CARDS.length;$('nTf').textContent=tf+'/'+TF.length;
+}
+
+/* ---------------- VIEWS ---------------- */
+function show(v){S.view=v;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));
+ ['sim','cards','tf','rep'].forEach(k=>$('v-'+k).hidden=k!==v);
+ if(v==='cards')renderCards();if(v==='tf')renderTF();if(v==='rep')renderRep();save()}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.v)));
+
+/* ---------------- SIMULATOR ---------------- */
+const curSet=()=>SETS.find(s=>s.id===S.set)||SETS[0];
+const curCase=()=>curSet().cases[S.idx]||curSet().cases[0];
+function renderSets(){$('sets').innerHTML=SETS.map(s=>{const d=s.cases.filter(c=>S.cases[c.id]).length,r=s.cases.filter(c=>S.cases[c.id]?.correct).length;
+ return `<button class="setb" data-s="${s.id}" aria-pressed="${s.id===S.set}"><b>${s.name}: ${s.topic}</b><span>${s.paras} · ${r}/${s.cases.length} correct${S.bonus[s.id]?' · clean set':''}</span><div class="bar"><i style="width:${d/s.cases.length*100}%"></i></div></button>`}).join('');
+ document.querySelectorAll('.setb').forEach(b=>b.addEventListener('click',()=>{S.set=b.dataset.s;S.idx=0;renderSim();save()}))}
+function renderSim(){
+ renderSets();const s=curSet(),c=curCase();
+ $('cTitle').textContent=`Case ${S.idx+1} of ${s.cases.length}: ${c.title}`;
+ $('dots').innerHTML=s.cases.map((x,i)=>{const r=S.cases[x.id];return `<button class="${i===S.idx?'cur':''} ${r?(r.correct?'ok':'no'):''}" data-i="${i}" aria-label="Case ${i+1}${r?(r.correct?', correct':', missed'):''}">${i+1}</button>`}).join('');
+ document.querySelectorAll('#dots button').forEach(b=>b.addEventListener('click',()=>{S.idx=+b.dataset.i;renderSim();save()}));
+ $('cBrief').textContent=c.brief;
+ const lb=s.labels||['Compliant: honour','Discrepant: refuse'];$('bC').textContent=lb[0];$('bD').textContent=lb[1];
+ $('gLab').textContent=s.glabel||'Ground for refusal (UCP 600 Article 16 notice)';
+ $('gSel').innerHTML='<option value="">Select from '+s.grounds.length+' options…</option>'+s.grounds.map(id=>`<option value="${id}">${GLABEL[id]}</option>`).join('');
+ $('cLc').innerHTML=c.lc.map(f=>`<div class="fld"><span class="t">${f.t}</span><span><span class="n">${f.n}</span><span class="v">${f.v}</span></span></div>`).join('');
+ $('cDoc').innerHTML=c.doc;$('cPres').textContent=c.pres;
+ const dr=S.draft[c.id]||{};
+ $('bC').setAttribute('aria-pressed',dr.choice==='C');$('bD').setAttribute('aria-pressed',dr.choice==='D');
+ $('gWrap').hidden=dr.choice!=='D';$('gSel').value=dr.g||'';
+ updSubmit();
+ const r=S.cases[c.id];$('hint').textContent=r?'Already scored. You can try again for practice; XP is not added twice.':'First attempt earns XP: 20 for the right decision, 10 more for the right ground.';
+ $('fb').innerHTML=dr.shown?feedback(c,dr):'';
+ bindNext();
+}
+function updSubmit(){const c=curCase(),dr=S.draft[c.id]||{};$('bSubmit').disabled=!(dr.choice==='C'||(dr.choice==='D'&&dr.g))}
+function setChoice(v){const c=curCase();S.draft[c.id]=Object.assign({},S.draft[c.id],{choice:v,shown:false});if(v==='C')S.draft[c.id].g='';renderSim();save()}
+$('bC').addEventListener('click',()=>setChoice('C'));$('bD').addEventListener('click',()=>setChoice('D'));
+$('gSel').addEventListener('change',e=>{const c=curCase();S.draft[c.id]=Object.assign({},S.draft[c.id],{g:e.target.value,shown:false});$('fb').innerHTML='';updSubmit();save()});
+$('bSubmit').addEventListener('click',()=>{
+ const c=curCase(),dr=S.draft[c.id];if(!dr)return;
+ const decOk=dr.choice===c.ans,gOk=c.ans==='D'?dr.g===c.g:true,correct=decOk&&gOk;
+ dr.shown=true;
+ if(!S.cases[c.id]){
+  const pts=(decOk?20:0)+(decOk&&c.ans==='D'&&gOk?10:0);
+  S.cases[c.id]={choice:dr.choice,g:dr.g||null,decOk,correct,pts,at:Date.now()};S.xp+=pts;activity();
+  const s=curSet();if(!S.bonus[s.id]&&s.cases.every(x=>S.cases[x.id]?.correct)){S.bonus[s.id]=true;S.xp+=50;toast(s.name+' cleared without a miss: +50 XP bonus')}
+  else toast(pts?'+'+pts+' XP':'No XP this time. Read the explanation below.');
+ }
+ header();renderSim();save();$('fb').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
+});
+function feedback(c,dr){
+ const decOk=dr.choice===c.ans,gOk=c.ans==='D'?dr.g===c.g:true,ok=decOk&&gOk;
+ let head,line='';const hd=curSet().handling;
+ if(hd){
+  if(ok)head=c.ans==='C'?'Correct: the bank handled it properly':'Correct: you spotted what is wrong';
+  else if(!decOk&&c.ans==='C'){head='Not quite: this treatment is correct';line=`<p>You challenged it on: <i>${GLABEL[dr.g]||'—'}</i>.</p>`}
+  else if(!decOk){head='Missed error';line=`<p>What is wrong: <b>${GLABEL[c.g]}</b></p>`}
+  else{head='Right call, wrong reason';line=`<p>You chose: <i>${GLABEL[dr.g]}</i>. What is actually wrong: <b>${GLABEL[c.g]}</b>.</p>`}
+ } else {
+ if(ok)head=c.ans==='C'?'Correct: the presentation complies':'Correct: discrepant, and the right ground';
+ else if(!decOk&&c.ans==='C'){head='False refusal: this presentation complies';line=`<p>You refused on: <i>${GLABEL[dr.g]||'—'}</i>. Refusing a compliant presentation exposes the bank to a wrongful dishonour.</p>`}
+ else if(!decOk){head='Missed discrepancy';line=`<p>The ground you should have raised: <b>${GLABEL[c.g]}</b></p>`}
+ else{head='Right decision, wrong ground';line=`<p>You chose: <i>${GLABEL[dr.g]}</i>. The ground that applies: <b>${GLABEL[c.g]}</b>. An Article 16 notice must state each discrepancy correctly.</p>`}
+ }
+ const last=S.idx===curSet().cases.length-1,si=SETS.indexOf(curSet());
+ const nextLbl=last?(si<SETS.length-1?'Go to '+SETS[si+1].name+' →':'See my progress →'):'Next case →';
+ return `<div class="fb ${ok?'ok':'no'}"><h3>${head}</h3>${line}<p>${c.why}</p><div>${c.refs.map(r=>`<span class="ref">${r}</span>`).join('')}</div><div class="tip"><b>Exam tip.</b> ${c.tip}</div><div class="go"><button class="btn" id="bNext">${nextLbl}</button><button class="btn ghost" id="bRetry">Try again</button></div></div>`;
+}
+function bindNext(){const n=$('bNext');if(!n)return;
+ n.addEventListener('click',()=>{const s=curSet(),si=SETS.indexOf(s);if(S.idx<s.cases.length-1)S.idx++;else if(si<SETS.length-1){S.set=SETS[si+1].id;S.idx=0}else{show('rep');return}renderSim();save();scrollTo({top:0,behavior:'smooth'})});
+ $('bRetry').addEventListener('click',()=>{const c=curCase();S.draft[c.id]={};renderSim();save()})}
+
+/* ---------------- FLASHCARDS ---------------- */
+function renderCards(){
+ document.querySelectorAll('#cf button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===S.cf));
+ const list=CARDS.filter(c=>S.cf==='all'||(S.cf==='done')===!!S.cards[c.id]);
+ $('cards').innerHTML=list.length?list.map(c=>{const back=S.flipped[c.id],l=!!S.cards[c.id];
+  return `<div class="card ${l?'learned':''}"><button class="face ${back?'back':'front'}" data-c="${c.id}" aria-label="${back?'Show question':'Show answer'} for ${c.t}">${back?`<small>${c.p} · key points</small><ul>${c.a.map(x=>`<li>${x}</li>`).join('')}</ul>`:`<small>${c.p}</small><h3>${c.t}</h3><p>${c.q}</p>`}</button>
+  <div class="foot"><label class="chk"><input type="checkbox" data-l="${c.id}" ${l?'checked':''}> I learned this</label><span class="hint">${back?'Tap card to turn back':'Tap card for answer'}</span></div></div>`}).join(''):`<p class="hint">${S.cf==='done'?'No cards marked as learned yet.':'Every card is learned. Well done.'}</p>`;
+ document.querySelectorAll('.face').forEach(b=>b.addEventListener('click',()=>{S.flipped[b.dataset.c]=!S.flipped[b.dataset.c];renderCards();save()}));
+ document.querySelectorAll('[data-l]').forEach(i=>i.addEventListener('change',()=>{const id=i.dataset.l;
+  if(i.checked){S.cards[id]=true;S.cardXp=S.cardXp||{};if(!S.cardXp[id]){S.cardXp[id]=1;S.xp+=10;activity();toast('+10 XP · card learned')}}else delete S.cards[id];
+  header();renderCards();save()}));
+}
+document.querySelectorAll('#cf button').forEach(b=>b.addEventListener('click',()=>{S.cf=b.dataset.f;renderCards();save()}));
+
+/* ---------------- TRUE / FALSE ---------------- */
+function renderTF(){
+ $('tfStreak').textContent=S.tfStreak;$('tfBest').textContent=S.tfBest;
+ $('tfList').innerHTML=TF.map((q,i)=>{const u=S.tf[q.id],done=u!==undefined,ok=u===q.a;
+  const cls=v=>!done?'':(v===q.a?'right':(v===u?'wrong':''));
+  return `<div class="tfq ${done?(ok?'ok':'no'):''}"><span class="num">${i+1}</span><div class="st">${q.s}</div>
+  <div class="tfb"><button data-q="${q.id}" data-a="1" class="${cls(true)}" ${done?'disabled':''}>True</button><button data-q="${q.id}" data-a="0" class="${cls(false)}" ${done?'disabled':''}>False</button></div>
+  ${done?`<div class="tfx"><b>${ok?'Correct.':'Not quite.'}</b> The statement is ${q.a?'TRUE':'FALSE'}. ${q.x} <span class="ref">${q.r}</span></div>`:''}</div>`}).join('')+
+  `<div class="go"><button class="btn ghost" id="bTfReset">Clear my answers and drill again</button><span class="hint">XP is only given the first time each statement is answered correctly.</span></div>`;
+ document.querySelectorAll('.tfb button').forEach(b=>b.addEventListener('click',()=>{
+  const q=TF.find(x=>x.id===b.dataset.q),v=b.dataset.a==='1';if(S.tf[q.id]!==undefined)return;
+  S.tf[q.id]=v;S.tfXp=S.tfXp||{};activity();
+  if(v===q.a){S.tfStreak++;S.tfBest=Math.max(S.tfBest,S.tfStreak);if(!S.tfXp[q.id]){S.tfXp[q.id]=1;S.xp+=15;toast('Correct · +15 XP · streak '+S.tfStreak)}else toast('Correct · streak '+S.tfStreak)}
+  else{S.tfStreak=0;toast('Not quite: read the explanation')}
+  header();renderTF();save()}));
+ $('bTfReset').addEventListener('click',()=>{S.tf={};S.tfStreak=0;header();renderTF();save()});
+}
+
+/* ---------------- REPORT ---------------- */
+function renderRep(){
+ const scored=CASES.filter(c=>S.cases[c.id]),right=scored.filter(c=>S.cases[c.id].correct).length;
+ const falseRef=scored.filter(c=>c.ans==='C'&&S.cases[c.id].choice==='D'&&!SETS.find(x=>x.id===c.set).handling).length;
+ const tfA=TF.filter(q=>S.tf[q.id]!==undefined),tfR=tfA.filter(q=>S.tf[q.id]===q.a).length;
+ const cards=Object.values(S.cards).filter(Boolean).length;
+ $('repTiles').innerHTML=`<div class="tile"><b>${scored.length?Math.round(right/scored.length*100):0}%</b><span>Case accuracy (first attempts, ${scored.length} of ${CASES.length} done)</span></div><div class="tile"><b>${falseRef}</b><span>False refusals of compliant presentations</span></div><div class="tile"><b>${streak()}</b><span>Day learning streak · ${S.xp} XP · ${rank(S.xp)}</span></div>`;
+ const rows=SETS.map(s=>{const n=s.cases.filter(c=>S.cases[c.id]?.correct).length;return [s.name+': '+s.topic,n,s.cases.length]});
+ rows.push(['Flashcards learned',cards,CARDS.length],['True or false correct',tfR,TF.length]);
+ $('repRows').innerHTML=rows.map(r=>`<div class="prow"><span>${r[0]}</span><div class="bar"><i style="width:${r[1]/r[2]*100}%"></i></div><em>${r[1]} / ${r[2]}</em></div>`).join('');
+ const miss=CASES.filter(c=>S.cases[c.id]&&!S.cases[c.id].correct).map(c=>{const s=SETS.find(x=>x.id===c.set);return `<div class="miss"><span><b>${s.name}, ${c.title}</b><br><span class="hint">${c.refs.join(' · ')}</span></span><button class="btn ghost" data-go="${c.id}">Review case</button></div>`});
+ const tfm=TF.filter(q=>S.tf[q.id]!==undefined&&S.tf[q.id]!==q.a).map(q=>`<div class="miss"><span>${q.s}<br><span class="hint">Answer: ${q.a?'True':'False'} · ${q.r}</span></span></div>`);
+ $('repMiss').innerHTML=(miss.concat(tfm).join(''))||'<p class="hint">No misses recorded yet. Cases and statements you get wrong will appear here for revision.</p>';
+ document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{const c=CASES.find(x=>x.id===b.dataset.go);S.set=c.set;S.idx=curSet().cases.indexOf(c);S.draft[c.id]={};show('sim');renderSim();scrollTo({top:0})}));
+}
+$('bCopy').addEventListener('click',async()=>{
+ const scored=CASES.filter(c=>S.cases[c.id]),right=scored.filter(c=>S.cases[c.id].correct).length;
+ const txt=`ISBP 821 Mini Guide 09 – Road, Rail and Inland Waterway\nXP: ${S.xp} (${rank(S.xp)}) · Streak: ${streak()} days\nCases: ${right}/${CASES.length} correct (${scored.length} attempted)\nFlashcards learned: ${Object.values(S.cards).filter(Boolean).length}/${CARDS.length}\nTrue/false correct: ${TF.filter(q=>S.tf[q.id]===q.a).length}/${TF.length}`;
+ try{await navigator.clipboard.writeText(txt);toast('Summary copied')}catch(e){toast('Copy was blocked by the browser')}
+});
+$('bReset').addEventListener('click',()=>{$('resetAsk').hidden=false});
+$('bResetNo').addEventListener('click',()=>{$('resetAsk').hidden=true});
+$('bResetYes').addEventListener('click',()=>{S=blank();save();$('resetAsk').hidden=true;header();renderSim();show('rep');toast('Progress cleared')});
+
+/* ---------------- BOOT ---------------- */
+header();renderSim();show(S.view||'sim');
+}
+</script>
+</body>
+</html>
