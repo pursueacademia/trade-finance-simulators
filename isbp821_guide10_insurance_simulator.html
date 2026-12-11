@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ISBP 821 Guide 10 · Insurance Simulator</title>
+<meta name="claude:search" content="A gamified practice page for ISBP 821 insurance documents (Mini Study Guide 10, paragraphs K1–K23 and UCP 600 Article 28). Learners examine fictional insurance certificates against MT700 extracts, decide compliant or discrepant and pick the ground from a short list, flip flashcards on cover notes, signatures, dates, 110% cover, franchise and excess, risks and endorsement, and answer a true/false drill. It tracks XP, a daily learning streak and progress, in navy and gold.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Lato:wght@400;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: a calm, exam-serious practice desk
+   IDEA a bank's document examination desk: MT700 on the left, the presented document on the right, a decision slip below
+   PICTURE the live case itself (credit terminal + paper document), large at the top of each view
+   COLOUR Pursue Academia guide covers: navy #1c3157 dominant, gold #c9962f accent, white paper; green/red only for verdicts
+   TYPE Lora (guide titles) + Lato (guide body) + JetBrains Mono for SWIFT fields
+   LAYOUT laptop: header band, tabs, two-column desk with decision slip under it; phone: stacked credit, document, decision */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1626);--ink:light-dark(#16233d,#e6ebf3);--soft:light-dark(#55627a,#a8b3c6);
+--navy:#1c3157;--navy2:light-dark(#243c69,#1a2a48);--gold:#c9962f;--goldInk:light-dark(#8a6418,#e0b45a);
+--line:light-dark(#d9dee7,#2a3854);--tint:light-dark(#f2f4f8,#152038);--paper:light-dark(#ffffff,#f4f1e8);--paperInk:#1b2436;
+--ok:light-dark(#1f7a4d,#4fc08a);--okBg:light-dark(#e7f5ee,#0f2e22);--bad:light-dark(#b3261e,#ff7b72);--badBg:light-dark(#fbeceb,#3a1513)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Lato,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lora,Georgia,serif;line-height:1.1;letter-spacing:-.01em;margin:0}
+button,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+header{background:var(--navy);color:#fff}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;padding-block:22px 18px}
+.kick{color:var(--gold);font-weight:700;font-size:14px}
+header h1{font-size:clamp(26px,3.4vw,38px);margin-top:4px}
+.sub{color:#c8d1e2;font-size:15px;margin-top:6px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:8px 12px;min-width:118px}
+.stat b{display:block;font-size:22px;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:#c8d1e2}
+.week{display:flex;gap:4px;margin-top:6px}
+.week i{width:14px;height:14px;border-radius:4px;background:rgba(255,255,255,.15);display:block}
+.week i.on{background:var(--gold)}
+.week i.today{outline:2px solid #fff;outline-offset:1px}
+.goal{height:6px;border-radius:3px;background:rgba(255,255,255,.15);margin-top:8px;overflow:hidden}
+.goal i{display:block;height:100%;background:var(--gold);width:0;transition:width .4s}
+a.promo{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;background:rgba(201,150,47,.14);border:1px solid rgba(201,150,47,.55);border-radius:12px;padding:10px 14px;margin-bottom:14px;color:#fff;text-decoration:none;font-size:15px}
+a.promo b{color:var(--gold)}
+a.promo span.cta{background:var(--gold);color:#16233d;font-weight:900;border-radius:999px;padding:6px 14px;white-space:nowrap}
+a.promo:hover span.cta{background:#e0b45a}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:14px}
+nav button{background:transparent;color:#dfe5f0;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:9px 16px;min-height:44px;font-weight:700;font-size:15px}
+nav button[aria-selected=true]{background:#fff;color:var(--navy);border-color:#fff}
+nav small{font-weight:400;opacity:.8;margin-left:6px}
+main{padding-block:24px 48px}
+.view[hidden]{display:none}
+.sets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.setb{text-align:left;background:var(--tint);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--ink);min-height:44px}
+.setb[aria-pressed=true]{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy);background:light-dark(#fff,#1c2a48)}
+.setb b{display:block;font-size:15px}
+.setb span{font-size:13px;color:var(--soft)}
+.bar{height:5px;border-radius:3px;background:var(--line);margin-top:7px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold)}
+.casehead{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+.casehead h2{font-size:clamp(22px,2.4vw,28px)}
+.dots{display:flex;gap:6px}
+.dots button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;font-size:14px}
+.dots button.cur{border:2px solid var(--navy);color:var(--navy)}
+:root[data-theme=dark] .dots button.cur{border-color:var(--gold);color:var(--gold)}
+.dots button.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.dots button.no{background:var(--bad);color:#fff;border-color:var(--bad)}
+.brief{color:var(--soft);margin:0 0 14px;max-width:75ch}
+.desk{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;align-items:stretch}
+.swift{background:#0f1b33;color:#dfe6f2;border-radius:14px;padding:16px;font:14px/1.5 'JetBrains Mono',monospace}
+.swift h3{font:700 13px Lato,sans-serif;color:var(--gold);margin-bottom:10px}
+.fld{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px solid rgba(255,255,255,.08)}
+.fld .t{color:var(--gold)}
+.fld .n{display:block;color:#93a3bf;font-size:12px;font-family:Lato,sans-serif}
+.fld .v{white-space:pre-wrap;overflow-wrap:anywhere}
+.paper{background:var(--paper);color:var(--paperInk);border:1px solid #cfd5df;border-radius:6px;padding:20px 22px;box-shadow:0 10px 24px -12px rgba(20,30,60,.35);position:relative}
+.paper .dt{font:700 13px Lato,sans-serif;color:#6b7487;margin-bottom:8px}
+.paper h4{font:700 18px Lora,serif;margin:0 0 4px;color:#1c3157}
+.paper .lh{font-weight:900;color:#1c3157;border-bottom:2px solid #1c3157;padding-bottom:6px;margin-bottom:10px}
+.paper p{margin:6px 0}
+.paper table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+.paper td,.paper th{border:1px solid #d5dae3;padding:5px 7px;text-align:left;vertical-align:top}
+.paper td.r{text-align:right;white-space:nowrap}
+.paper .mono{font-family:'JetBrains Mono',monospace;font-size:13px}
+.paper .sig{margin-top:12px;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between}
+.paper .scrawl{font:italic 600 20px Lora,serif;color:#24407a}
+.paper .stamp{display:inline-block;border:2px solid #9b2c2c;color:#9b2c2c;border-radius:8px;padding:3px 8px;font:700 12px Lato,sans-serif;transform:rotate(-4deg)}
+.paper .box{border:1px dashed #9aa4b5;border-radius:4px;padding:8px;min-height:44px;font-size:13px;color:#6b7487}
+.paper s{color:#9b2c2c}
+.paper .hand{font:italic 600 15px Lora,serif;color:#24407a}
+.pres{margin-top:10px;font-size:14px;background:var(--tint);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.slip{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--tint)}
+.slip h3{font-size:19px;margin-bottom:10px}
+.choice{display:flex;gap:10px;flex-wrap:wrap}
+.choice button{flex:1 1 200px;min-height:48px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:900;font-size:16px}
+.choice button[aria-pressed=true].c{border-color:var(--ok);background:var(--okBg);color:var(--ok)}
+.choice button[aria-pressed=true].d{border-color:var(--bad);background:var(--badBg);color:var(--bad)}
+label.lab{display:block;font-weight:700;margin:14px 0 6px}
+select{width:100%;font-size:16px;min-height:46px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.go{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{min-height:46px;padding:10px 20px;border-radius:10px;border:0;background:var(--navy);color:#fff;font-weight:900}
+:root[data-theme=dark] .btn{background:var(--gold);color:#16233d}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.hint{font-size:14px;color:var(--soft)}
+.fb{margin-top:16px;border-radius:14px;padding:16px 18px;border:1px solid}
+.fb.ok{background:var(--okBg);border-color:var(--ok)}
+.fb.no{background:var(--badBg);border-color:var(--bad)}
+.fb h3{font-size:20px;margin-bottom:6px}
+.fb.ok h3{color:var(--ok)}.fb.no h3{color:var(--bad)}
+.fb p{margin:6px 0}
+.ref{display:inline-block;font-size:13px;font-weight:700;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:2px 10px;margin:4px 6px 0 0}
+.tip{margin-top:8px;padding:8px 12px;border-left:3px solid var(--gold);background:var(--bg);border-radius:0 8px 8px 0;font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+.card .face{padding:16px;flex:1;min-height:190px;cursor:pointer;border:0;background:transparent;text-align:left;color:var(--ink);display:block;width:100%}
+.card .front{background:var(--navy);color:#fff}
+.card .face small{display:block;font-weight:700;font-size:13px;color:var(--gold)}
+.card .front h3{font-size:21px;margin:6px 0 8px;color:#fff}
+.card .front p{margin:0;color:#d4dbe8;font-size:15px}
+.card .back ul{margin:6px 0 0;padding-left:18px;font-size:15px}
+.card .back li{margin:3px 0}
+.card .foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;border-top:1px solid var(--line);font-size:14px}
+.card.learned{border-color:var(--ok)}
+.chk{display:flex;align-items:center;gap:8px;font-weight:700;min-height:44px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--ok)}
+.flip{background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;color:var(--ink);min-height:36px}
+.cfilter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.cfilter button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 14px;min-height:40px;font-weight:700}
+.cfilter button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tfhead{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:14px}
+.tfq{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px}
+.tfq .num{font:700 20px Lora,serif;color:var(--goldInk);grid-row:span 3}
+.tfq .st{font-size:17px;font-weight:700}
+.tfb{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.tfb button{min-width:110px;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:900}
+.tfb button.right{border-color:var(--ok);background:var(--okBg);color:var(--ok)}
+.tfb button.wrong{border-color:var(--bad);background:var(--badBg);color:var(--bad)}
+.tfx{font-size:15px;margin-top:8px}
+.tfq.ok{border-color:var(--ok)}.tfq.no{border-color:var(--bad)}
+.rep{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.tile{border:1px solid var(--line);border-radius:14px;padding:16px}
+.tile b{display:block;font:700 clamp(28px,3.4vw,40px) Lora,serif;color:var(--navy);font-variant-numeric:tabular-nums}
+:root[data-theme=dark] .tile b{color:var(--gold)}
+.tile span{color:var(--soft);font-size:15px}
+.rows{display:grid;gap:10px;margin-bottom:22px}
+.prow{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) auto;gap:12px;align-items:center}
+.prow .bar{height:10px;margin:0}
+.prow em{font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+.miss{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.reset{margin-top:26px;border-top:1px solid var(--line);padding-top:18px}
+.confirm[hidden]{display:none}
+.confirm{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;margin-left:8px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(calc(100% + 40px));visibility:hidden;background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;transition:transform .3s;z-index:9;box-shadow:0 8px 20px rgba(0,0,0,.25);max-width:92vw}
+.toast.show{transform:translateX(-50%) translateY(0);visibility:visible}
+footer{border-top:1px solid var(--line);padding-block:18px 28px;font-size:14px;color:var(--soft)}
+@media(max-width:900px){.sets{grid-template-columns:repeat(2,minmax(0,1fr))}.desk{grid-template-columns:minmax(0,1fr)}.top{grid-template-columns:minmax(0,1fr)}.stats{justify-content:flex-start}}
+@media(max-width:600px){.stat{min-width:0;flex:1 1 40%}.rep{grid-template-columns:minmax(0,1fr)}.prow{grid-template-columns:minmax(0,1fr) auto}.prow .bar{grid-column:1/-1;grid-row:2}.paper{padding:16px}.paper table{font-size:13px}.paper{overflow-x:auto}.paper td.r{white-space:normal}.paper td,.paper th{padding:4px 5px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="kick">ISBP 821 Mini Study Guide No. 10 · Pursue Academia</div>
+        <h1>Insurance document desk</h1>
+        <div class="sub">Article 28, issuers, dates, 110% cover, risks and endorsement · K1–K23 · examine, decide, revise</div>
+      </div>
+      <div class="stats" aria-live="polite">
+        <div class="stat"><b id="sXp">0</b><span id="sRank">Trainee</span></div>
+        <div class="stat"><b id="sStreak">0 days</b><span>Learning streak</span><div class="week" id="sWeek"></div></div>
+        <div class="stat"><b id="sGoal">0 / 10</b><span>Today's goal</span><div class="goal"><i id="sGoalBar"></i></div></div>
+        <div class="stat"><b id="sMastery">0%</b><span>Guide mastery</span></div>
+      </div>
+    </div>
+    <a class="promo" href="https://nas.com/pursue/challenges/get-ready-for-cdcs-in-100-days/home" target="_blank" rel="noopener"><span>Get more practical guides and simulation exercises from <b>Get Ready for CDCS in 100 Days</b>, the Pursue Academia study roadmap.</span><span class="cta">Join the 100-day challenge →</span></a>
+    <nav role="tablist" aria-label="Sections">
+      <button role="tab" id="tab-sim" data-v="sim">Examination simulator<small id="nSim">0/20</small></button>
+      <button role="tab" id="tab-cards" data-v="cards">Flashcards<small id="nCards">0/12</small></button>
+      <button role="tab" id="tab-tf" data-v="tf">True or false<small id="nTf">0/15</small></button>
+      <button role="tab" id="tab-rep" data-v="rep">My progress</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="view" id="v-sim" aria-labelledby="tab-sim">
+    <div class="sets" id="sets"></div>
+    <div class="casehead"><h2 id="cTitle"></h2><div class="dots" id="dots"></div></div>
+    <p class="brief" id="cBrief"></p>
+    <div class="desk">
+      <div class="swift"><h3>MT700 extract · fictional credit</h3><div id="cLc"></div></div>
+      <div><div class="paper" id="cDoc"></div><div class="pres" id="cPres"></div></div>
+    </div>
+    <div class="slip" id="slip">
+      <h3>Your examination decision</h3>
+      <div class="choice">
+        <button class="c" id="bC" aria-pressed="false">Compliant: honour</button>
+        <button class="d" id="bD" aria-pressed="false">Discrepant: refuse</button>
+      </div>
+      <div id="gWrap" hidden>
+        <label class="lab" for="gSel" id="gLab">Ground for refusal (UCP 600 Article 16 notice)</label>
+        <select id="gSel"></select>
+      </div>
+      <div class="go">
+        <button class="btn" id="bSubmit" disabled>Submit decision</button>
+        <span class="hint" id="hint">First attempt earns XP: 20 for the right decision, 10 more for the right ground.</span>
+      </div>
+    </div>
+    <div id="fb"></div>
+  </section>
+
+  <section class="view" id="v-cards" aria-labelledby="tab-cards" hidden>
+    <div class="cfilter" id="cf">
+      <button data-f="all" aria-pressed="true">All cards</button>
+      <button data-f="todo" aria-pressed="false">Still to learn</button>
+      <button data-f="done" aria-pressed="false">Learned</button>
+      <span class="hint">Tap a card to turn it over. Tick "I learned this" once you can explain it without looking. +10 XP each.</span>
+    </div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section class="view" id="v-tf" aria-labelledby="tab-tf" hidden>
+    <div class="tfhead">
+      <h2>Lightning true or false</h2>
+      <div class="hint">Answer streak <b id="tfStreak">0</b> · best <b id="tfBest">0</b> · +15 XP per correct first answer</div>
+    </div>
+    <div id="tfList"></div>
+  </section>
+
+  <section class="view" id="v-rep" aria-labelledby="tab-rep" hidden>
+    <h2 style="margin-bottom:14px">My progress on Guide 10</h2>
+    <div class="rep" id="repTiles"></div>
+    <div class="rows" id="repRows"></div>
+    <h3 style="margin-bottom:10px">Review your misses</h3>
+    <div id="repMiss"></div>
+    <div class="go"><button class="btn ghost" id="bCopy">Copy progress summary</button></div>
+    <div class="reset">
+      <button class="btn ghost" id="bReset">Reset all progress</button>
+      <span class="confirm" id="resetAsk" hidden>Clear XP, answers, cards and streak on this device? <button class="btn" id="bResetYes">Yes, reset</button><button class="btn ghost" id="bResetNo">Cancel</button></span>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">All credits, parties and documents are fictional. Paragraph numbers follow ISBP 821 Section K (K1–K23) and UCP 600 Article 28 as used in Mini Guide 10; check exact wording and sub-paragraph letters in your copy of ICC Publication No. 821 and UCP 600. Prepared for Pursue Academia trainees; not an ICC publication. Progress is saved in this browser only. More guides and simulations: <a href="https://nas.com/pursue/challenges/get-ready-for-cdcs-in-100-days/home" target="_blank" rel="noopener">Get Ready for CDCS in 100 Days</a>.</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* ---------------- DATA: grounds (each set shows only its own 6) ---------------- */
+const GROUPS=[['All',[
+ ['g-covernote','Cover note presented instead of a policy or certificate (Art. 28(c))'],
+ ['g-certpolicy','Policy presented although the credit asks for a certificate (Art. 28(d))'],
+ ['g-broker','Broker signs in its own name, not for a named insurer (Art. 28(a), K2–K6)'],
+ ['g-coins','Co-insurers and their shares are not named (K7)'],
+ ['g-orig','Not all originals issued are presented (Art. 28(b))'],
+ ['g-countersign','Countersignature required by the form is missing (K2–K6)'],
+ ['g-afterdate','Dated after shipment with no notation that cover was effective earlier (Art. 28(e), K8–K11)'],
+ ['g-claimexpiry','Document states an expiry date for presenting claims (K8–K11)'],
+ ['g-shipbox','"Date of shipment" box differs from the bill of lading'],
+ ['g-nodate','No date of issue shown on the document'],
+ ['g-w2w','"Warehouse to warehouse" clause shown'],
+ ['g-currency','Cover not in the currency of the credit (Art. 28(f)(i))'],
+ ['g-amount','Amount of cover below the minimum required (Art. 28(f)(ii), K12–K15)'],
+ ['g-over','Amount of cover above the required percentage'],
+ ['g-journey','Cover does not span the places stated in the credit (Art. 28(f)(iii))'],
+ ['g-excess','Franchise or excess shown although cover must be irrespective of percentage (Art. 28(j))'],
+ ['g-risks','A risk required by the credit is not covered (Art. 28(g), K16–K18)'],
+ ['g-exclusion','Document refers to exclusion clauses (Art. 28(i))'],
+ ['g-noendorse','Claims payable to the beneficiary and no endorsement (K19–K21)'],
+ ['g-special','Special endorsement given where a blank endorsement is required (K19–K21)'],
+ ['g-premium','Premium wording shown on the document (K22–K23)'],
+ ['g-terms','General terms and claims procedure not checked (K22)']]]];
+const GLABEL={};GROUPS.forEach(g=>g[1].forEach(o=>GLABEL[o[0]]=o[1]));
+
+const F=(t,n,v)=>({t,n,v});
+const C20=F(':20:','Credit number','GBL/DXB/26/0730');
+const C32=F(':32B:','Amount','USD 250,000.00');
+const C44E=F(':44E:','Port of loading','SHANGHAI, CHINA');
+const C44F=F(':44F:','Port of discharge','DUBAI, UAE');
+const C45=F(':45A:','Goods / trade term','500 PEACH BRAND LAPTOPS ...\nCIF DUBAI INCOTERMS 2020');
+const C46=F(':46A:','Documents required','2. FULL SET OF INSURANCE POLICY OR\n   CERTIFICATE, ENDORSED IN BLANK, FOR\n   110 PCT OF THE CIF VALUE, COVERING ICC (A),\n   INSTITUTE WAR AND STRIKES CLAUSES\n   (CARGO), CLAIMS PAYABLE IN DUBAI');
+const C47=F(':47A:','Additional conditions','INSURANCE COVER TO BE IRRESPECTIVE OF\nPERCENTAGE.');
+
+/* Insurance certificate renderer: defaults reproduce the compliant certificate of the guide */
+const INS=o=>{o=Object.assign({title:'INSURANCE CERTIFICATE',issuer:'LC INSURANCE LTD · Insurance House, 48 Harbour Lane, London',no:'LCI-26-08841',under:'under Open Policy No. OP/LCI/2026/115',favour:'PC Beneficiary Ltd',
+ vessel:'OCEAN MERIDIAN',from:'Shanghai, China',to:'Dubai, UAE',shipbox:'18 October 2026',amount:'USD 275,000.00',cargo:'500 Peach Brand laptops with retina display and accessories',
+ conditions:'Institute Cargo Clauses (A) or (Air), as applicable, including Institute War Clauses (Cargo) and Institute Strikes Clauses (Cargo)',special:'Credit No. GBL/DXB/26/0730 · Cover irrespective of percentage',claims:'Claims payable in Dubai by Gulf Marine Survey Services',
+ counter:'This certificate is not valid unless countersigned by PC Beneficiary Ltd.',issue:'London, 17 October 2026',signed:'Helena Brooks, LC Insurance Ltd',cs:'Daniel Wu, PC Beneficiary Ltd',reverse:'For and on behalf of PC Beneficiary Ltd (endorsed in blank) · Daniel Wu'},o);
+ const row=(a,b,c,d)=>`<tr><td><b>${a}</b><br>${b}</td><td><b>${c}</b><br>${d}</td></tr>`;
+ return `<div class="dt">Insurance document presented</div><div class="lh">${o.issuer}</div><h4>${o.title}</h4>
+<p class="mono" style="font-size:13px">No. ${o.no} · ${o.under}</p>
+<p style="font-size:14px">This is to certify that we have insured the goods below in favour of <b>${o.favour}</b>.</p>
+<table>${row('Vessel / means of transport',o.vessel,'Date of shipment (assured\'s entry)',o.shipbox)}${row('From',o.from,'To',o.to)}
+${row('Currency and insured value',o.amount,'Description of cargo',o.cargo)}
+<tr><td colspan="2"><b>Conditions of insurance:</b> ${o.conditions}</td></tr>
+<tr><td colspan="2"><b>Additional / special conditions:</b> ${o.special}<br><span style="font-size:13px">${o.claims}</span></td></tr></table>
+<p style="font-size:13px">${o.counter}</p>
+<div class="sig"><div style="font-size:14px">Place and date of issue: <b>${o.issue}</b><br>Countersignature: <b>${o.cs||'(blank)'}</b></div><div style="font-size:14px;max-width:24em">Signed for the insurer: ${o.signed}<br><span class="scrawl">H. Brooks</span></div></div>
+${o.reverse!==null?`<p style="font-size:13px;border-top:1px dashed currentColor;padding-top:8px;margin-top:10px"><b>Reverse:</b> ${o.reverse||'(blank: no endorsement)'}</p>`:''}`};
+const BLDATE=F('B/L','Bill of lading','Shipped on board OCEAN MERIDIAN at\nShanghai 18 OCT 2026');
+
+/* ---------------- DATA: 4 sets x 5 cases ---------------- */
+const SETS=[
+{id:'s1',name:'Set 1',topic:'Type of document, issuer, signature and originals',paras:'K1–K7 · UCP Art. 28(a)–(d)',grounds:['g-covernote','g-certpolicy','g-broker','g-coins','g-orig','g-countersign'],cases:[
+ {id:'i1',title:'The broker\'s cover note',brief:'The credit asks for an insurance policy or certificate. The broker sends its confirmation of cover.',
+  lc:[C20,C46],
+  doc:INS({title:'COVER NOTE',issuer:'HARBOURLINE INSURANCE BROKERS',no:'HIB-CN-26-3381',under:'cover arranged with LC Insurance Ltd',signed:'R. Okafor, Harbourline Insurance Brokers, as agent for LC Insurance Ltd, the insurer'}),
+  pres:'All typed data agrees with the credit.',
+  ans:'D',g:'g-covernote',refs:['UCP Art. 28(c)','ISBP K1'],
+  why:'A cover note is a provisional confirmation that cover has been arranged, not the insurance contract. Article 28(c) says cover notes will not be accepted, whatever the rest of the document says.',
+  tip:'Even loose wording such as "evidence of insurance" does not let a cover note in.'},
+ {id:'i2',title:'A policy for a certificate',brief:'This credit asks only for an insurance certificate. A full policy is presented.',
+  lc:[C20,F(':46A:','Documents required','2. INSURANCE CERTIFICATE FOR 110 PCT OF\n   THE CIF VALUE, ICC (A) ...')],
+  doc:INS({title:'MARINE INSURANCE POLICY',no:'MP-26-5521',under:'single voyage policy'}),
+  pres:'All other data agrees with the credit.',
+  ans:'C',g:null,refs:['UCP Art. 28(d)','ISBP K1'],
+  why:'An insurance policy is acceptable in lieu of a certificate or a declaration under an open cover. The bigger document can always stand in for the smaller one.',
+  tip:'The reverse is not true: a certificate does not satisfy a credit asking for a policy.'},
+ {id:'i3',title:'Broker in its own name',brief:'The certificate is on a broker\'s stationery and signed by the broker.',
+  lc:[C20,C46],
+  doc:INS({issuer:'HARBOURLINE INSURANCE BROKERS',signed:'R. Okafor, Harbourline Insurance Brokers'}),
+  pres:'No insurer is named anywhere as the insurer.',
+  ans:'D',g:'g-broker',refs:['UCP Art. 28(a)','ISBP K2–K6'],
+  why:'An insurance document must be issued and signed by an insurance company, underwriter or their agent or proxy. A broker signing in its own capacity, with no named insurer, is none of these.',
+  tip:'"Harbourline, as agent for LC Insurance Ltd, the insurer" would comply.'},
+ {id:'i4',title:'Lead insurer for all',brief:'The cargo is shared among several insurers. One signs.',
+  lc:[C20,C46],
+  doc:INS({signed:'Helena Brooks, LC Insurance Ltd, leading insurer, for and on behalf of all co-insurers'}),
+  pres:'The other insurers and their shares are not listed.',
+  ans:'C',g:null,refs:['ISBP K7'],
+  why:'One document may cover several insurers when signed by one insurer for all, or by an agent for all. The co-insurers\' names and percentages need not be shown.',
+  tip:'Two separate certificates would each need to comply on their own.'},
+ {id:'i5',title:'One of two',brief:'Read the small print under the conditions.',
+  lc:[C20,C46],
+  doc:INS({counter:'This certificate is not valid unless countersigned by PC Beneficiary Ltd. Issued in TWO originals. This is ORIGINAL 1 of 2.'}),
+  pres:'Presented: ORIGINAL 1 of 2 only.',
+  ans:'D',g:'g-orig',refs:['UCP Art. 28(b)'],
+  why:'When the insurance document says it was issued in more than one original, all originals must be presented. The certificate says two originals were issued.',
+  tip:'The number of originals is often buried in the footnote.'}
+]},
+{id:'s2',name:'Set 2',topic:'Dates, claims and countersignature',paras:'K2–K6, K8–K11 · UCP Art. 28(e)',grounds:['g-afterdate','g-claimexpiry','g-countersign','g-shipbox','g-nodate','g-w2w'],cases:[
+ {id:'i6',title:'Issued two days after loading',brief:'The certificate was issued after shipment. Check the special conditions.',
+  lc:[C20,C46,BLDATE],
+  doc:INS({issue:'London, 20 October 2026',special:'Credit No. GBL/DXB/26/0730 · Cover effective from 16 October 2026 · Cover irrespective of percentage'}),
+  pres:'All other data agrees with the credit.',
+  ans:'C',g:null,refs:['UCP Art. 28(e)','ISBP K8–K11'],
+  why:'An insurance document dated after shipment is acceptable if it shows that cover was effective no later than the date of shipment. The notation shows cover from 16 October; shipment was 18 October.',
+  tip:'Take the shipment date from the bill of lading, not from the certificate\'s own box.'},
+ {id:'i7',title:'"Warehouse to warehouse"',brief:'Again issued after shipment, with a different clause.',
+  lc:[C20,C46,BLDATE],
+  doc:INS({issue:'London, 20 October 2026',special:'Credit No. GBL/DXB/26/0730 · Cover warehouse to warehouse · Cover irrespective of percentage'}),
+  pres:'All other data agrees with the credit.',
+  ans:'D',g:'g-afterdate',refs:['ISBP K8–K11','UCP Art. 28(e)'],
+  why:'"Warehouse to warehouse" describes how long cover lasts. It does not show that cover was effective on or before 18 October. With an issue date of 20 October, the document is dated after shipment.',
+  tip:'Look for "cover effective from (date)" or similar.'},
+ {id:'i8',title:'Claims within 60 days',brief:'The certificate was issued before shipment. Read the claims wording.',
+  lc:[C20,C46,BLDATE],
+  doc:INS({claims:'Claims payable in Dubai. Claims to be lodged within 60 days of issue of this certificate.'}),
+  pres:'All other data agrees with the credit.',
+  ans:'D',g:'g-claimexpiry',refs:['ISBP K8–K11'],
+  why:'An insurance document must not indicate an expiry date for presenting claims. A deadline of 60 days from issue is one.',
+  tip:'Do not confuse this with the general claims procedure, which is not examined.'},
+ {id:'i9',title:'Only a countersignature date',brief:'The issue date box is empty.',
+  lc:[C20,C46,BLDATE],
+  doc:INS({issue:'(blank)',cs:'Daniel Wu, PC Beneficiary Ltd, London, 16 October 2026'}),
+  pres:'All other data agrees with the credit.',
+  ans:'C',g:null,refs:['ISBP K8–K11'],
+  why:'When the document shows no issue date and no effective date other than a countersignature date, the countersignature date is the date of the document: 16 October, before shipment.',
+  tip:'Then compare that date with the B/L as usual.'},
+ {id:'i10',title:'"Not valid unless countersigned"',brief:'The form requires a countersignature by the beneficiary.',
+  lc:[C20,C46],
+  doc:INS({cs:''}),
+  pres:'The countersignature box is empty. The insurer has signed.',
+  ans:'D',g:'g-countersign',refs:['ISBP K2–K6'],
+  why:'When the document itself says it must be countersigned, it must be countersigned. An empty box leaves the document incomplete.',
+  tip:'Countersignature completes issue; endorsement transfers the right to claim.'}
+]},
+{id:'s3',name:'Set 3',topic:'Amount, currency, journey and franchise',paras:'K12–K15 · UCP Art. 28(f), (j)',grounds:['g-currency','g-amount','g-over','g-journey','g-excess','g-afterdate'],cases:[
+ {id:'i11',title:'Insured in sterling',brief:'The insurer is in London. Look at the currency.',
+  lc:[C20,C32,C46],
+  doc:INS({amount:'GBP 218,000.00'}),
+  pres:'At the day\'s rate, GBP 218,000 is worth more than USD 275,000.',
+  ans:'D',g:'g-currency',refs:['UCP Art. 28(f)(i)'],
+  why:'The amount of cover must be in the same currency as the credit. A USD credit needs USD cover, whatever the sterling figure is worth.',
+  tip:'Currency is checked before the amount.'},
+ {id:'i12',title:'Insured on the net invoice',brief:'The invoice deducts an advance payment. The beneficiary insured the net amount.',
+  lc:[C20,C32,C46],
+  doc:INS({amount:'USD 220,000.00'}),
+  pres:'Invoice: CIF value USD 250,000.00 less advance payment USD 50,000.00 = USD 200,000.00 claimed.',
+  ans:'D',g:'g-amount',refs:['ISBP K12–K15','UCP Art. 28(f)(ii)'],
+  why:'Cover is calculated on the gross value of the goods. A deduction for an advance payment does not reduce the value to insure. 110% × 250,000 = USD 275,000; 220,000 is short.',
+  tip:'110% of the net 200,000 is the trap answer.'},
+ {id:'i13',title:'Over-insured',brief:'The beneficiary added a margin.',
+  lc:[C20,C32,C46],
+  doc:INS({amount:'USD 300,000.00'}),
+  pres:'Invoice CIF value USD 250,000.00.',
+  ans:'C',g:null,refs:['ISBP K12–K15'],
+  why:'The percentage in the credit is a minimum, and there is no maximum. USD 300,000 is more than the required USD 275,000.',
+  tip:'Short by even a cent is a discrepancy; over is fine.'},
+ {id:'i14',title:'Factory to buyer\'s warehouse',brief:'The journey on the certificate is longer than the credit\'s.',
+  lc:[C20,C44E,C44F],
+  doc:INS({from:'Greentown warehouse, via Shanghai',to:'Dubai warehouse'}),
+  pres:'All other data agrees with the credit.',
+  ans:'C',g:null,refs:['UCP Art. 28(f)(iii)'],
+  why:'Cover must run at least from the place of shipment to the place of discharge stated in the credit. Warehouse to warehouse via Shanghai covers more than that.',
+  tip:'Cover from Ningbo, or to Muscat, would leave part of the journey uninsured.'},
+ {id:'i15',title:'A small excess',brief:'47A asks for cover irrespective of percentage.',
+  lc:[C20,C46,C47],
+  doc:INS({special:'Credit No. GBL/DXB/26/0730 · Subject to an excess of 1% of the insured value per claim'}),
+  pres:'All other data agrees with the credit.',
+  ans:'D',g:'g-excess',refs:['UCP Art. 28(j)','ISBP K12–K15'],
+  why:'"Irrespective of percentage" means no franchise or excess may apply. An excess of 1%, however small, is a deduction from claims.',
+  tip:'The document need not repeat the words "irrespective of percentage"; it just must not show a franchise or excess.'}
+]},
+{id:'s4',name:'Set 4',topic:'Risks, insured party, endorsement and premium',paras:'K16–K23 · UCP Art. 28(g)–(i)',grounds:['g-risks','g-exclusion','g-noendorse','g-special','g-premium','g-terms'],cases:[
+ {id:'i16',title:'War risks excluded',brief:'The credit requires ICC (A) plus war and strikes.',
+  lc:[C20,C46],
+  doc:INS({conditions:'Institute Cargo Clauses (A). War risks excluded. Including Institute Strikes Clauses (Cargo).'}),
+  pres:'All other data agrees with the credit.',
+  ans:'D',g:'g-risks',refs:['ISBP K16–K18','UCP Art. 28(g)'],
+  why:'The document must cover the risks the credit names. Excluding war risks takes away a required risk.',
+  tip:'Exclusion clauses are allowed only if they do not remove a required risk.'},
+ {id:'i17',title:'"All risks", with exclusions',brief:'A different credit asks for "all risks".',
+  lc:[C20,F(':46A:','Documents required','2. INSURANCE CERTIFICATE FOR 110 PCT OF\n   THE CIF VALUE COVERING ALL RISKS')],
+  doc:INS({conditions:'All risks of physical loss or damage from any external cause, excluding inherent vice and delay'}),
+  pres:'All other data agrees with the credit.',
+  ans:'C',g:null,refs:['UCP Art. 28(h)','UCP Art. 28(i)','ISBP K16–K18'],
+  why:'A credit asking for "all risks" is satisfied by any "all risks" clause, even one that excludes certain risks. ICC (A) would also do.',
+  tip:'ICC (B) or (C) are named-peril covers, not "all risks".'},
+ {id:'i18',title:'In the beneficiary\'s favour, blank reverse',brief:'The credit does not name the insured party but asks for endorsement in blank.',
+  lc:[C20,C46],
+  doc:INS({reverse:''}),
+  pres:'Certificate in favour of PC Beneficiary Ltd.',
+  ans:'D',g:'g-noendorse',refs:['ISBP K19–K21'],
+  why:'Claims are payable to the beneficiary. Without an endorsement in blank (or to the issuing bank or applicant), nobody else can claim after a loss. The credit also expressly requires the blank endorsement.',
+  tip:'In favour of the issuing bank, no endorsement would be needed under K19–K21.'},
+ {id:'i19',title:'Endorsed to the applicant',brief:'The reverse carries an endorsement. Read its form.',
+  lc:[C20,C46],
+  doc:INS({reverse:'Deliver to Computer Accessory Company. For and on behalf of PC Beneficiary Ltd · Daniel Wu'}),
+  pres:'The credit asks for the certificate "endorsed in blank".',
+  ans:'D',g:'g-special',refs:['ISBP K19–K21'],
+  why:'An endorsement naming a party is a special endorsement, not a blank one. It does not meet the credit\'s express requirement.',
+  tip:'Had the credit been silent, an endorsement to the applicant would have satisfied K19–K21.'},
+ {id:'i20',title:'"Not valid unless premium paid"',brief:'The certificate has a premium condition.',
+  lc:[C20,C46],
+  doc:INS({counter:'This certificate is not valid unless countersigned by PC Beneficiary Ltd and unless the premium has been paid.'}),
+  pres:'Nothing on the document says the premium is unpaid.',
+  ans:'C',g:null,refs:['ISBP K22–K23'],
+  why:'Premium wording is disregarded unless the document says it is not valid until the premium is paid AND shows that the premium has not been paid. Only the condition appears here.',
+  tip:'"Premium: OUTSTANDING" would complete the pair and make it discrepant.'}
+]}
+];
+const CASES=SETS.flatMap(s=>s.cases.map(c=>Object.assign(c,{set:s.id})));
+
+/* ---------------- DATA: flashcards ---------------- */
+const CARDS=[
+ {id:'f1',p:'K1 · Art. 28(c)–(d)',t:'Which documents?',q:'Policy, certificate, declaration, cover note',a:['Policy, certificate or declaration under open cover.','Cover notes are never accepted.','A policy may replace a certificate or declaration.','A certificate cannot replace a policy.']},
+ {id:'f2',p:'K2–K6 · Art. 28(a)',t:'Issuer and signature',q:'Who may sign?',a:['Insurance company, underwriter, or their agent or proxy.','Broker stationery is fine if signed for a named insurer.','Broker in its own name: discrepant.','Trading name OK if the company is identified elsewhere.']},
+ {id:'f3',p:'K2–K6',t:'Countersignature',q:'When is it required?',a:['When the form says "not valid unless countersigned".','Then the countersignature box must be completed.','Countersignature completes issue; endorsement transfers claims.']},
+ {id:'f4',p:'K7',t:'Co-insurance',q:'One document, several insurers',a:['Signed by one insurer for all, or an agent for all.','Names and shares of co-insurers not required.','Separate certificates: each must comply.']},
+ {id:'f5',p:'Art. 28(b)',t:'Originals',q:'How many must be presented?',a:['All originals the document says were issued.','No number stated: one original is enough.','Look for "original 1 of 2" in the footnote.']},
+ {id:'f6',p:'K8–K11 · Art. 28(e)',t:'Dates',q:'Insurance date vs shipment',a:['No later than the date of shipment on the transport document.','Later? Needs a notation that cover was effective by then.','"Warehouse to warehouse" is not such a notation.','No claims expiry date allowed.']},
+ {id:'f7',p:'K12–K15 · Art. 28(f)',t:'Amount and currency',q:'How much cover?',a:['Same currency as the credit.','Credit figure or % is a minimum; no maximum.','Silent: at least 110% of CIF / CIP value.','Gross value, not net of advances or discounts.']},
+ {id:'f8',p:'Art. 28(j)',t:'Franchise and excess',q:'"Irrespective of percentage"',a:['No franchise or excess may be shown.','The words need not be repeated.','Franchise: threshold. Excess: always deducted.','Different from the 110% cover figure.']},
+ {id:'f9',p:'Art. 28(f)(iii)',t:'Journey',q:'Which places?',a:['At least from 44A/44E to 44B/44F.','Wider cover (warehouse to warehouse) is fine.','Narrower or different places: discrepant.']},
+ {id:'f10',p:'K16–K18 · Art. 28(g)–(i)',t:'Risks',q:'All risks and exclusions',a:['Cover the risks the credit names.','"All risks": any all-risks clause, or ICC (A) / (Air).','Exclusion clauses allowed unless they remove a required risk.','"Usual risks": accepted as presented.']},
+ {id:'f11',p:'K19–K21',t:'Insured and endorsement',q:'Who can claim?',a:['"To order of X": X as insured is enough.','Credit silent: claims to beneficiary need endorsement in blank or to bank / applicant.','"Endorsed in blank" required: a special endorsement fails.']},
+ {id:'f12',p:'K22–K23',t:'General terms and premium',q:'What is not examined?',a:['General terms and claims procedure: not examined.','Premium wording disregarded unless BOTH: not valid until paid, and shown unpaid.','Typed fields are always examined.']}
+];
+
+/* ---------------- DATA: true / false ---------------- */
+const TF=[
+ {id:'t1',s:'A cover note is acceptable when the credit asks for "evidence of insurance".',a:false,r:'UCP Art. 28(c)',x:'Cover notes are not accepted.'},
+ {id:'t2',s:'An insurance policy may be presented when the credit asks for an insurance certificate.',a:true,r:'UCP Art. 28(d)',x:'A policy can always replace a certificate.'},
+ {id:'t3',s:'A broker signing in its own name satisfies Article 28(a).',a:false,r:'ISBP K2–K6',x:'It must sign as agent or proxy for a named insurer.'},
+ {id:'t4',s:'A co-insurance document must list every co-insurer and its share.',a:false,r:'ISBP K7',x:'Names and shares need not be shown.'},
+ {id:'t5',s:'If the certificate says it was issued in two originals, both must be presented.',a:true,r:'UCP Art. 28(b)',x:'All originals issued must be presented.'},
+ {id:'t6',s:'"Warehouse to warehouse" shows that cover was effective from the date of shipment.',a:false,r:'ISBP K8–K11',x:'It describes duration, not the effective date.'},
+ {id:'t7',s:'An insurance certificate may state a deadline for lodging claims.',a:false,r:'ISBP K8–K11',x:'No expiry date for claims may be shown.'},
+ {id:'t8',s:'When the credit is silent, cover must be at least 110% of the CIF or CIP value.',a:true,r:'UCP Art. 28(f)(ii)',x:'That is the default minimum.'},
+ {id:'t9',s:'Insuring more than the required percentage is a discrepancy.',a:false,r:'ISBP K12–K15',x:'There is no maximum.'},
+ {id:'t10',s:'Cover may be calculated on the invoice value net of an advance payment.',a:false,r:'ISBP K12–K15',x:'Cover is on the gross value of the goods.'},
+ {id:'t11',s:'"Irrespective of percentage" means the certificate must not show a franchise or excess.',a:true,r:'UCP Art. 28(j)',x:'And it need not repeat the phrase.'},
+ {id:'t12',s:'Institute Cargo Clauses (B) satisfy a credit requiring "all risks".',a:false,r:'UCP Art. 28(h), ISBP K16–K18',x:'ICC (A) or an all-risks clause is needed.'},
+ {id:'t13',s:'An "all risks" clause with listed exclusions satisfies a credit requiring "all risks".',a:true,r:'UCP Art. 28(h)–(i)',x:'Exclusions are allowed.'},
+ {id:'t14',s:'When the credit is silent on the insured, a certificate in favour of the beneficiary needs an endorsement.',a:true,r:'ISBP K19–K21',x:'In blank, or to the issuing bank or applicant.'},
+ {id:'t15',s:'"Premium as arranged" makes the certificate discrepant.',a:false,r:'ISBP K22–K23',x:'Premium wording is disregarded unless it is a condition AND shown unpaid.'}
+];
+
+/* ---------------- STATE ---------------- */
+const KEY='isbp821_g10_insurance_v1';
+const GOAL=10;
+const blank=()=>({v:1,xp:0,cases:{},draft:{},cards:{},tf:{},tfStreak:0,tfBest:0,days:{},bonus:{},view:'sim',set:'s1',idx:0,flipped:{},cf:'all'});
+let S=blank();
+try{const raw=localStorage.getItem(KEY);if(raw){const p=JSON.parse(raw);if(p&&p.v===1)S=Object.assign(blank(),p);}}catch(e){}
+if(window.claude?.hot?.data?.v===1)S=Object.assign(blank(),window.claude.hot.data);
+window.claude?.hot?.snapshot?.(()=>S);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const dkey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>dkey(new Date());
+function streak(){let d=new Date();if(!S.days[dkey(d)])d.setDate(d.getDate()-1);let n=0;while(S.days[dkey(d)]){n++;d.setDate(d.getDate()-1)}return n}
+function activity(){const t=today();const before=S.days[t]||0;S.days[t]=before+1;if(before+1===GOAL)toast('Daily goal reached. Streak: '+streak()+' day'+(streak()===1?'':'s'))}
+const RANKS=[[0,'Trainee'],[150,'Junior checker'],[400,'Document checker'],[700,'Senior checker'],[1000,'CDCS ready']];
+const rank=x=>RANKS.filter(r=>x>=r[0]).pop()[1];
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2400)}
+
+/* ---------------- HEADER ---------------- */
+function header(){
+ $('sXp').textContent=S.xp+' XP';$('sRank').textContent=rank(S.xp);
+ const st=streak();$('sStreak').textContent=st+(st===1?' day':' days');
+ let w='';for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=dkey(d);w+=`<i class="${S.days[k]?'on':''} ${i===0?'today':''}" title="${k}"></i>`}
+ $('sWeek').innerHTML=w;
+ const g=Math.min(S.days[today()]||0,GOAL);$('sGoal').textContent=g+' / '+GOAL;$('sGoalBar').style.width=(g/GOAL*100)+'%';
+ const done=Object.keys(S.cases).length,cards=Object.values(S.cards).filter(Boolean).length,tf=Object.keys(S.tf).length;
+ const right=CASES.filter(c=>S.cases[c.id]?.correct).length+cards+TF.filter(q=>S.tf[q.id]===q.a).length;
+ $('sMastery').textContent=Math.round(right/(CASES.length+CARDS.length+TF.length)*100)+'%';
+ $('nSim').textContent=done+'/'+CASES.length;$('nCards').textContent=cards+'/'+CARDS.length;$('nTf').textContent=tf+'/'+TF.length;
+}
+
+/* ---------------- VIEWS ---------------- */
+function show(v){S.view=v;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));
+ ['sim','cards','tf','rep'].forEach(k=>$('v-'+k).hidden=k!==v);
+ if(v==='cards')renderCards();if(v==='tf')renderTF();if(v==='rep')renderRep();save()}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.v)));
+
+/* ---------------- SIMULATOR ---------------- */
+const curSet=()=>SETS.find(s=>s.id===S.set)||SETS[0];
+const curCase=()=>curSet().cases[S.idx]||curSet().cases[0];
+function renderSets(){$('sets').innerHTML=SETS.map(s=>{const d=s.cases.filter(c=>S.cases[c.id]).length,r=s.cases.filter(c=>S.cases[c.id]?.correct).length;
+ return `<button class="setb" data-s="${s.id}" aria-pressed="${s.id===S.set}"><b>${s.name}: ${s.topic}</b><span>${s.paras} · ${r}/${s.cases.length} correct${S.bonus[s.id]?' · clean set':''}</span><div class="bar"><i style="width:${d/s.cases.length*100}%"></i></div></button>`}).join('');
+ document.querySelectorAll('.setb').forEach(b=>b.addEventListener('click',()=>{S.set=b.dataset.s;S.idx=0;renderSim();save()}))}
+function renderSim(){
+ renderSets();const s=curSet(),c=curCase();
+ $('cTitle').textContent=`Case ${S.idx+1} of ${s.cases.length}: ${c.title}`;
+ $('dots').innerHTML=s.cases.map((x,i)=>{const r=S.cases[x.id];return `<button class="${i===S.idx?'cur':''} ${r?(r.correct?'ok':'no'):''}" data-i="${i}" aria-label="Case ${i+1}${r?(r.correct?', correct':', missed'):''}">${i+1}</button>`}).join('');
+ document.querySelectorAll('#dots button').forEach(b=>b.addEventListener('click',()=>{S.idx=+b.dataset.i;renderSim();save()}));
+ $('cBrief').textContent=c.brief;
+ const lb=s.labels||['Compliant: honour','Discrepant: refuse'];$('bC').textContent=lb[0];$('bD').textContent=lb[1];
+ $('gLab').textContent=s.glabel||'Ground for refusal (UCP 600 Article 16 notice)';
+ $('gSel').innerHTML='<option value="">Select from '+s.grounds.length+' options…</option>'+s.grounds.map(id=>`<option value="${id}">${GLABEL[id]}</option>`).join('');
+ $('cLc').innerHTML=c.lc.map(f=>`<div class="fld"><span class="t">${f.t}</span><span><span class="n">${f.n}</span><span class="v">${f.v}</span></span></div>`).join('');
+ $('cDoc').innerHTML=c.doc;$('cPres').textContent=c.pres;
+ const dr=S.draft[c.id]||{};
+ $('bC').setAttribute('aria-pressed',dr.choice==='C');$('bD').setAttribute('aria-pressed',dr.choice==='D');
+ $('gWrap').hidden=dr.choice!=='D';$('gSel').value=dr.g||'';
+ updSubmit();
+ const r=S.cases[c.id];$('hint').textContent=r?'Already scored. You can try again for practice; XP is not added twice.':'First attempt earns XP: 20 for the right decision, 10 more for the right ground.';
+ $('fb').innerHTML=dr.shown?feedback(c,dr):'';
+ bindNext();
+}
+function updSubmit(){const c=curCase(),dr=S.draft[c.id]||{};$('bSubmit').disabled=!(dr.choice==='C'||(dr.choice==='D'&&dr.g))}
+function setChoice(v){const c=curCase();S.draft[c.id]=Object.assign({},S.draft[c.id],{choice:v,shown:false});if(v==='C')S.draft[c.id].g='';renderSim();save()}
+$('bC').addEventListener('click',()=>setChoice('C'));$('bD').addEventListener('click',()=>setChoice('D'));
+$('gSel').addEventListener('change',e=>{const c=curCase();S.draft[c.id]=Object.assign({},S.draft[c.id],{g:e.target.value,shown:false});$('fb').innerHTML='';updSubmit();save()});
+$('bSubmit').addEventListener('click',()=>{
+ const c=curCase(),dr=S.draft[c.id];if(!dr)return;
+ const decOk=dr.choice===c.ans,gOk=c.ans==='D'?dr.g===c.g:true,correct=decOk&&gOk;
+ dr.shown=true;
+ if(!S.cases[c.id]){
+  const pts=(decOk?20:0)+(decOk&&c.ans==='D'&&gOk?10:0);
+  S.cases[c.id]={choice:dr.choice,g:dr.g||null,decOk,correct,pts,at:Date.now()};S.xp+=pts;activity();
+  const s=curSet();if(!S.bonus[s.id]&&s.cases.every(x=>S.cases[x.id]?.correct)){S.bonus[s.id]=true;S.xp+=50;toast(s.name+' cleared without a miss: +50 XP bonus')}
+  else toast(pts?'+'+pts+' XP':'No XP this time. Read the explanation below.');
+ }
+ header();renderSim();save();$('fb').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
+});
+function feedback(c,dr){
+ const decOk=dr.choice===c.ans,gOk=c.ans==='D'?dr.g===c.g:true,ok=decOk&&gOk;
+ let head,line='';const hd=curSet().handling;
+ if(hd){
+  if(ok)head=c.ans==='C'?'Correct: the bank handled it properly':'Correct: you spotted what is wrong';
+  else if(!decOk&&c.ans==='C'){head='Not quite: this treatment is correct';line=`<p>You challenged it on: <i>${GLABEL[dr.g]||'—'}</i>.</p>`}
+  else if(!decOk){head='Missed error';line=`<p>What is wrong: <b>${GLABEL[c.g]}</b></p>`}
+  else{head='Right call, wrong reason';line=`<p>You chose: <i>${GLABEL[dr.g]}</i>. What is actually wrong: <b>${GLABEL[c.g]}</b>.</p>`}
+ } else {
+ if(ok)head=c.ans==='C'?'Correct: the presentation complies':'Correct: discrepant, and the right ground';
+ else if(!decOk&&c.ans==='C'){head='False refusal: this presentation complies';line=`<p>You refused on: <i>${GLABEL[dr.g]||'—'}</i>. Refusing a compliant presentation exposes the bank to a wrongful dishonour.</p>`}
+ else if(!decOk){head='Missed discrepancy';line=`<p>The ground you should have raised: <b>${GLABEL[c.g]}</b></p>`}
+ else{head='Right decision, wrong ground';line=`<p>You chose: <i>${GLABEL[dr.g]}</i>. The ground that applies: <b>${GLABEL[c.g]}</b>. An Article 16 notice must state each discrepancy correctly.</p>`}
+ }
+ const last=S.idx===curSet().cases.length-1,si=SETS.indexOf(curSet());
+ const nextLbl=last?(si<SETS.length-1?'Go to '+SETS[si+1].name+' →':'See my progress →'):'Next case →';
+ return `<div class="fb ${ok?'ok':'no'}"><h3>${head}</h3>${line}<p>${c.why}</p><div>${c.refs.map(r=>`<span class="ref">${r}</span>`).join('')}</div><div class="tip"><b>Exam tip.</b> ${c.tip}</div><div class="go"><button class="btn" id="bNext">${nextLbl}</button><button class="btn ghost" id="bRetry">Try again</button></div></div>`;
+}
+function bindNext(){const n=$('bNext');if(!n)return;
+ n.addEventListener('click',()=>{const s=curSet(),si=SETS.indexOf(s);if(S.idx<s.cases.length-1)S.idx++;else if(si<SETS.length-1){S.set=SETS[si+1].id;S.idx=0}else{show('rep');return}renderSim();save();scrollTo({top:0,behavior:'smooth'})});
+ $('bRetry').addEventListener('click',()=>{const c=curCase();S.draft[c.id]={};renderSim();save()})}
+
+/* ---------------- FLASHCARDS ---------------- */
+function renderCards(){
+ document.querySelectorAll('#cf button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===S.cf));
+ const list=CARDS.filter(c=>S.cf==='all'||(S.cf==='done')===!!S.cards[c.id]);
+ $('cards').innerHTML=list.length?list.map(c=>{const back=S.flipped[c.id],l=!!S.cards[c.id];
+  return `<div class="card ${l?'learned':''}"><button class="face ${back?'back':'front'}" data-c="${c.id}" aria-label="${back?'Show question':'Show answer'} for ${c.t}">${back?`<small>${c.p} · key points</small><ul>${c.a.map(x=>`<li>${x}</li>`).join('')}</ul>`:`<small>${c.p}</small><h3>${c.t}</h3><p>${c.q}</p>`}</button>
+  <div class="foot"><label class="chk"><input type="checkbox" data-l="${c.id}" ${l?'checked':''}> I learned this</label><span class="hint">${back?'Tap card to turn back':'Tap card for answer'}</span></div></div>`}).join(''):`<p class="hint">${S.cf==='done'?'No cards marked as learned yet.':'Every card is learned. Well done.'}</p>`;
+ document.querySelectorAll('.face').forEach(b=>b.addEventListener('click',()=>{S.flipped[b.dataset.c]=!S.flipped[b.dataset.c];renderCards();save()}));
+ document.querySelectorAll('[data-l]').forEach(i=>i.addEventListener('change',()=>{const id=i.dataset.l;
+  if(i.checked){S.cards[id]=true;S.cardXp=S.cardXp||{};if(!S.cardXp[id]){S.cardXp[id]=1;S.xp+=10;activity();toast('+10 XP · card learned')}}else delete S.cards[id];
+  header();renderCards();save()}));
+}
+document.querySelectorAll('#cf button').forEach(b=>b.addEventListener('click',()=>{S.cf=b.dataset.f;renderCards();save()}));
+
+/* ---------------- TRUE / FALSE ---------------- */
+function renderTF(){
+ $('tfStreak').textContent=S.tfStreak;$('tfBest').textContent=S.tfBest;
+ $('tfList').innerHTML=TF.map((q,i)=>{const u=S.tf[q.id],done=u!==undefined,ok=u===q.a;
+  const cls=v=>!done?'':(v===q.a?'right':(v===u?'wrong':''));
+  return `<div class="tfq ${done?(ok?'ok':'no'):''}"><span class="num">${i+1}</span><div class="st">${q.s}</div>
+  <div class="tfb"><button data-q="${q.id}" data-a="1" class="${cls(true)}" ${done?'disabled':''}>True</button><button data-q="${q.id}" data-a="0" class="${cls(false)}" ${done?'disabled':''}>False</button></div>
+  ${done?`<div class="tfx"><b>${ok?'Correct.':'Not quite.'}</b> The statement is ${q.a?'TRUE':'FALSE'}. ${q.x} <span class="ref">${q.r}</span></div>`:''}</div>`}).join('')+
+  `<div class="go"><button class="btn ghost" id="bTfReset">Clear my answers and drill again</button><span class="hint">XP is only given the first time each statement is answered correctly.</span></div>`;
+ document.querySelectorAll('.tfb button').forEach(b=>b.addEventListener('click',()=>{
+  const q=TF.find(x=>x.id===b.dataset.q),v=b.dataset.a==='1';if(S.tf[q.id]!==undefined)return;
+  S.tf[q.id]=v;S.tfXp=S.tfXp||{};activity();
+  if(v===q.a){S.tfStreak++;S.tfBest=Math.max(S.tfBest,S.tfStreak);if(!S.tfXp[q.id]){S.tfXp[q.id]=1;S.xp+=15;toast('Correct · +15 XP · streak '+S.tfStreak)}else toast('Correct · streak '+S.tfStreak)}
+  else{S.tfStreak=0;toast('Not quite: read the explanation')}
+  header();renderTF();save()}));
+ $('bTfReset').addEventListener('click',()=>{S.tf={};S.tfStreak=0;header();renderTF();save()});
+}
+
+/* ---------------- REPORT ---------------- */
+function renderRep(){
+ const scored=CASES.filter(c=>S.cases[c.id]),right=scored.filter(c=>S.cases[c.id].correct).length;
+ const falseRef=scored.filter(c=>c.ans==='C'&&S.cases[c.id].choice==='D'&&!SETS.find(x=>x.id===c.set).handling).length;
+ const tfA=TF.filter(q=>S.tf[q.id]!==undefined),tfR=tfA.filter(q=>S.tf[q.id]===q.a).length;
+ const cards=Object.values(S.cards).filter(Boolean).length;
+ $('repTiles').innerHTML=`<div class="tile"><b>${scored.length?Math.round(right/scored.length*100):0}%</b><span>Case accuracy (first attempts, ${scored.length} of ${CASES.length} done)</span></div><div class="tile"><b>${falseRef}</b><span>False refusals of compliant presentations</span></div><div class="tile"><b>${streak()}</b><span>Day learning streak · ${S.xp} XP · ${rank(S.xp)}</span></div>`;
+ const rows=SETS.map(s=>{const n=s.cases.filter(c=>S.cases[c.id]?.correct).length;return [s.name+': '+s.topic,n,s.cases.length]});
+ rows.push(['Flashcards learned',cards,CARDS.length],['True or false correct',tfR,TF.length]);
+ $('repRows').innerHTML=rows.map(r=>`<div class="prow"><span>${r[0]}</span><div class="bar"><i style="width:${r[1]/r[2]*100}%"></i></div><em>${r[1]} / ${r[2]}</em></div>`).join('');
+ const miss=CASES.filter(c=>S.cases[c.id]&&!S.cases[c.id].correct).map(c=>{const s=SETS.find(x=>x.id===c.set);return `<div class="miss"><span><b>${s.name}, ${c.title}</b><br><span class="hint">${c.refs.join(' · ')}</span></span><button class="btn ghost" data-go="${c.id}">Review case</button></div>`});
+ const tfm=TF.filter(q=>S.tf[q.id]!==undefined&&S.tf[q.id]!==q.a).map(q=>`<div class="miss"><span>${q.s}<br><span class="hint">Answer: ${q.a?'True':'False'} · ${q.r}</span></span></div>`);
+ $('repMiss').innerHTML=(miss.concat(tfm).join(''))||'<p class="hint">No misses recorded yet. Cases and statements you get wrong will appear here for revision.</p>';
+ document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{const c=CASES.find(x=>x.id===b.dataset.go);S.set=c.set;S.idx=curSet().cases.indexOf(c);S.draft[c.id]={};show('sim');renderSim();scrollTo({top:0})}));
+}
+$('bCopy').addEventListener('click',async()=>{
+ const scored=CASES.filter(c=>S.cases[c.id]),right=scored.filter(c=>S.cases[c.id].correct).length;
+ const txt=`ISBP 821 Mini Guide 10 – Insurance\nXP: ${S.xp} (${rank(S.xp)}) · Streak: ${streak()} days\nCases: ${right}/${CASES.length} correct (${scored.length} attempted)\nFlashcards learned: ${Object.values(S.cards).filter(Boolean).length}/${CARDS.length}\nTrue/false correct: ${TF.filter(q=>S.tf[q.id]===q.a).length}/${TF.length}`;
+ try{await navigator.clipboard.writeText(txt);toast('Summary copied')}catch(e){toast('Copy was blocked by the browser')}
+});
+$('bReset').addEventListener('click',()=>{$('resetAsk').hidden=false});
+$('bResetNo').addEventListener('click',()=>{$('resetAsk').hidden=true});
+$('bResetYes').addEventListener('click',()=>{S=blank();save();$('resetAsk').hidden=true;header();renderSim();show('rep');toast('Progress cleared')});
+
+/* ---------------- BOOT ---------------- */
+header();renderSim();show(S.view||'sim');
+}
+</script>
+</body>
+</html>
