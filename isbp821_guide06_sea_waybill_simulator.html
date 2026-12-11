@@ -48,6 +48,16 @@ a.promo{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-cont
 a.promo b{color:var(--gold)}
 a.promo span.cta{background:var(--gold);color:#16233d;font-weight:900;border-radius:999px;padding:6px 14px;white-space:nowrap}
 a.promo:hover span.cta{background:#e0b45a}
+.promo2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.promo2 a.promo{margin-bottom:0;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:10px}
+.promo2 a.promo small{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:900;color:rgba(255,255,255,.7);margin-bottom:3px}
+.promo2 a.free{background:rgba(70,170,120,.16);border-color:rgba(90,190,140,.6)}
+.promo2 a.free b{color:#8fe0b5}
+.promo2 a.free span.cta{background:#3fae7a;color:#fff}
+.promo2 a.free:hover span.cta{background:#52c08c}
+.promo2 a.free small.badge{display:table;background:#3fae7a;color:#fff;padding:3px 9px;border-radius:999px;letter-spacing:.14em;margin-bottom:6px;box-shadow:0 0 0 3px rgba(63,174,122,.25)}
+.promo2 em.pills{display:block;font-style:normal;font-weight:800;font-size:12.5px;letter-spacing:.04em;color:#e8c27a;margin-top:6px}
+@media (max-width:640px){.promo2{grid-template-columns:1fr}}
 nav{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:14px}
 nav button{background:transparent;color:#dfe5f0;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:9px 16px;min-height:44px;font-weight:700;font-size:15px}
 nav button[aria-selected=true]{background:#fff;color:var(--navy);border-color:#fff}
@@ -179,7 +189,10 @@ footer{border-top:1px solid var(--line);padding-block:18px 28px;font-size:14px;c
         <div class="stat"><b id="sMastery">0%</b><span>Guide mastery</span></div>
       </div>
     </div>
-    <a class="promo" href="https://nas.com/pursue/challenges/get-ready-for-cdcs-in-100-days/home" target="_blank" rel="noopener"><span>Get more practical guides and simulation exercises from <b>Get Ready for CDCS in 100 Days</b>, the Pursue Academia study roadmap.</span><span class="cta">Join the 100-day challenge →</span></a>
+    <div class="promo2">
+    <a class="promo free" href="https://nas.com/pursue/community" target="_blank" rel="noopener"><span><small class="badge">FREE ACCESS</small><b>Join the community</b> for trade finance job updates, sample simulators and guides.</span><span class="cta">Join the community free →</span></a>
+    <a class="promo" href="https://nas.com/pursue/challenges/get-ready-for-cdcs-in-100-days/home" target="_blank" rel="noopener"><span><small>Your CDCS plan</small><b>Get Ready for CDCS in 100 Days</b>: a focused 100-day plan to help you ace the CDCS certification.<em class="pills">Study Plan | Resources | Mentoring</em></span><span class="cta">Join the 100-day challenge →</span></a>
+    </div>
     <nav role="tablist" aria-label="Sections">
       <button role="tab" id="tab-sim" data-v="sim">Examination simulator<small id="nSim">0/20</small></button>
       <button role="tab" id="tab-cards" data-v="cards">Flashcards<small id="nCards">0/12</small></button>
