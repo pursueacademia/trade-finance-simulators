@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UCP 600 Articles 13–18 Simulator | Reimbursement, Examination, Refusal Notices, Originals and Invoices</title>
+<meta name="seo:pa" content="1">
+<meta name="description" content="Practise UCP 600 Articles 13–18 on realistic cases: bank-to-bank reimbursement, the standard for examination, complying presentation, refusal notices, originals and copies, and the commercial invoice. Free CDCS practice.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pursueacademia.github.io/trade-finance-simulators/ucp600_guide03_articles_13_18_simulator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pursue Academia">
+<meta property="og:title" content="UCP 600 Articles 13–18 Simulator | Reimbursement, Examination, Refusal Notices, Originals and Invoices">
+<meta property="og:description" content="Practise UCP 600 Articles 13–18 on realistic cases: bank-to-bank reimbursement, the standard for examination, complying presentation, refusal notices, originals and copies, and the commercial invoice. Free CDCS practice.">
+<meta property="og:url" content="https://pursueacademia.github.io/trade-finance-simulators/ucp600_guide03_articles_13_18_simulator.html">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "UCP 600 Articles 13–18 Simulator | Reimbursement, Examination, Refusal Notices, Originals and Invoices", "description": "Practise UCP 600 Articles 13–18 on realistic cases: bank-to-bank reimbursement, the standard for examination, complying presentation, refusal notices, originals and copies, and the commercial invoice. Free CDCS practice.", "url": "https://pursueacademia.github.io/trade-finance-simulators/ucp600_guide03_articles_13_18_simulator.html", "learningResourceType": "Interactive simulation", "educationalLevel": "Professional", "inLanguage": "en", "isAccessibleForFree": true, "about": "UCP 600 Articles 13–18", "teaches": "UCP 600 Articles 13–18 (reimbursement, examination, complying presentation, refusal, originals, commercial invoice) for the CDCS (Certified Documentary Credit Specialist) exam", "provider": {"@type": "Organization", "name": "Pursue Academia", "url": "https://nas.com/pursue/community"}}</script>
+<meta name="claude:search" content="A gamified practice page for UCP 600 Articles 13–18 (CDCS Mini Study Guide 3). Learners examine fictional documents and bank messages, decide compliant or discrepant (or whether a bank's position or refusal notice is right) and pick the reason from a short list, flip flashcards on reimbursement, examination, refusal notices, originals and invoices, and answer a true/false drill. It tracks XP, a daily learning streak and progress, in navy and gold.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Lato:wght@400;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* UCP 600 Mini Guide 3 simulator, built on the Pursue Academia ISBP 821 simulator template
+   VOICE everyday learning: a calm, exam-serious practice desk
+   IDEA a bank's document examination desk: MT700 on the left, the presented document on the right, a decision slip below
+   PICTURE the live case itself (credit terminal + paper document), large at the top of each view
+   COLOUR Pursue Academia guide covers: navy #1c3157 dominant, gold #c9962f accent, white paper; green/red only for verdicts
+   TYPE Lora (guide titles) + Lato (guide body) + JetBrains Mono for SWIFT fields
+   LAYOUT laptop: header band, tabs, two-column desk with decision slip under it; phone: stacked credit, document, decision */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1626);--ink:light-dark(#16233d,#e6ebf3);--soft:light-dark(#55627a,#a8b3c6);
+--navy:#1c3157;--navy2:light-dark(#243c69,#1a2a48);--gold:#c9962f;--goldInk:light-dark(#8a6418,#e0b45a);
+--line:light-dark(#d9dee7,#2a3854);--tint:light-dark(#f2f4f8,#152038);--paper:light-dark(#ffffff,#f4f1e8);--paperInk:#1b2436;
+--ok:light-dark(#1f7a4d,#4fc08a);--okBg:light-dark(#e7f5ee,#0f2e22);--bad:light-dark(#b3261e,#ff7b72);--badBg:light-dark(#fbeceb,#3a1513)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Lato,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lora,Georgia,serif;line-height:1.1;letter-spacing:-.01em;margin:0}
+button,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+header{background:var(--navy);color:#fff}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;padding-block:22px 18px}
+.kick{color:var(--gold);font-weight:700;font-size:14px}
+header h1{font-size:clamp(26px,3.4vw,38px);margin-top:4px}
+.sub{color:#c8d1e2;font-size:15px;margin-top:6px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:8px 12px;min-width:118px}
+.stat b{display:block;font-size:22px;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:#c8d1e2}
+.week{display:flex;gap:4px;margin-top:6px}
+.week i{width:14px;height:14px;border-radius:4px;background:rgba(255,255,255,.15);display:block}
+.week i.on{background:var(--gold)}
+.week i.today{outline:2px solid #fff;outline-offset:1px}
+.goal{height:6px;border-radius:3px;background:rgba(255,255,255,.15);margin-top:8px;overflow:hidden}
+.goal i{display:block;height:100%;background:var(--gold);width:0;transition:width .4s}
+a.promo{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;background:rgba(201,150,47,.14);border:1px solid rgba(201,150,47,.55);border-radius:12px;padding:10px 14px;margin-bottom:14px;color:#fff;text-decoration:none;font-size:15px}
+a.promo b{color:var(--gold)}
+a.promo span.cta{background:var(--gold);color:#16233d;font-weight:900;border-radius:999px;padding:6px 14px;white-space:nowrap}
+a.promo:hover span.cta{background:#e0b45a}
+.promo2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.promo2 a.promo{margin-bottom:0;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:10px}
+.promo2 a.promo small{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:900;color:rgba(255,255,255,.7);margin-bottom:3px}
+.promo2 a.free{background:rgba(70,170,120,.16);border-color:rgba(90,190,140,.6)}
+.promo2 a.free b{color:#8fe0b5}
+.promo2 a.free span.cta{background:#3fae7a;color:#fff}
+.promo2 a.free:hover span.cta{background:#52c08c}
+.promo2 a.free small.badge{display:table;background:#3fae7a;color:#fff;padding:3px 9px;border-radius:999px;letter-spacing:.14em;margin-bottom:6px;box-shadow:0 0 0 3px rgba(63,174,122,.25)}
+.promo2 em.pills{display:block;font-style:normal;font-weight:800;font-size:12.5px;letter-spacing:.04em;color:#e8c27a;margin-top:6px}
+@media (max-width:640px){.promo2{grid-template-columns:1fr}}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:14px}
+nav button{background:transparent;color:#dfe5f0;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:9px 16px;min-height:44px;font-weight:700;font-size:15px}
+nav button[aria-selected=true]{background:#fff;color:var(--navy);border-color:#fff}
+nav small{font-weight:400;opacity:.8;margin-left:6px}
+main{padding-block:24px 48px}
+.view[hidden]{display:none}
+.sets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.setb{text-align:left;background:var(--tint);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--ink);min-height:44px}
+.setb[aria-pressed=true]{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy);background:light-dark(#fff,#1c2a48)}
+.setb b{display:block;font-size:15px}
+.setb span{font-size:13px;color:var(--soft)}
+.bar{height:5px;border-radius:3px;background:var(--line);margin-top:7px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold)}
+.casehead{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+.casehead h2{font-size:clamp(22px,2.4vw,28px)}
+.dots{display:flex;gap:6px}
+.dots button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;font-size:14px}
+.dots button.cur{border:2px solid var(--navy);color:var(--navy)}
+:root[data-theme=dark] .dots button.cur{border-color:var(--gold);color:var(--gold)}
+.dots button.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.dots button.no{background:var(--bad);color:#fff;border-color:var(--bad)}
+.brief{color:var(--soft);margin:0 0 14px;max-width:75ch}
+.desk{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;align-items:stretch}
+.swift{background:#0f1b33;color:#dfe6f2;border-radius:14px;padding:16px;font:14px/1.5 'JetBrains Mono',monospace}
+.swift h3{font:700 13px Lato,sans-serif;color:var(--gold);margin-bottom:10px}
+.fld{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px solid rgba(255,255,255,.08)}
+.fld .t{color:var(--gold)}
+.fld .n{display:block;color:#93a3bf;font-size:12px;font-family:Lato,sans-serif}
+.fld .v{white-space:pre-wrap;overflow-wrap:anywhere}
+.paper{background:var(--paper);color:var(--paperInk);border:1px solid #cfd5df;border-radius:6px;padding:20px 22px;box-shadow:0 10px 24px -12px rgba(20,30,60,.35);position:relative}
+.paper .dt{font:700 13px Lato,sans-serif;color:#6b7487;margin-bottom:8px}
+.paper h4{font:700 18px Lora,serif;margin:0 0 4px;color:#1c3157}
+.paper .lh{font-weight:900;color:#1c3157;border-bottom:2px solid #1c3157;padding-bottom:6px;margin-bottom:10px}
+.paper p{margin:6px 0}
+.paper table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+.paper td,.paper th{border:1px solid #d5dae3;padding:5px 7px;text-align:left;vertical-align:top}
+.paper td.r{text-align:right;white-space:nowrap}
+.paper .mono{font-family:'JetBrains Mono',monospace;font-size:13px}
+.paper .sig{margin-top:12px;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between}
+.paper .scrawl{font:italic 600 20px Lora,serif;color:#24407a}
+.paper .stamp{display:inline-block;border:2px solid #9b2c2c;color:#9b2c2c;border-radius:8px;padding:3px 8px;font:700 12px Lato,sans-serif;transform:rotate(-4deg)}
+.paper .box{border:1px dashed #9aa4b5;border-radius:4px;padding:8px;min-height:44px;font-size:13px;color:#6b7487}
+.paper s{color:#9b2c2c}
+.paper .hand{font:italic 600 15px Lora,serif;color:#24407a}
+.pres{margin-top:10px;font-size:14px;background:var(--tint);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.slip{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--tint)}
+.slip h3{font-size:19px;margin-bottom:10px}
+.choice{display:flex;gap:10px;flex-wrap:wrap}
+.choice button{flex:1 1 200px;min-height:48px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:900;font-size:16px}
+.choice button[aria-pressed=true].c{border-color:var(--ok);background:var(--okBg);color:var(--ok)}
+.choice button[aria-pressed=true].d{border-color:var(--bad);background:var(--badBg);color:var(--bad)}
+label.lab{display:block;font-weight:700;margin:14px 0 6px}
+select{width:100%;font-size:16px;min-height:46px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.go{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{min-height:46px;padding:10px 20px;border-radius:10px;border:0;background:var(--navy);color:#fff;font-weight:900}
+:root[data-theme=dark] .btn{background:var(--gold);color:#16233d}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.hint{font-size:14px;color:var(--soft)}
+.fb{margin-top:16px;border-radius:14px;padding:16px 18px;border:1px solid}
+.fb.ok{background:var(--okBg);border-color:var(--ok)}
+.fb.no{background:var(--badBg);border-color:var(--bad)}
+.fb h3{font-size:20px;margin-bottom:6px}
+.fb.ok h3{color:var(--ok)}.fb.no h3{color:var(--bad)}
+.fb p{margin:6px 0}
+.ref{display:inline-block;font-size:13px;font-weight:700;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:2px 10px;margin:4px 6px 0 0}
+.tip{margin-top:8px;padding:8px 12px;border-left:3px solid var(--gold);background:var(--bg);border-radius:0 8px 8px 0;font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+.card .face{padding:16px;flex:1;min-height:190px;cursor:pointer;border:0;background:transparent;text-align:left;color:var(--ink);display:block;width:100%}
+.card .front{background:var(--navy);color:#fff}
+.card .face small{display:block;font-weight:700;font-size:13px;color:var(--gold)}
+.card .front h3{font-size:21px;margin:6px 0 8px;color:#fff}
+.card .front p{margin:0;color:#d4dbe8;font-size:15px}
+.card .back ul{margin:6px 0 0;padding-left:18px;font-size:15px}
+.card .back li{margin:3px 0}
+.card .foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;border-top:1px solid var(--line);font-size:14px}
+.card.learned{border-color:var(--ok)}
+.chk{display:flex;align-items:center;gap:8px;font-weight:700;min-height:44px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--ok)}
+.flip{background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;color:var(--ink);min-height:36px}
+.cfilter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.cfilter button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 14px;min-height:40px;font-weight:700}
+.cfilter button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tfhead{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:14px}
+.tfq{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px}
+.tfq .num{font:700 20px Lora,serif;color:var(--goldInk);grid-row:span 3}
+.tfq .st{font-size:17px;font-weight:700}
+.tfb{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.tfb button{min-width:110px;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:900}
+.tfb button.right{border-color:var(--ok);background:var(--okBg);color:var(--ok)}
+.tfb button.wrong{border-color:var(--bad);background:var(--badBg);color:var(--bad)}
+.tfx{font-size:15px;margin-top:8px}
+.tfq.ok{border-color:var(--ok)}.tfq.no{border-color:var(--bad)}
+.rep{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.tile{border:1px solid var(--line);border-radius:14px;padding:16px}
+.tile b{display:block;font:700 clamp(28px,3.4vw,40px) Lora,serif;color:var(--navy);font-variant-numeric:tabular-nums}
+:root[data-theme=dark] .tile b{color:var(--gold)}
+.tile span{color:var(--soft);font-size:15px}
+.rows{display:grid;gap:10px;margin-bottom:22px}
+.prow{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) auto;gap:12px;align-items:center}
+.prow .bar{height:10px;margin:0}
+.prow em{font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+.miss{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.reset{margin-top:26px;border-top:1px solid var(--line);padding-top:18px}
+.confirm[hidden]{display:none}
+.confirm{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;margin-left:8px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(calc(100% + 40px));visibility:hidden;background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;transition:transform .3s;z-index:9;box-shadow:0 8px 20px rgba(0,0,0,.25);max-width:92vw}
+.toast.show{transform:translateX(-50%) translateY(0);visibility:visible}
+footer{border-top:1px solid var(--line);padding-block:18px 28px;font-size:14px;color:var(--soft)}
+@media(max-width:900px){.sets{grid-template-columns:repeat(2,minmax(0,1fr))}.desk{grid-template-columns:minmax(0,1fr)}.top{grid-template-columns:minmax(0,1fr)}.stats{justify-content:flex-start}}
+@media(max-width:600px){.stat{min-width:0;flex:1 1 40%}.rep{grid-template-columns:minmax(0,1fr)}.prow{grid-template-columns:minmax(0,1fr) auto}.prow .bar{grid-column:1/-1;grid-row:2}.paper{padding:16px}.paper table{font-size:13px}.paper{overflow-x:auto}.paper td.r{white-space:normal}.paper td,.paper th{padding:4px 5px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="kick">UCP 600 Mini Study Guide No. 3 · Pursue Academia</div>
+        <h1>Examination and refusal desk</h1>
+        <div class="sub">Articles 13–18 · reimbursement, examination, refusal notices, originals, invoices · examine, decide, revise</div>
+      </div>
+      <div class="stats" aria-live="polite">
+        <div class="stat"><b id="sXp">0</b><span id="sRank">Trainee</span></div>
+        <div class="stat"><b id="sStreak">0 days</b><span>Learning streak</span><div class="week" id="sWeek"></div></div>
+        <div class="stat"><b id="sGoal">0 / 10</b><span>Today's goal</span><div class="goal"><i id="sGoalBar"></i></div></div>
+        <div class="stat"><b id="sMastery">0%</b><span>Guide mastery</span></div>
+      </div>
+    </div>
+    <div class="promo2">
+    <a class="promo free" href="https://nas.com/pursue/community" target="_blank" rel="noopener"><span><small class="badge">FREE ACCESS</small><b>Join the community</b> for trade finance job updates, sample simulators and guides.</span><span class="cta">Join the community free →</span></a>
+    <a class="promo" href="https://nas.com/pursue/challenges/get-ready-for-cdcs-in-100-days/home" target="_blank" rel="noopener"><span><small>Your CDCS plan</small><b>Get Ready for CDCS in 100 Days</b>: a focused 100-day plan to help you ace the CDCS certification.<em class="pills">Study Plan | Resources | Mentoring</em></span><span class="cta">Join the 100-day challenge →</span></a>
+    </div>
+    <nav role="tablist" aria-label="Sections">
+      <button role="tab" id="tab-sim" data-v="sim">Examination simulator<small id="nSim">0/20</small></button>
+      <button role="tab" id="tab-cards" data-v="cards">Flashcards<small id="nCards">0/12</small></button>
+      <button role="tab" id="tab-tf" data-v="tf">True or false<small id="nTf">0/15</small></button>
+      <button role="tab" id="tab-rep" data-v="rep">My progress</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="view" id="v-sim" aria-labelledby="tab-sim">
+    <div class="sets" id="sets"></div>
+    <div class="casehead"><h2 id="cTitle"></h2><div class="dots" id="dots"></div></div>
+    <p class="brief" id="cBrief"></p>
+    <div class="desk">
+      <div class="swift"><h3>Credit extract · fictional</h3><div id="cLc"></div></div>
+      <div><div class="paper" id="cDoc"></div><div class="pres" id="cPres"></div></div>
+    </div>
+    <div class="slip" id="slip">
+      <h3>Your examination decision</h3>
+      <div class="choice">
+        <button class="c" id="bC" aria-pressed="false">Position is correct</button>
+        <button class="d" id="bD" aria-pressed="false">Position is wrong</button>
+      </div>
+      <div id="gWrap" hidden>
+        <label class="lab" for="gSel" id="gLab">Ground for refusal (UCP 600 Article 16 notice)</label>
+        <select id="gSel"></select>
+      </div>
+      <div class="go">
+        <button class="btn" id="bSubmit" disabled>Submit decision</button>
+        <span class="hint" id="hint">First attempt earns XP: 20 for the right decision, 10 more for the right ground.</span>
+      </div>
+    </div>
+    <div id="fb"></div>
+  </section>
+
+  <section class="view" id="v-cards" aria-labelledby="tab-cards" hidden>
+    <div class="cfilter" id="cf">
+      <button data-f="all" aria-pressed="true">All cards</button>
+      <button data-f="todo" aria-pressed="false">Still to learn</button>
+      <button data-f="done" aria-pressed="false">Learned</button>
+      <span class="hint">Tap a card to turn it over. Tick "I learned this" once you can explain it without looking. +10 XP each.</span>
+    </div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section class="view" id="v-tf" aria-labelledby="tab-tf" hidden>
+    <div class="tfhead">
+      <h2>Lightning true or false</h2>
+      <div class="hint">Answer streak <b id="tfStreak">0</b> · best <b id="tfBest">0</b> · +15 XP per correct first answer</div>
+    </div>
+    <div id="tfList"></div>
+  </section>
+
+  <section class="view" id="v-rep" aria-labelledby="tab-rep" hidden>
+    <h2 style="margin-bottom:14px">My progress on Guide 3</h2>
+    <div class="rep" id="repTiles"></div>
+    <div class="rows" id="repRows"></div>
+    <h3 style="margin-bottom:10px">Review your misses</h3>
+    <div id="repMiss"></div>
+    <div class="go"><button class="btn ghost" id="bCopy">Copy progress summary</button></div>
+    <div class="reset">
+      <button class="btn ghost" id="bReset">Reset all progress</button>
+      <span class="confirm" id="resetAsk" hidden>Clear XP, answers, cards and streak on this device? <button class="btn" id="bResetYes">Yes, reset</button><button class="btn ghost" id="bResetNo">Cancel</button></span>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">All credits, banks, parties and documents are fictional. Rules follow UCP 600 Articles 13–18 and the related ISBP 821 paragraphs as explained in CDCS Mini Study Guide 3; check exact wording in your copy of ICC Publication No. 600 and ISBP 821. Prepared for Pursue Academia trainees; not an ICC publication. Progress is saved in this browser only. More guides and simulations: <a href="https://nas.com/pursue/challenges/get-ready-for-cdcs-in-100-days/home" target="_blank" rel="noopener">Get Ready for CDCS in 100 Days</a>.</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* ---------------- DATA: grounds (each set shows only its own 6) ---------------- */
+const GROUPS=[['All',[
+ ['g-urr','The credit must state whether reimbursement is subject to URR (Art. 13(a))'],
+ ['g-cert','A claiming bank need not give the reimbursing bank a certificate of compliance (Art. 13(b)(ii))'],
+ ['g-interest','The issuing bank bears loss of interest and expenses if reimbursement is not made on first demand (Art. 13(b)(iii))'],
+ ['g-rbcharges','Reimbursing bank charges are for the issuing bank unless the credit and the authorization say otherwise (Art. 13(b)(iv))'],
+ ['g-notrelieved','The issuing bank is not relieved if the reimbursing bank does not pay on first demand (Art. 13(c))'],
+ ['g-15','On a complying presentation the issuing bank must honour (Art. 15(a))'],
+ ['g-late','Presented more than 21 days after shipment (Art. 14(c))'],
+ ['g-conflict','Data in one document conflicts with another stipulated document (Art. 14(d))'],
+ ['g-dated','Document dated later than its date of presentation (Art. 14(i))'],
+ ['g-country','Beneficiary or applicant address not in the same country as in the credit (Art. 14(j))'],
+ ['g-notify','Applicant\'s details as notify party not as stated in the credit (Art. 14(j))'],
+ ['g-unrequired','Data in a document that the credit does not require'],
+ ['g-single','Only a single notice is allowed; discrepancies cannot be added later (Art. 16(c))'],
+ ['g-refusing','The notice must state that the bank is refusing to honour or negotiate (Art. 16(c)(i))'],
+ ['g-each','The notice must state each discrepancy (Art. 16(c)(ii))'],
+ ['g-status','The notice must state the status of the documents (Art. 16(c)(iii))'],
+ ['g-5days','Notice given after the close of the fifth banking day following presentation (Art. 16(d))'],
+ ['g-waiver','Approaching the applicant for a waiver does not extend the period (Art. 16(b))'],
+ ['g-noorig','No original presented for a stipulated document (Art. 17(a))'],
+ ['g-invissuer','Invoice does not appear to be issued by the beneficiary (Art. 18(a)(i))'],
+ ['g-invname','Invoice not made out in the name of the applicant (Art. 18(a)(ii))'],
+ ['g-invcurr','Invoice not in the currency of the credit (Art. 18(a)(iii))'],
+ ['g-invdesc','Invoice goods description does not correspond with the credit (Art. 18(c), ISBP C3–C5)'],
+ ['g-unsigned','Commercial invoice not signed']]]];
+const GLABEL={};GROUPS.forEach(g=>g[1].forEach(o=>GLABEL[o[0]]=o[1]));
+
+const F=(t,n,v)=>({t,n,v});
+const C20=F(':20:','Credit number','NTB/RUH/26/3318');
+const C40E=F(':40E:','Applicable rules','UCP LATEST VERSION');
+
+/* Generic paper renderer: memo, letter, message or document */
+const PAPER=o=>{o=Object.assign({dt:'Document presented',lh:'',title:'',ref:'',rows:[],paras:[],sig:'',scrawl:'',stamp:''},o);
+ return `<div class="dt">${o.dt}</div>${o.lh?`<div class="lh">${o.lh}</div>`:''}${o.title?`<h4>${o.title}</h4>`:''}${o.ref?`<p class="mono" style="font-size:13px">${o.ref}</p>`:''}
+${o.rows.length?`<table>${o.rows.map(r=>`<tr><td style="width:38%"><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join('')}</table>`:''}
+${o.paras.map(p=>`<p style="font-size:14px">${p}</p>`).join('')}
+${o.sig||o.stamp?`<div class="sig"><div style="font-size:14px">${o.sig}</div><div>${o.scrawl?`<span class="scrawl">${o.scrawl}</span>`:''} ${o.stamp?`<span class="stamp">${o.stamp}</span>`:''}</div></div>`:''}`};
+const MSG=(dt,from,title,body,sig,scrawl)=>PAPER({dt,lh:from,title,ref:'Re credit NTB/RUH/26/3318',paras:body,sig,scrawl});
+const NTB='NAJD TRADE BANK · Trade Finance, Riyadh';
+const RB='ATLANTIC CLEARING BANK · Reimbursements, New York';
+const CB='MUMBAI MERCANTILE BANK · Trade Services, Mumbai';
+const LB='THAMES TRADE BANK · Documentary Credits, London';
+
+/* ---------------- DATA: 4 sets x 5 cases ---------------- */
+const SETS=[
+{id:'s1',name:'Set 1',topic:'Reimbursement and complying presentation',paras:'UCP 600 Arts. 13 and 15',grounds:['g-urr','g-cert','g-interest','g-rbcharges','g-notrelieved','g-15'],
+ labels:['Position is correct','Position is wrong'],glabel:'What is wrong with the position taken?',handling:true,cases:[
+ {id:'m1',title:'"Send us your certificate"',brief:'Mumbai Mercantile Bank negotiated and claims on the reimbursing bank. The credit is not subject to URR.',
+  lc:[C20,C40E,F(':53A:','Reimbursing bank','ATLANTIC CLEARING BANK, NEW YORK'),F(':40E: note','Reimbursement rules','NOT SUBJECT TO URR')],
+  doc:MSG('Reimbursing bank\'s reply',RB,'Reply to claim',['Before we pay your claim of USD 150,000.00, please send us your certificate that the documents comply with the terms and conditions of the credit.'],'Reimbursements, Atlantic Clearing Bank','P. Walsh'),
+  pres:'The claim is within the reimbursement authorization.',
+  ans:'D',g:'g-cert',refs:['UCP Art. 13(b)(ii)'],
+  why:'When reimbursement is not subject to URR, a claiming bank shall not be required to supply the reimbursing bank with a certificate of compliance. The reimbursing bank does not see the documents; compliance is between the claiming bank and the issuing bank.',
+  tip:'The reimbursing bank pays on the issuing bank\'s authorization, not on documents.'},
+ {id:'m2',title:'Six days late',brief:'The reimbursing bank paid the claim six days after first demand. The claiming bank asks for interest.',
+  lc:[C20,C40E,F(':53A:','Reimbursing bank','ATLANTIC CLEARING BANK, NEW YORK')],
+  doc:MSG('Issuing bank\'s reply',NTB,'Reply to Mumbai Mercantile Bank',['The delay was caused by Atlantic Clearing Bank, not by us. Please claim your lost interest from them.'],'Trade Finance, Najd Trade Bank','M. Al-Qahtani'),
+  pres:'The credit is not subject to URR. The claim complied with the authorization.',
+  ans:'D',g:'g-interest',refs:['UCP Art. 13(b)(iii)'],
+  why:'Where URR does not apply, the issuing bank is responsible for any loss of interest, together with any expenses, if reimbursement is not provided on first demand by the reimbursing bank. The reimbursing bank acts for the issuing bank.',
+  tip:'The issuing bank chose the reimbursing bank, so it carries its failures.'},
+ {id:'m3',title:'Charges deducted from the claim',brief:'The reimbursing bank deducts its charges before paying.',
+  lc:[C20,C40E,F(':71D:','Charges','REIMBURSING BANK CHARGES FOR\nBENEFICIARY\'S ACCOUNT'),F('MT740','Reimbursement authorization','REIMBURSING BANK CHARGES FOR\nBENEFICIARY\'S ACCOUNT')],
+  doc:MSG('Reimbursing bank\'s advice',RB,'Payment advice',['We have paid your claim of USD 150,000.00 less our reimbursement charges of USD 100.00, as instructed in the credit and in the reimbursement authorization.'],'Reimbursements, Atlantic Clearing Bank','P. Walsh'),
+  pres:'The claiming bank says the full USD 150,000.00 should have been paid.',
+  ans:'C',g:null,refs:['UCP Art. 13(b)(iv)'],
+  why:'Reimbursing bank charges are normally for the issuing bank. If they are for the beneficiary, the issuing bank must say so in the credit and in the reimbursement authorization; they are then deducted from the amount due to the claiming bank. Both documents say so here.',
+  tip:'If no reimbursement is made, the charges remain the issuing bank\'s.'},
+ {id:'m4',title:'The account was not funded',brief:'The reimbursing bank refuses the claim because the issuing bank\'s account is short.',
+  lc:[C20,C40E,F(':53A:','Reimbursing bank','ATLANTIC CLEARING BANK, NEW YORK')],
+  doc:MSG('Issuing bank\'s reply',NTB,'Reply to Mumbai Mercantile Bank',['Under the credit you must obtain reimbursement from Atlantic Clearing Bank. We have no further obligation to you; please pursue the reimbursing bank.'],'Trade Finance, Najd Trade Bank','M. Al-Qahtani'),
+  pres:'Mumbai Mercantile Bank negotiated a complying presentation and forwarded the documents.',
+  ans:'D',g:'g-notrelieved',refs:['UCP Art. 13(c)','UCP Art. 7(c)'],
+  why:'An issuing bank is not relieved of any of its obligations to provide reimbursement if reimbursement is not made by a reimbursing bank on first demand. Using a reimbursing bank is a payment channel, not a transfer of liability.',
+  tip:'The issuing bank must pay directly or make other arrangements.'},
+ {id:'m5',title:'"Please wait a week"',brief:'The issuing bank has found the documents complying. The applicant asks it to delay.',
+  lc:[C20,C40E,F(':41D:','Available with ... by ...','NAJD TRADE BANK, RIYADH\nBY SIGHT PAYMENT')],
+  doc:MSG('Internal note',NTB,'File note',['The presentation is complying. Although the applicant asked us to wait a week, we must honour now. Payment instructions released today.'],'Trade Finance, Najd Trade Bank','M. Al-Qahtani'),
+  pres:'Examination was completed on the second banking day.',
+  ans:'C',g:null,refs:['UCP Art. 15(a)','UCP Art. 4(a)'],
+  why:'When an issuing bank determines that a presentation is complying, it must honour. The applicant\'s wish to delay is not a defence.',
+  tip:'Five banking days is a maximum for examination, not a delay the applicant can buy.'}
+]},
+{id:'s2',name:'Set 2',topic:'Examining the presentation',paras:'UCP 600 Art. 14',grounds:['g-late','g-conflict','g-dated','g-country','g-notify','g-unrequired'],cases:[
+ {id:'n1',title:'Three weeks and a day',brief:'Check the presentation date against the shipment date and expiry.',
+  lc:[C20,C40E,F(':31D:','Date and place of expiry','260608 LONDON'),F(':48:','Period for presentation','(not stated)')],
+  doc:PAPER({dt:'Bill of lading extract',lh:'NORTH SEA LINES · as carrier',title:'BILL OF LADING',ref:'B/L No. NSL-FXT-20931',rows:[['Port of loading','Felixstowe, UK'],['Port of discharge','Dammam, Saudi Arabia'],['On board notation','Shipped on board MV NORTHERN STAR, 13 May 2026']],sig:'Signed as agent for North Sea Lines, the carrier',scrawl:'D. Hughes'}),
+  pres:'Documents presented to Thames Trade Bank, London on 5 June 2026.',
+  ans:'D',g:'g-late',refs:['UCP Art. 14(c)'],
+  why:'A presentation including an original transport document must be made not later than 21 calendar days after shipment, and never after expiry. 21 days after 13 May is 3 June. Presentation on 5 June is late, although the credit has not expired.',
+  tip:'The earlier of the two dates is the last day.'},
+ {id:'n2',title:'Two vessel names',brief:'Compare the certificate of origin with the bill of lading.',
+  lc:[C20,C40E,F(':46A:','Documents required','1. COMMERCIAL INVOICE\n2. FULL SET CLEAN ON BOARD B/L\n3. CERTIFICATE OF ORIGIN')],
+  doc:PAPER({dt:'Certificate of origin presented',lh:'LONDON CHAMBER OF COMMERCE',title:'CERTIFICATE OF ORIGIN',ref:'No. LCC-26-77810',rows:[['Exporter','Albion Machinery Ltd, Leeds, UK'],['Goods','2 CNC lathes, model AL-450'],['Transport details','Per MV NORTHERN PEARL from Felixstowe'],['Country of origin','United Kingdom']],sig:'For the Chamber',scrawl:'R. Clarke',stamp:'CERTIFIED'}),
+  pres:'The B/L shows shipment on board MV NORTHERN STAR.',
+  ans:'D',g:'g-conflict',refs:['UCP Art. 14(d)'],
+  why:'Data need not be identical, but must not conflict with data in any other stipulated document. Two different vessel names for the same shipment is a conflict.',
+  tip:'"Need not be identical" covers different wording, not contradictory facts.'},
+ {id:'n3',title:'Sharjah, Oman and an extra certificate',brief:'Several details differ from the credit. Decide whether any of them matters.',
+  lc:[C20,C40E,F(':59:','Beneficiary','DESERT STEEL TRADING LLC\nDUBAI, UAE'),F(':46A:','Documents required','1. COMMERCIAL INVOICE\n2. PACKING LIST\n3. FULL SET CLEAN ON BOARD B/L')],
+  doc:PAPER({dt:'Presentation summary',lh:'THAMES TRADE BANK · Examiner\'s worksheet',title:'Points noted',rows:[['Packing list','Beneficiary address: Desert Steel Trading LLC, Sharjah branch, UAE'],['B/L shipper','Desert Steel Industries LLC, Sohar, Oman'],['Weight certificate','Not called for by the credit; shows 24,800 kg against 25,000 kg on the B/L']],sig:'Examiner',scrawl:'A. Shah'}),
+  pres:'All stipulated documents otherwise agree with the credit and each other.',
+  ans:'C',g:null,refs:['UCP Art. 14(j)','UCP Art. 14(k)','UCP Art. 14(g)'],
+  why:'The beneficiary\'s address need not match the credit but must be in the same country (UAE). The shipper need not be the beneficiary. A document presented but not required is disregarded, so its weight cannot create a conflict.',
+  tip:'14(d) applies to stipulated documents only.'},
+ {id:'n4',title:'The missing phone number',brief:'The credit gives the applicant\'s full notify details. Check the bill of lading.',
+  lc:[C20,C40E,F(':46A:','Documents required','FULL SET CLEAN ON BOARD B/L, NOTIFY\nAL NOOR BUILDING MATERIALS CO., PO BOX\n12345, RIYADH, TEL +966 11 000 0000')],
+  doc:PAPER({dt:'Bill of lading extract',lh:'NORTH SEA LINES · as carrier',title:'BILL OF LADING',ref:'B/L No. NSL-FXT-21007',rows:[['Consignee','To order of Najd Trade Bank'],['Notify party','Al Noor Building Materials Co., PO Box 12345, Riyadh'],['On board notation','Shipped on board MV NORTHERN STAR, 20 May 2026']],sig:'Signed as agent for North Sea Lines, the carrier',scrawl:'D. Hughes'}),
+  pres:'All other data agrees with the credit.',
+  ans:'D',g:'g-notify',refs:['UCP Art. 14(j)'],
+  why:'Contact details in the applicant\'s and beneficiary\'s addresses are normally disregarded. But when the applicant\'s address and contact details appear as consignee or notify party on a transport document, they must be as stated in the credit.',
+  tip:'The carrier must be able to reach the applicant on arrival.'},
+ {id:'n5',title:'Dated before the credit',brief:'One document pre-dates the credit; another describes the goods briefly.',
+  lc:[C20,C40E,F(':31C:','Date of issue','260410'),F(':45A:','Goods','2 CNC LATHES, MODEL AL-450, WITH\nTOOLING KIT AND OPERATOR MANUALS')],
+  doc:PAPER({dt:'Presentation summary',lh:'THAMES TRADE BANK · Examiner\'s worksheet',title:'Points noted',rows:[['Certificate of analysis','Dated 2 April 2026 (before the credit was issued)'],['B/L goods description','"CNC machinery"'],['Presentation date','29 May 2026']],sig:'Examiner',scrawl:'A. Shah'}),
+  pres:'The invoice shows the full description from the credit.',
+  ans:'C',g:null,refs:['UCP Art. 14(i)','UCP Art. 14(e)'],
+  why:'A document may be dated before the credit was issued, but not after its date of presentation. Documents other than the invoice may describe the goods in general terms not conflicting with the credit.',
+  tip:'Only the invoice must "correspond" (Art. 18(c)).'}
+]},
+{id:'s3',name:'Set 3',topic:'Refusal notices',paras:'UCP 600 Art. 16',grounds:['g-single','g-refusing','g-each','g-status','g-5days','g-waiver'],
+ labels:['Notice is effective','Notice is defective'],glabel:'What is wrong with the notice?',handling:true,cases:[
+ {id:'p1',title:'A complete notice',brief:'Documents were presented to the issuing bank on Monday 2 March 2026. Read its notice.',
+  lc:[C20,C40E,F('Timeline','Banking days','Presented Mon 2 Mar. Banks closed\nSat and Sun. No holidays.')],
+  doc:MSG('Refusal notice (MT734)',NTB,'Advice of refusal',['Sent Thursday 5 March 2026 by SWIFT.','We refuse to honour. Discrepancies: (1) late presentation; (2) insurance certificate dated after shipment.','We are holding the documents until we receive a waiver from the applicant and agree to accept it, or receive further instructions from you before agreeing to accept a waiver.'],'Trade Finance, Najd Trade Bank','M. Al-Qahtani'),
+  pres:'This is the only notice sent.',
+  ans:'C',g:null,refs:['UCP Art. 16(c)','UCP Art. 16(d)'],
+  why:'A single notice, by telecommunication, within five banking days, stating the refusal, each discrepancy and the status of the documents (option (iii)(b), which only an issuing bank may use).',
+  tip:'Check all three elements, the method and the deadline.'},
+ {id:'p2',title:'"Further discrepancy"',brief:'Presented Monday 2 March. The bank sent two messages.',
+  lc:[C20,C40E,F('Timeline','Banking days','Presented Mon 2 Mar. 5th banking day:\nMon 9 Mar.')],
+  doc:MSG('Second message (MT734)',NTB,'Further advice of refusal',['Sent Tuesday 10 March 2026.','Further to our refusal of 9 March 2026, we add the following discrepancy: certificate of origin not signed.'],'Trade Finance, Najd Trade Bank','M. Al-Qahtani'),
+  pres:'The first notice of 9 March was complete but named only one discrepancy.',
+  ans:'D',g:'g-single',refs:['UCP Art. 16(c)','UCP Art. 16(f)'],
+  why:'A bank that refuses must give a single notice stating each discrepancy. It cannot add discrepancies in a later message, and this one is also after the fifth banking day. The added discrepancy cannot be relied on.',
+  tip:'If the first discrepancy proves invalid, the bank is precluded (Art. 16(f)).'},
+ {id:'p3',title:'No word on the documents',brief:'Presented Monday 2 March. Read the notice.',
+  lc:[C20,C40E,F('Timeline','Banking days','Presented Mon 2 Mar.')],
+  doc:MSG('Refusal notice (MT734)',NTB,'Advice of refusal',['Sent Wednesday 4 March 2026.','We refuse to honour your presentation. Discrepancy: bill of lading shows shipment after the latest shipment date.'],'Trade Finance, Najd Trade Bank','M. Al-Qahtani'),
+  pres:'The notice says nothing else.',
+  ans:'D',g:'g-status',refs:['UCP Art. 16(c)(iii)'],
+  why:'The notice must also state what is happening to the documents: holding pending instructions, holding pending a waiver (issuing bank only), returning them, or acting on prior instructions.',
+  tip:'Refusal + each discrepancy + status: all three.'},
+ {id:'p4',title:'Sent on day six',brief:'Presented Monday 2 March. The notice is otherwise complete.',
+  lc:[C20,C40E,F('Timeline','Banking days','Presented Mon 2 Mar. Banks closed\nSat and Sun. No holidays.')],
+  doc:MSG('Refusal notice (MT734)',NTB,'Advice of refusal',['Sent Tuesday 10 March 2026.','We refuse to honour. Discrepancy: invoice amount exceeds the credit amount. We are holding the documents pending your further instructions.'],'Trade Finance, Najd Trade Bank','M. Al-Qahtani'),
+  pres:'No reason for the timing is given.',
+  ans:'D',g:'g-5days',refs:['UCP Art. 16(d)','UCP Art. 14(b)'],
+  why:'Banking days following Monday 2 March: 3, 4, 5, 6 and 9 March. The notice had to be given by the close of Monday 9 March. Sent on 10 March, it is late, and the issuing bank is precluded from claiming discrepancies (Art. 16(f)).',
+  tip:'Count banking days following the day of presentation.'},
+ {id:'p5',title:'"Held at your disposal"',brief:'Presented Monday 2 March. Read the notice.',
+  lc:[C20,C40E,F('Timeline','Banking days','Presented Mon 2 Mar.')],
+  doc:MSG('Message (MT799)',NTB,'Message to presenting bank',['Sent Wednesday 4 March 2026.','The documents show the following discrepancy: insurance cover is less than 110% of the CIF value. We are holding the documents pending your instructions.'],'Trade Finance, Najd Trade Bank','M. Al-Qahtani'),
+  pres:'No other message was sent.',
+  ans:'D',g:'g-refusing',refs:['UCP Art. 16(c)(i)'],
+  why:'The notice lists the discrepancy and the status of the documents, but never says that the bank is refusing to honour. A refusal notice must state that the bank is refusing.',
+  tip:'Listing discrepancies is not the same as refusing.'}
+]},
+{id:'s4',name:'Set 4',topic:'Originals and the commercial invoice',paras:'UCP 600 Arts. 17–18 · ISBP C1–C13',grounds:['g-noorig','g-invissuer','g-invname','g-invcurr','g-invdesc','g-unsigned'],cases:[
+ {id:'q1',title:'Invoice in three copies',brief:'Count the originals.',
+  lc:[C20,C40E,F(':46A:','Documents required','1. COMMERCIAL INVOICE IN 3 COPIES')],
+  doc:PAPER({dt:'Invoices presented',lh:'MILANO CALZATURE S.P.A. · Milan, Italy',title:'COMMERCIAL INVOICE',ref:'No. MC-26-0442 · presented 1 signed original + 2 photocopies',rows:[['Buyer','Riyadh Footwear Trading Co., Riyadh'],['Goods','1,200 pairs suede shoes, style SV-12'],['Amount','EUR 84,000.00']],sig:'Milano Calzature S.p.A.',scrawl:'G. Ferri'}),
+  pres:'All data agrees with the credit.',
+  ans:'C',g:null,refs:['UCP Art. 17(e)','ISBP A29'],
+  why:'"In 3 copies" is satisfied by at least one original and the remaining number in copies.',
+  tip:'"Copy of invoice" alone would accept an original or a copy.'},
+ {id:'q2',title:'A photocopy packing list',brief:'The credit requires a packing list.',
+  lc:[C20,C40E,F(':46A:','Documents required','2. PACKING LIST')],
+  doc:PAPER({dt:'Packing list presented',lh:'MILANO CALZATURE S.P.A. · Milan, Italy',title:'PACKING LIST',ref:'Photocopy marked "COPY" · no original signature, stamp or stationery',rows:[['Cartons','100 cartons × 12 pairs'],['Net / gross weight','980 kg / 1,150 kg']],stamp:'COPY'}),
+  pres:'No original packing list was presented.',
+  ans:'D',g:'g-noorig',refs:['UCP Art. 17(a)','UCP Art. 17(b)'],
+  why:'At least one original of each document stipulated in the credit must be presented. A photocopy marked "COPY", with no apparently original signature, mark, stamp or label, is a copy.',
+  tip:'"Duplicate" or "Original 2" markings do not make an original a copy (ISBP A28).'},
+ {id:'q3',title:'"Imitation suede"',brief:'Read the goods description on the invoice.',
+  lc:[C20,C40E,F(':45A:','Goods','1,200 PAIRS SUEDE SHOES, STYLE SV-12')],
+  doc:PAPER({dt:'Commercial invoice presented',lh:'MILANO CALZATURE S.P.A. · Milan, Italy',title:'COMMERCIAL INVOICE',ref:'No. MC-26-0443',rows:[['Buyer','Riyadh Footwear Trading Co., Riyadh'],['Goods','1,200 pairs imitation suede shoes, style SV-12'],['Amount','EUR 84,000.00']],sig:'Milano Calzature S.p.A.',scrawl:'G. Ferri'}),
+  pres:'All other data agrees with the credit.',
+  ans:'D',g:'g-invdesc',refs:['UCP Art. 18(c)','ISBP C5'],
+  why:'The invoice description must correspond with the credit. Additional words are allowed only if they do not change the nature, class or category of the goods. "Imitation suede" is a different product.',
+  tip:'"Correspond" is not "mirror image" (ISBP C3), but the goods must be the same.'},
+ {id:'q4',title:'Billed to the parent company',brief:'Check to whom the invoice is made out.',
+  lc:[C20,C40E,F(':50:','Applicant','RIYADH FOOTWEAR TRADING CO.\nRIYADH, SAUDI ARABIA')],
+  doc:PAPER({dt:'Commercial invoice presented',lh:'MILANO CALZATURE S.P.A. · Milan, Italy',title:'COMMERCIAL INVOICE',ref:'No. MC-26-0444',rows:[['Buyer','Gulf Retail Holdings Co. (parent of Riyadh Footwear Trading Co.), Riyadh'],['Goods','1,200 pairs suede shoes, style SV-12'],['Amount','EUR 84,000.00']],sig:'Milano Calzature S.p.A.',scrawl:'G. Ferri'}),
+  pres:'The credit is not transferable.',
+  ans:'D',g:'g-invname',refs:['UCP Art. 18(a)(ii)'],
+  why:'A commercial invoice must be made out in the name of the applicant (except under Art. 38(g) for transferred credits). The parent company is a different entity.',
+  tip:'Group relationships do not change who the applicant is.'},
+ {id:'q5',title:'Unsigned and titled "Invoice"',brief:'The credit asks for a commercial invoice. Nothing more.',
+  lc:[C20,C40E,F(':46A:','Documents required','1. COMMERCIAL INVOICE')],
+  doc:PAPER({dt:'Invoice presented',lh:'MILANO CALZATURE S.P.A. · Milan, Italy',title:'INVOICE',ref:'No. MC-26-0445 · no signature',rows:[['Buyer','Riyadh Footwear Trading Co., Riyadh'],['Goods','1,200 pairs suede shoes, style SV-12'],['Amount','EUR 84,000.00']]}),
+  pres:'All data agrees with the credit.',
+  ans:'C',g:null,refs:['UCP Art. 18(a)(iv)','ISBP C1','ISBP C10'],
+  why:'A commercial invoice need not be signed or dated unless the credit says so, and a document titled "Invoice" satisfies a requirement for a "commercial invoice". Only "pro-forma" or "provisional" invoices are excluded.',
+  tip:'"Signed commercial invoice" in the credit would change the answer.'}
+]}
+];
+const CASES=SETS.flatMap(s=>s.cases.map(c=>Object.assign(c,{set:s.id})));
+
+/* ---------------- DATA: flashcards ---------------- */
+const CARDS=[
+ {id:'f1',p:'Art. 13(a)–(b)',t:'Bank-to-bank reimbursement',q:'When URR does not apply',a:['Credit must say whether URR applies.','Authorization must match availability; no expiry date.','No certificate of compliance.','Issuing bank bears interest if not paid on first demand.']},
+ {id:'f2',p:'Art. 13(b)(iv)–(c)',t:'Reimbursing bank charges',q:'Who pays?',a:['Issuing bank, by default.','For beneficiary only if stated in credit and authorization.','Then deducted from the claim.','Issuing bank never relieved if reimbursing bank fails.']},
+ {id:'f3',p:'Art. 14(a)–(b)',t:'Who examines, how long?',q:'Examination basics',a:['Nominated bank acting on nomination, confirming bank, issuing bank.','Documents alone, on their face.','Maximum five banking days following presentation, each bank.','Not curtailed by expiry.']},
+ {id:'f4',p:'Art. 14(c)',t:'21 days',q:'Presentation period',a:['Original transport documents (Arts. 19–25).','Not later than 21 days after shipment.','Never after expiry: earlier date wins.']},
+ {id:'f5',p:'Art. 14(d)–(e)',t:'Standard of compliance',q:'Identical or not?',a:['Need not be identical, must not conflict.','With the same document, other stipulated documents, the credit.','Non-invoice documents: general terms allowed.']},
+ {id:'f6',p:'Art. 14(f)–(h)',t:'Gaps in the credit',q:'Unstated issuer, extra documents, conditions',a:['No issuer / content stated: accepted if it fulfils its function.','Document not required: disregarded.','Condition without document: disregarded (but no conflict, ISBP A26).']},
+ {id:'f7',p:'Art. 14(i)–(l)',t:'Dates, addresses, parties',q:'Four quick rules',a:['May pre-date credit; not post-date presentation.','Addresses: same country; contact details disregarded.','Applicant as consignee / notify: as in credit.','Shipper need not be beneficiary; any party may issue transport docs.']},
+ {id:'f8',p:'Art. 15',t:'Complying presentation',q:'Who must do what?',a:['Issuing bank: must honour.','Confirming bank: honour or negotiate and forward.','Nominated bank: forward if it honours or negotiates.']},
+ {id:'f9',p:'Art. 16(c)–(d)',t:'Refusal notice',q:'Contents and timing',a:['Single notice to the presenter.','States refusal, each discrepancy, status of documents.','Telecommunication, by close of 5th banking day.']},
+ {id:'f10',p:'Art. 16(b), (e)–(g)',t:'Waiver, preclusion, refund',q:'Consequences',a:['Waiver: issuing bank\'s sole judgement; no extra time.','Fail Art. 16: issuing / confirming bank precluded.','Proper refusal after reimbursing: refund with interest.']},
+ {id:'f11',p:'Art. 17',t:'Originals and copies',q:'What counts?',a:['At least one original of each document.','Apparently original signature, mark, stamp or label.','Copies requested: originals or copies.','"In 3 copies": one original + rest copies.']},
+ {id:'f12',p:'Art. 18',t:'Commercial invoice',q:'Four musts',a:['Issued by the beneficiary.','Made out to the applicant.','Same currency as the credit; need not be signed.','Description must correspond; over-value invoice may be accepted (18(b)).']}
+];
+
+/* ---------------- DATA: true / false ---------------- */
+const TF=[
+ {id:'t1',s:'A reimbursing bank may require a certificate of compliance when URR does not apply.',a:false,r:'UCP Art. 13(b)(ii)',x:'The claiming bank shall not be required to supply one.'},
+ {id:'t2',s:'If the reimbursing bank does not pay, the issuing bank is relieved of its reimbursement obligation.',a:false,r:'UCP Art. 13(c)',x:'It is not relieved.'},
+ {id:'t3',s:'Each examining bank has a maximum of five banking days following the day of presentation.',a:true,r:'UCP Art. 14(b)',x:'Not curtailed by expiry.'},
+ {id:'t4',s:'A bank that is both nominated and confirming has ten banking days to examine.',a:false,r:'UCP Art. 14(b)',x:'One bank, five days.'},
+ {id:'t5',s:'Copies of transport documents are subject to the 21-day presentation rule.',a:false,r:'UCP Art. 14(c), ISBP A5',x:'Only original transport documents.'},
+ {id:'t6',s:'A packing list may describe the goods in general terms not conflicting with the credit.',a:true,r:'UCP Art. 14(e)',x:'Only the invoice must correspond.'},
+ {id:'t7',s:'A document presented but not required by the credit can create a discrepancy.',a:false,r:'UCP Art. 14(g)',x:'It is disregarded.'},
+ {id:'t8',s:'A document may be dated before the credit was issued.',a:true,r:'UCP Art. 14(i)',x:'But not after its presentation.'},
+ {id:'t9',s:'The shipper on a bill of lading must be the beneficiary.',a:false,r:'UCP Art. 14(k)',x:'It need not be.'},
+ {id:'t10',s:'Approaching the applicant for a waiver extends the examination period.',a:false,r:'UCP Art. 16(b)',x:'It does not.'},
+ {id:'t11',s:'A bank may send a second refusal notice adding discrepancies it missed.',a:false,r:'UCP Art. 16(c)',x:'A single notice only.'},
+ {id:'t12',s:'"Holding documents until we receive a waiver from the applicant" may be used by a confirming bank.',a:false,r:'UCP Art. 16(c)(iii)(b)',x:'Only the issuing bank.'},
+ {id:'t13',s:'An issuing bank that does not comply with Article 16 is precluded from claiming discrepancies.',a:true,r:'UCP Art. 16(f)',x:'So is a confirming bank.'},
+ {id:'t14',s:'A document marked "Duplicate" with an original signature is a copy.',a:false,r:'UCP Art. 17, ISBP A28',x:'It is an original.'},
+ {id:'t15',s:'A commercial invoice need not be signed unless the credit requires it.',a:true,r:'UCP Art. 18(a)(iv)',x:'Nor dated (ISBP C10).'}
+];
+
+/* ---------------- STATE ---------------- */
+const KEY='ucp600_g03_examination_v1';
+const GOAL=10;
+const blank=()=>({v:1,xp:0,cases:{},draft:{},cards:{},tf:{},tfStreak:0,tfBest:0,days:{},bonus:{},view:'sim',set:'s1',idx:0,flipped:{},cf:'all'});
+let S=blank();
+try{const raw=localStorage.getItem(KEY);if(raw){const p=JSON.parse(raw);if(p&&p.v===1)S=Object.assign(blank(),p);}}catch(e){}
+if(window.claude?.hot?.data?.v===1)S=Object.assign(blank(),window.claude.hot.data);
+window.claude?.hot?.snapshot?.(()=>S);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const dkey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>dkey(new Date());
+function streak(){let d=new Date();if(!S.days[dkey(d)])d.setDate(d.getDate()-1);let n=0;while(S.days[dkey(d)]){n++;d.setDate(d.getDate()-1)}return n}
+function activity(){const t=today();const before=S.days[t]||0;S.days[t]=before+1;if(before+1===GOAL)toast('Daily goal reached. Streak: '+streak()+' day'+(streak()===1?'':'s'))}
+const RANKS=[[0,'Trainee'],[150,'Junior checker'],[400,'Document checker'],[700,'Senior checker'],[1000,'CDCS ready']];
+const rank=x=>RANKS.filter(r=>x>=r[0]).pop()[1];
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2400)}
+
+/* ---------------- HEADER ---------------- */
+function header(){
+ $('sXp').textContent=S.xp+' XP';$('sRank').textContent=rank(S.xp);
+ const st=streak();$('sStreak').textContent=st+(st===1?' day':' days');
+ let w='';for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=dkey(d);w+=`<i class="${S.days[k]?'on':''} ${i===0?'today':''}" title="${k}"></i>`}
+ $('sWeek').innerHTML=w;
+ const g=Math.min(S.days[today()]||0,GOAL);$('sGoal').textContent=g+' / '+GOAL;$('sGoalBar').style.width=(g/GOAL*100)+'%';
+ const done=Object.keys(S.cases).length,cards=Object.values(S.cards).filter(Boolean).length,tf=Object.keys(S.tf).length;
+ const right=CASES.filter(c=>S.cases[c.id]?.correct).length+cards+TF.filter(q=>S.tf[q.id]===q.a).length;
+ $('sMastery').textContent=Math.round(right/(CASES.length+CARDS.length+TF.length)*100)+'%';
+ $('nSim').textContent=done+'/'+CASES.length;$('nCards').textContent=cards+'/'+CARDS.length;$('nTf').textContent=tf+'/'+TF.length;
+}
+
+/* ---------------- VIEWS ---------------- */
+function show(v){S.view=v;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));
+ ['sim','cards','tf','rep'].forEach(k=>$('v-'+k).hidden=k!==v);
+ if(v==='cards')renderCards();if(v==='tf')renderTF();if(v==='rep')renderRep();save()}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.v)));
+
+/* ---------------- SIMULATOR ---------------- */
+const curSet=()=>SETS.find(s=>s.id===S.set)||SETS[0];
+const curCase=()=>curSet().cases[S.idx]||curSet().cases[0];
+function renderSets(){$('sets').innerHTML=SETS.map(s=>{const d=s.cases.filter(c=>S.cases[c.id]).length,r=s.cases.filter(c=>S.cases[c.id]?.correct).length;
+ return `<button class="setb" data-s="${s.id}" aria-pressed="${s.id===S.set}"><b>${s.name}: ${s.topic}</b><span>${s.paras} · ${r}/${s.cases.length} correct${S.bonus[s.id]?' · clean set':''}</span><div class="bar"><i style="width:${d/s.cases.length*100}%"></i></div></button>`}).join('');
+ document.querySelectorAll('.setb').forEach(b=>b.addEventListener('click',()=>{S.set=b.dataset.s;S.idx=0;renderSim();save()}))}
+function renderSim(){
+ renderSets();const s=curSet(),c=curCase();
+ $('cTitle').textContent=`Case ${S.idx+1} of ${s.cases.length}: ${c.title}`;
+ $('dots').innerHTML=s.cases.map((x,i)=>{const r=S.cases[x.id];return `<button class="${i===S.idx?'cur':''} ${r?(r.correct?'ok':'no'):''}" data-i="${i}" aria-label="Case ${i+1}${r?(r.correct?', correct':', missed'):''}">${i+1}</button>`}).join('');
+ document.querySelectorAll('#dots button').forEach(b=>b.addEventListener('click',()=>{S.idx=+b.dataset.i;renderSim();save()}));
+ $('cBrief').textContent=c.brief;
+ const lb=s.labels||['Compliant: honour','Discrepant: refuse'];$('bC').textContent=lb[0];$('bD').textContent=lb[1];
+ $('gLab').textContent=s.glabel||'Ground for refusal (UCP 600 Article 16 notice)';
+ $('gSel').innerHTML='<option value="">Select from '+s.grounds.length+' options…</option>'+s.grounds.map(id=>`<option value="${id}">${GLABEL[id]}</option>`).join('');
+ $('cLc').innerHTML=c.lc.map(f=>`<div class="fld"><span class="t">${f.t}</span><span><span class="n">${f.n}</span><span class="v">${f.v}</span></span></div>`).join('');
+ $('cDoc').innerHTML=c.doc;$('cPres').textContent=c.pres;
+ const dr=S.draft[c.id]||{};
+ $('bC').setAttribute('aria-pressed',dr.choice==='C');$('bD').setAttribute('aria-pressed',dr.choice==='D');
+ $('gWrap').hidden=dr.choice!=='D';$('gSel').value=dr.g||'';
+ updSubmit();
+ const r=S.cases[c.id];$('hint').textContent=r?'Already scored. You can try again for practice; XP is not added twice.':'First attempt earns XP: 20 for the right decision, 10 more for the right ground.';
+ $('fb').innerHTML=dr.shown?feedback(c,dr):'';
+ bindNext();
+}
+function updSubmit(){const c=curCase(),dr=S.draft[c.id]||{};$('bSubmit').disabled=!(dr.choice==='C'||(dr.choice==='D'&&dr.g))}
+function setChoice(v){const c=curCase();S.draft[c.id]=Object.assign({},S.draft[c.id],{choice:v,shown:false});if(v==='C')S.draft[c.id].g='';renderSim();save()}
+$('bC').addEventListener('click',()=>setChoice('C'));$('bD').addEventListener('click',()=>setChoice('D'));
+$('gSel').addEventListener('change',e=>{const c=curCase();S.draft[c.id]=Object.assign({},S.draft[c.id],{g:e.target.value,shown:false});$('fb').innerHTML='';updSubmit();save()});
+$('bSubmit').addEventListener('click',()=>{
+ const c=curCase(),dr=S.draft[c.id];if(!dr)return;
+ const decOk=dr.choice===c.ans,gOk=c.ans==='D'?dr.g===c.g:true,correct=decOk&&gOk;
+ dr.shown=true;
+ if(!S.cases[c.id]){
+  const pts=(decOk?20:0)+(decOk&&c.ans==='D'&&gOk?10:0);
+  S.cases[c.id]={choice:dr.choice,g:dr.g||null,decOk,correct,pts,at:Date.now()};S.xp+=pts;activity();
+  const s=curSet();if(!S.bonus[s.id]&&s.cases.every(x=>S.cases[x.id]?.correct)){S.bonus[s.id]=true;S.xp+=50;toast(s.name+' cleared without a miss: +50 XP bonus')}
+  else toast(pts?'+'+pts+' XP':'No XP this time. Read the explanation below.');
+ }
+ header();renderSim();save();$('fb').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
+});
+function feedback(c,dr){
+ const decOk=dr.choice===c.ans,gOk=c.ans==='D'?dr.g===c.g:true,ok=decOk&&gOk;
+ let head,line='';const hd=curSet().handling;
+ if(hd){
+  if(ok)head=c.ans==='C'?'Correct: the bank handled it properly':'Correct: you spotted what is wrong';
+  else if(!decOk&&c.ans==='C'){head='Not quite: this treatment is correct';line=`<p>You challenged it on: <i>${GLABEL[dr.g]||'—'}</i>.</p>`}
+  else if(!decOk){head='Missed error';line=`<p>What is wrong: <b>${GLABEL[c.g]}</b></p>`}
+  else{head='Right call, wrong reason';line=`<p>You chose: <i>${GLABEL[dr.g]}</i>. What is actually wrong: <b>${GLABEL[c.g]}</b>.</p>`}
+ } else {
+ if(ok)head=c.ans==='C'?'Correct: the presentation complies':'Correct: discrepant, and the right ground';
+ else if(!decOk&&c.ans==='C'){head='False refusal: this presentation complies';line=`<p>You refused on: <i>${GLABEL[dr.g]||'—'}</i>. Refusing a compliant presentation exposes the bank to a wrongful dishonour.</p>`}
+ else if(!decOk){head='Missed discrepancy';line=`<p>The ground you should have raised: <b>${GLABEL[c.g]}</b></p>`}
+ else{head='Right decision, wrong ground';line=`<p>You chose: <i>${GLABEL[dr.g]}</i>. The ground that applies: <b>${GLABEL[c.g]}</b>. An Article 16 notice must state each discrepancy correctly.</p>`}
+ }
+ const last=S.idx===curSet().cases.length-1,si=SETS.indexOf(curSet());
+ const nextLbl=last?(si<SETS.length-1?'Go to '+SETS[si+1].name+' →':'See my progress →'):'Next case →';
+ return `<div class="fb ${ok?'ok':'no'}"><h3>${head}</h3>${line}<p>${c.why}</p><div>${c.refs.map(r=>`<span class="ref">${r}</span>`).join('')}</div><div class="tip"><b>Exam tip.</b> ${c.tip}</div><div class="go"><button class="btn" id="bNext">${nextLbl}</button><button class="btn ghost" id="bRetry">Try again</button></div></div>`;
+}
+function bindNext(){const n=$('bNext');if(!n)return;
+ n.addEventListener('click',()=>{const s=curSet(),si=SETS.indexOf(s);if(S.idx<s.cases.length-1)S.idx++;else if(si<SETS.length-1){S.set=SETS[si+1].id;S.idx=0}else{show('rep');return}renderSim();save();scrollTo({top:0,behavior:'smooth'})});
+ $('bRetry').addEventListener('click',()=>{const c=curCase();S.draft[c.id]={};renderSim();save()})}
+
+/* ---------------- FLASHCARDS ---------------- */
+function renderCards(){
+ document.querySelectorAll('#cf button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===S.cf));
+ const list=CARDS.filter(c=>S.cf==='all'||(S.cf==='done')===!!S.cards[c.id]);
+ $('cards').innerHTML=list.length?list.map(c=>{const back=S.flipped[c.id],l=!!S.cards[c.id];
+  return `<div class="card ${l?'learned':''}"><button class="face ${back?'back':'front'}" data-c="${c.id}" aria-label="${back?'Show question':'Show answer'} for ${c.t}">${back?`<small>${c.p} · key points</small><ul>${c.a.map(x=>`<li>${x}</li>`).join('')}</ul>`:`<small>${c.p}</small><h3>${c.t}</h3><p>${c.q}</p>`}</button>
+  <div class="foot"><label class="chk"><input type="checkbox" data-l="${c.id}" ${l?'checked':''}> I learned this</label><span class="hint">${back?'Tap card to turn back':'Tap card for answer'}</span></div></div>`}).join(''):`<p class="hint">${S.cf==='done'?'No cards marked as learned yet.':'Every card is learned. Well done.'}</p>`;
+ document.querySelectorAll('.face').forEach(b=>b.addEventListener('click',()=>{S.flipped[b.dataset.c]=!S.flipped[b.dataset.c];renderCards();save()}));
+ document.querySelectorAll('[data-l]').forEach(i=>i.addEventListener('change',()=>{const id=i.dataset.l;
+  if(i.checked){S.cards[id]=true;S.cardXp=S.cardXp||{};if(!S.cardXp[id]){S.cardXp[id]=1;S.xp+=10;activity();toast('+10 XP · card learned')}}else delete S.cards[id];
+  header();renderCards();save()}));
+}
+document.querySelectorAll('#cf button').forEach(b=>b.addEventListener('click',()=>{S.cf=b.dataset.f;renderCards();save()}));
+
+/* ---------------- TRUE / FALSE ---------------- */
+function renderTF(){
+ $('tfStreak').textContent=S.tfStreak;$('tfBest').textContent=S.tfBest;
+ $('tfList').innerHTML=TF.map((q,i)=>{const u=S.tf[q.id],done=u!==undefined,ok=u===q.a;
+  const cls=v=>!done?'':(v===q.a?'right':(v===u?'wrong':''));
+  return `<div class="tfq ${done?(ok?'ok':'no'):''}"><span class="num">${i+1}</span><div class="st">${q.s}</div>
+  <div class="tfb"><button data-q="${q.id}" data-a="1" class="${cls(true)}" ${done?'disabled':''}>True</button><button data-q="${q.id}" data-a="0" class="${cls(false)}" ${done?'disabled':''}>False</button></div>
+  ${done?`<div class="tfx"><b>${ok?'Correct.':'Not quite.'}</b> The statement is ${q.a?'TRUE':'FALSE'}. ${q.x} <span class="ref">${q.r}</span></div>`:''}</div>`}).join('')+
+  `<div class="go"><button class="btn ghost" id="bTfReset">Clear my answers and drill again</button><span class="hint">XP is only given the first time each statement is answered correctly.</span></div>`;
+ document.querySelectorAll('.tfb button').forEach(b=>b.addEventListener('click',()=>{
+  const q=TF.find(x=>x.id===b.dataset.q),v=b.dataset.a==='1';if(S.tf[q.id]!==undefined)return;
+  S.tf[q.id]=v;S.tfXp=S.tfXp||{};activity();
+  if(v===q.a){S.tfStreak++;S.tfBest=Math.max(S.tfBest,S.tfStreak);if(!S.tfXp[q.id]){S.tfXp[q.id]=1;S.xp+=15;toast('Correct · +15 XP · streak '+S.tfStreak)}else toast('Correct · streak '+S.tfStreak)}
+  else{S.tfStreak=0;toast('Not quite: read the explanation')}
+  header();renderTF();save()}));
+ $('bTfReset').addEventListener('click',()=>{S.tf={};S.tfStreak=0;header();renderTF();save()});
+}
+
+/* ---------------- REPORT ---------------- */
+function renderRep(){
+ const scored=CASES.filter(c=>S.cases[c.id]),right=scored.filter(c=>S.cases[c.id].correct).length;
+ const falseRef=scored.filter(c=>c.ans==='C'&&S.cases[c.id].choice==='D'&&!SETS.find(x=>x.id===c.set).handling).length;
+ const tfA=TF.filter(q=>S.tf[q.id]!==undefined),tfR=tfA.filter(q=>S.tf[q.id]===q.a).length;
+ const cards=Object.values(S.cards).filter(Boolean).length;
+ $('repTiles').innerHTML=`<div class="tile"><b>${scored.length?Math.round(right/scored.length*100):0}%</b><span>Case accuracy (first attempts, ${scored.length} of ${CASES.length} done)</span></div><div class="tile"><b>${falseRef}</b><span>False refusals of compliant presentations</span></div><div class="tile"><b>${streak()}</b><span>Day learning streak · ${S.xp} XP · ${rank(S.xp)}</span></div>`;
+ const rows=SETS.map(s=>{const n=s.cases.filter(c=>S.cases[c.id]?.correct).length;return [s.name+': '+s.topic,n,s.cases.length]});
+ rows.push(['Flashcards learned',cards,CARDS.length],['True or false correct',tfR,TF.length]);
+ $('repRows').innerHTML=rows.map(r=>`<div class="prow"><span>${r[0]}</span><div class="bar"><i style="width:${r[1]/r[2]*100}%"></i></div><em>${r[1]} / ${r[2]}</em></div>`).join('');
+ const miss=CASES.filter(c=>S.cases[c.id]&&!S.cases[c.id].correct).map(c=>{const s=SETS.find(x=>x.id===c.set);return `<div class="miss"><span><b>${s.name}, ${c.title}</b><br><span class="hint">${c.refs.join(' · ')}</span></span><button class="btn ghost" data-go="${c.id}">Review case</button></div>`});
+ const tfm=TF.filter(q=>S.tf[q.id]!==undefined&&S.tf[q.id]!==q.a).map(q=>`<div class="miss"><span>${q.s}<br><span class="hint">Answer: ${q.a?'True':'False'} · ${q.r}</span></span></div>`);
+ $('repMiss').innerHTML=(miss.concat(tfm).join(''))||'<p class="hint">No misses recorded yet. Cases and statements you get wrong will appear here for revision.</p>';
+ document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{const c=CASES.find(x=>x.id===b.dataset.go);S.set=c.set;S.idx=curSet().cases.indexOf(c);S.draft[c.id]={};show('sim');renderSim();scrollTo({top:0})}));
+}
+$('bCopy').addEventListener('click',async()=>{
+ const scored=CASES.filter(c=>S.cases[c.id]),right=scored.filter(c=>S.cases[c.id].correct).length;
+ const txt=`UCP 600 Mini Guide 3 – Articles 13–18\nXP: ${S.xp} (${rank(S.xp)}) · Streak: ${streak()} days\nCases: ${right}/${CASES.length} correct (${scored.length} attempted)\nFlashcards learned: ${Object.values(S.cards).filter(Boolean).length}/${CARDS.length}\nTrue/false correct: ${TF.filter(q=>S.tf[q.id]===q.a).length}/${TF.length}`;
+ try{await navigator.clipboard.writeText(txt);toast('Summary copied')}catch(e){toast('Copy was blocked by the browser')}
+});
+$('bReset').addEventListener('click',()=>{$('resetAsk').hidden=false});
+$('bResetNo').addEventListener('click',()=>{$('resetAsk').hidden=true});
+$('bResetYes').addEventListener('click',()=>{S=blank();save();$('resetAsk').hidden=true;header();renderSim();show('rep');toast('Progress cleared')});
+
+/* ---------------- BOOT ---------------- */
+header();renderSim();show(S.view||'sim');
+}
+</script>
+</body>
+</html>

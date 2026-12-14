@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UCP 600 Articles 31–39 Simulator | Partial and Instalment Shipments, Disclaimers, Force Majeure, Transferable Credits and Assignment of Proceeds</title>
+<meta name="seo:pa" content="1">
+<meta name="description" content="Practise UCP 600 Articles 31–39 on realistic cases: partial and instalment shipments, banking hours, bank disclaimers, force majeure, charges of instructed banks, transferable credits and assignment of proceeds. Free CDCS practice.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pursueacademia.github.io/trade-finance-simulators/ucp600_guide06_articles_31_39_simulator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pursue Academia">
+<meta property="og:title" content="UCP 600 Articles 31–39 Simulator | Partial and Instalment Shipments, Disclaimers, Force Majeure, Transferable Credits and Assignment of Proceeds">
+<meta property="og:description" content="Practise UCP 600 Articles 31–39 on realistic cases: partial and instalment shipments, banking hours, bank disclaimers, force majeure, charges of instructed banks, transferable credits and assignment of proceeds. Free CDCS practice.">
+<meta property="og:url" content="https://pursueacademia.github.io/trade-finance-simulators/ucp600_guide06_articles_31_39_simulator.html">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "UCP 600 Articles 31–39 Simulator | Partial and Instalment Shipments, Disclaimers, Force Majeure, Transferable Credits and Assignment of Proceeds", "description": "Practise UCP 600 Articles 31–39 on realistic cases: partial and instalment shipments, banking hours, bank disclaimers, force majeure, charges of instructed banks, transferable credits and assignment of proceeds. Free CDCS practice.", "url": "https://pursueacademia.github.io/trade-finance-simulators/ucp600_guide06_articles_31_39_simulator.html", "learningResourceType": "Interactive simulation", "educationalLevel": "Professional", "inLanguage": "en", "isAccessibleForFree": true, "about": "UCP 600 Articles 31–39", "teaches": "UCP 600 Articles 31–39 (partial and instalment shipments, disclaimers, force majeure, transfer, assignment of proceeds) for the CDCS (Certified Documentary Credit Specialist) exam", "provider": {"@type": "Organization", "name": "Pursue Academia", "url": "https://nas.com/pursue/community"}}</script>
+<meta name="claude:search" content="A gamified practice page for UCP 600 Articles 31–39 (CDCS Mini Study Guide 6). Learners examine fictional presentations and bank actions, decide compliant or discrepant (or whether a bank's position is right) and pick the reason from a short list, flip flashcards on Articles 31–39, and answer a true/false drill.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Lato:wght@400;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* UCP 600 Mini Guide 6 simulator, built on the Pursue Academia ISBP 821 simulator template
+   VOICE everyday learning: a calm, exam-serious practice desk
+   IDEA a bank's document examination desk: MT700 on the left, the presented document on the right, a decision slip below
+   PICTURE the live case itself (credit terminal + paper document), large at the top of each view
+   COLOUR Pursue Academia guide covers: navy #1c3157 dominant, gold #c9962f accent, white paper; green/red only for verdicts
+   TYPE Lora (guide titles) + Lato (guide body) + JetBrains Mono for SWIFT fields
+   LAYOUT laptop: header band, tabs, two-column desk with decision slip under it; phone: stacked credit, document, decision */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1626);--ink:light-dark(#16233d,#e6ebf3);--soft:light-dark(#55627a,#a8b3c6);
+--navy:#1c3157;--navy2:light-dark(#243c69,#1a2a48);--gold:#c9962f;--goldInk:light-dark(#8a6418,#e0b45a);
+--line:light-dark(#d9dee7,#2a3854);--tint:light-dark(#f2f4f8,#152038);--paper:light-dark(#ffffff,#f4f1e8);--paperInk:#1b2436;
+--ok:light-dark(#1f7a4d,#4fc08a);--okBg:light-dark(#e7f5ee,#0f2e22);--bad:light-dark(#b3261e,#ff7b72);--badBg:light-dark(#fbeceb,#3a1513)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Lato,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lora,Georgia,serif;line-height:1.1;letter-spacing:-.01em;margin:0}
+button,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+header{background:var(--navy);color:#fff}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;padding-block:22px 18px}
+.kick{color:var(--gold);font-weight:700;font-size:14px}
+header h1{font-size:clamp(26px,3.4vw,38px);margin-top:4px}
+.sub{color:#c8d1e2;font-size:15px;margin-top:6px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:8px 12px;min-width:118px}
+.stat b{display:block;font-size:22px;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:#c8d1e2}
+.week{display:flex;gap:4px;margin-top:6px}
+.week i{width:14px;height:14px;border-radius:4px;background:rgba(255,255,255,.15);display:block}
+.week i.on{background:var(--gold)}
+.week i.today{outline:2px solid #fff;outline-offset:1px}
+.goal{height:6px;border-radius:3px;background:rgba(255,255,255,.15);margin-top:8px;overflow:hidden}
+.goal i{display:block;height:100%;background:var(--gold);width:0;transition:width .4s}
+a.promo{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;background:rgba(201,150,47,.14);border:1px solid rgba(201,150,47,.55);border-radius:12px;padding:10px 14px;margin-bottom:14px;color:#fff;text-decoration:none;font-size:15px}
+a.promo b{color:var(--gold)}
+a.promo span.cta{background:var(--gold);color:#16233d;font-weight:900;border-radius:999px;padding:6px 14px;white-space:nowrap}
+a.promo:hover span.cta{background:#e0b45a}
+.promo2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.promo2 a.promo{margin-bottom:0;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:10px}
+.promo2 a.promo small{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:900;color:rgba(255,255,255,.7);margin-bottom:3px}
+.promo2 a.free{background:rgba(70,170,120,.16);border-color:rgba(90,190,140,.6)}
+.promo2 a.free b{color:#8fe0b5}
+.promo2 a.free span.cta{background:#3fae7a;color:#fff}
+.promo2 a.free:hover span.cta{background:#52c08c}
+.promo2 a.free small.badge{display:table;background:#3fae7a;color:#fff;padding:3px 9px;border-radius:999px;letter-spacing:.14em;margin-bottom:6px;box-shadow:0 0 0 3px rgba(63,174,122,.25)}
+.promo2 em.pills{display:block;font-style:normal;font-weight:800;font-size:12.5px;letter-spacing:.04em;color:#e8c27a;margin-top:6px}
+@media (max-width:640px){.promo2{grid-template-columns:1fr}}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:14px}
+nav button{background:transparent;color:#dfe5f0;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:9px 16px;min-height:44px;font-weight:700;font-size:15px}
+nav button[aria-selected=true]{background:#fff;color:var(--navy);border-color:#fff}
+nav small{font-weight:400;opacity:.8;margin-left:6px}
+main{padding-block:24px 48px}
+.view[hidden]{display:none}
+.sets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.setb{text-align:left;background:var(--tint);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--ink);min-height:44px}
+.setb[aria-pressed=true]{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy);background:light-dark(#fff,#1c2a48)}
+.setb b{display:block;font-size:15px}
+.setb span{font-size:13px;color:var(--soft)}
+.bar{height:5px;border-radius:3px;background:var(--line);margin-top:7px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold)}
+.casehead{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+.casehead h2{font-size:clamp(22px,2.4vw,28px)}
+.dots{display:flex;gap:6px}
+.dots button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;font-size:14px}
+.dots button.cur{border:2px solid var(--navy);color:var(--navy)}
+:root[data-theme=dark] .dots button.cur{border-color:var(--gold);color:var(--gold)}
+.dots button.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.dots button.no{background:var(--bad);color:#fff;border-color:var(--bad)}
+.brief{color:var(--soft);margin:0 0 14px;max-width:75ch}
+.desk{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;align-items:stretch}
+.swift{background:#0f1b33;color:#dfe6f2;border-radius:14px;padding:16px;font:14px/1.5 'JetBrains Mono',monospace}
+.swift h3{font:700 13px Lato,sans-serif;color:var(--gold);margin-bottom:10px}
+.fld{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px solid rgba(255,255,255,.08)}
+.fld .t{color:var(--gold)}
+.fld .n{display:block;color:#93a3bf;font-size:12px;font-family:Lato,sans-serif}
+.fld .v{white-space:pre-wrap;overflow-wrap:anywhere}
+.paper{background:var(--paper);color:var(--paperInk);border:1px solid #cfd5df;border-radius:6px;padding:20px 22px;box-shadow:0 10px 24px -12px rgba(20,30,60,.35);position:relative}
+.paper .dt{font:700 13px Lato,sans-serif;color:#6b7487;margin-bottom:8px}
+.paper h4{font:700 18px Lora,serif;margin:0 0 4px;color:#1c3157}
+.paper .lh{font-weight:900;color:#1c3157;border-bottom:2px solid #1c3157;padding-bottom:6px;margin-bottom:10px}
+.paper p{margin:6px 0}
+.paper table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+.paper td,.paper th{border:1px solid #d5dae3;padding:5px 7px;text-align:left;vertical-align:top}
+.paper td.r{text-align:right;white-space:nowrap}
+.paper .mono{font-family:'JetBrains Mono',monospace;font-size:13px}
+.paper .sig{margin-top:12px;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between}
+.paper .scrawl{font:italic 600 20px Lora,serif;color:#24407a}
+.paper .stamp{display:inline-block;border:2px solid #9b2c2c;color:#9b2c2c;border-radius:8px;padding:3px 8px;font:700 12px Lato,sans-serif;transform:rotate(-4deg)}
+.paper .box{border:1px dashed #9aa4b5;border-radius:4px;padding:8px;min-height:44px;font-size:13px;color:#6b7487}
+.paper s{color:#9b2c2c}
+.paper .hand{font:italic 600 15px Lora,serif;color:#24407a}
+.pres{margin-top:10px;font-size:14px;background:var(--tint);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.slip{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--tint)}
+.slip h3{font-size:19px;margin-bottom:10px}
+.choice{display:flex;gap:10px;flex-wrap:wrap}
+.choice button{flex:1 1 200px;min-height:48px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:900;font-size:16px}
+.choice button[aria-pressed=true].c{border-color:var(--ok);background:var(--okBg);color:var(--ok)}
+.choice button[aria-pressed=true].d{border-color:var(--bad);background:var(--badBg);color:var(--bad)}
+label.lab{display:block;font-weight:700;margin:14px 0 6px}
+select{width:100%;font-size:16px;min-height:46px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.go{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{min-height:46px;padding:10px 20px;border-radius:10px;border:0;background:var(--navy);color:#fff;font-weight:900}
+:root[data-theme=dark] .btn{background:var(--gold);color:#16233d}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.hint{font-size:14px;color:var(--soft)}
+.fb{margin-top:16px;border-radius:14px;padding:16px 18px;border:1px solid}
+.fb.ok{background:var(--okBg);border-color:var(--ok)}
+.fb.no{background:var(--badBg);border-color:var(--bad)}
+.fb h3{font-size:20px;margin-bottom:6px}
+.fb.ok h3{color:var(--ok)}.fb.no h3{color:var(--bad)}
+.fb p{margin:6px 0}
+.ref{display:inline-block;font-size:13px;font-weight:700;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:2px 10px;margin:4px 6px 0 0}
+.tip{margin-top:8px;padding:8px 12px;border-left:3px solid var(--gold);background:var(--bg);border-radius:0 8px 8px 0;font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+.card .face{padding:16px;flex:1;min-height:190px;cursor:pointer;border:0;background:transparent;text-align:left;color:var(--ink);display:block;width:100%}
+.card .front{background:var(--navy);color:#fff}
+.card .face small{display:block;font-weight:700;font-size:13px;color:var(--gold)}
+.card .front h3{font-size:21px;margin:6px 0 8px;color:#fff}
+.card .front p{margin:0;color:#d4dbe8;font-size:15px}
+.card .back ul{margin:6px 0 0;padding-left:18px;font-size:15px}
+.card .back li{margin:3px 0}
+.card .foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;border-top:1px solid var(--line);font-size:14px}
+.card.learned{border-color:var(--ok)}
+.chk{display:flex;align-items:center;gap:8px;font-weight:700;min-height:44px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--ok)}
+.flip{background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;color:var(--ink);min-height:36px}
+.cfilter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.cfilter button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 14px;min-height:40px;font-weight:700}
+.cfilter button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tfhead{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:14px}
+.tfq{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px}
+.tfq .num{font:700 20px Lora,serif;color:var(--goldInk);grid-row:span 3}
+.tfq .st{font-size:17px;font-weight:700}
+.tfb{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.tfb button{min-width:110px;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:900}
+.tfb button.right{border-color:var(--ok);background:var(--okBg);color:var(--ok)}
+.tfb button.wrong{border-color:var(--bad);background:var(--badBg);color:var(--bad)}
+.tfx{font-size:15px;margin-top:8px}
+.tfq.ok{border-color:var(--ok)}.tfq.no{border-color:var(--bad)}
+.rep{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.tile{border:1px solid var(--line);border-radius:14px;padding:16px}
+.tile b{display:block;font:700 clamp(28px,3.4vw,40px) Lora,serif;color:var(--navy);font-variant-numeric:tabular-nums}
+:root[data-theme=dark] .tile b{color:var(--gold)}
+.tile span{color:var(--soft);font-size:15px}
+.rows{display:grid;gap:10px;margin-bottom:22px}
+.prow{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) auto;gap:12px;align-items:center}
+.prow .bar{height:10px;margin:0}
+.prow em{font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+.miss{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.reset{margin-top:26px;border-top:1px solid var(--line);padding-top:18px}
+.confirm[hidden]{display:none}
+.confirm{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;margin-left:8px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(calc(100% + 40px));visibility:hidden;background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;transition:transform .3s;z-index:9;box-shadow:0 8px 20px rgba(0,0,0,.25);max-width:92vw}
+.toast.show{transform:translateX(-50%) translateY(0);visibility:visible}
+footer{border-top:1px solid var(--line);padding-block:18px 28px;font-size:14px;color:var(--soft)}
+@media(max-width:900px){.sets{grid-template-columns:repeat(2,minmax(0,1fr))}.desk{grid-template-columns:minmax(0,1fr)}.top{grid-template-columns:minmax(0,1fr)}.stats{justify-content:flex-start}}
+@media(max-width:600px){.stat{min-width:0;flex:1 1 40%}.rep{grid-template-columns:minmax(0,1fr)}.prow{grid-template-columns:minmax(0,1fr) auto}.prow .bar{grid-column:1/-1;grid-row:2}.paper{padding:16px}.paper table{font-size:13px}.paper{overflow-x:auto}.paper td.r{white-space:normal}.paper td,.paper th{padding:4px 5px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="kick">UCP 600 Mini Study Guide No. 6 · Pursue Academia</div>
+        <h1>Shipments, disclaimers and transfer desk</h1>
+        <div class="sub">Articles 31–39 · partial shipments, instalments, disclaimers, force majeure, transfer, assignment · examine, decide, revise</div>
+      </div>
+      <div class="stats" aria-live="polite">
+        <div class="stat"><b id="sXp">0</b><span id="sRank">Trainee</span></div>
+        <div class="stat"><b id="sStreak">0 days</b><span>Learning streak</span><div class="week" id="sWeek"></div></div>
+        <div class="stat"><b id="sGoal">0 / 10</b><span>Today's goal</span><div class="goal"><i id="sGoalBar"></i></div></div>
+        <div class="stat"><b id="sMastery">0%</b><span>Guide mastery</span></div>
+      </div>
+    </div>
+    <div class="promo2">
+    <a class="promo free" href="https://nas.com/pursue/community" target="_blank" rel="noopener"><span><small class="badge">FREE ACCESS</small><b>Join the community</b> for trade finance job updates, sample simulators and guides.</span><span class="cta">Join the community free →</span></a>
+    <a class="promo" href="https://nas.com/pursue/challenges/get-ready-for-cdcs-in-100-days/home" target="_blank" rel="noopener"><span><small>Your CDCS plan</small><b>Get Ready for CDCS in 100 Days</b>: a focused 100-day plan to help you ace the CDCS certification.<em class="pills">Study Plan | Resources | Mentoring</em></span><span class="cta">Join the 100-day challenge →</span></a>
+    </div>
+    <nav role="tablist" aria-label="Sections">
+      <button role="tab" id="tab-sim" data-v="sim">Examination simulator<small id="nSim">0/20</small></button>
+      <button role="tab" id="tab-cards" data-v="cards">Flashcards<small id="nCards">0/12</small></button>
+      <button role="tab" id="tab-tf" data-v="tf">True or false<small id="nTf">0/15</small></button>
+      <button role="tab" id="tab-rep" data-v="rep">My progress</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="view" id="v-sim" aria-labelledby="tab-sim">
+    <div class="sets" id="sets"></div>
+    <div class="casehead"><h2 id="cTitle"></h2><div class="dots" id="dots"></div></div>
+    <p class="brief" id="cBrief"></p>
+    <div class="desk">
+      <div class="swift"><h3>Credit extract · fictional</h3><div id="cLc"></div></div>
+      <div><div class="paper" id="cDoc"></div><div class="pres" id="cPres"></div></div>
+    </div>
+    <div class="slip" id="slip">
+      <h3>Your examination decision</h3>
+      <div class="choice">
+        <button class="c" id="bC" aria-pressed="false">Position is correct</button>
+        <button class="d" id="bD" aria-pressed="false">Position is wrong</button>
+      </div>
+      <div id="gWrap" hidden>
+        <label class="lab" for="gSel" id="gLab">Ground for refusal (UCP 600 Article 16 notice)</label>
+        <select id="gSel"></select>
+      </div>
+      <div class="go">
+        <button class="btn" id="bSubmit" disabled>Submit decision</button>
+        <span class="hint" id="hint">First attempt earns XP: 20 for the right decision, 10 more for the right ground.</span>
+      </div>
+    </div>
+    <div id="fb"></div>
+  </section>
+
+  <section class="view" id="v-cards" aria-labelledby="tab-cards" hidden>
+    <div class="cfilter" id="cf">
+      <button data-f="all" aria-pressed="true">All cards</button>
+      <button data-f="todo" aria-pressed="false">Still to learn</button>
+      <button data-f="done" aria-pressed="false">Learned</button>
+      <span class="hint">Tap a card to turn it over. Tick "I learned this" once you can explain it without looking. +10 XP each.</span>
+    </div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section class="view" id="v-tf" aria-labelledby="tab-tf" hidden>
+    <div class="tfhead">
+      <h2>Lightning true or false</h2>
+      <div class="hint">Answer streak <b id="tfStreak">0</b> · best <b id="tfBest">0</b> · +15 XP per correct first answer</div>
+    </div>
+    <div id="tfList"></div>
+  </section>
+
+  <section class="view" id="v-rep" aria-labelledby="tab-rep" hidden>
+    <h2 style="margin-bottom:14px">My progress on Guide 6</h2>
+    <div class="rep" id="repTiles"></div>
+    <div class="rows" id="repRows"></div>
+    <h3 style="margin-bottom:10px">Review your misses</h3>
+    <div id="repMiss"></div>
+    <div class="go"><button class="btn ghost" id="bCopy">Copy progress summary</button></div>
+    <div class="reset">
+      <button class="btn ghost" id="bReset">Reset all progress</button>
+      <span class="confirm" id="resetAsk" hidden>Clear XP, answers, cards and streak on this device? <button class="btn" id="bResetYes">Yes, reset</button><button class="btn ghost" id="bResetNo">Cancel</button></span>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">All credits, banks, parties and documents are fictional. Rules follow UCP 600 Articles 31–39 as explained in CDCS Mini Study Guide 6; check exact wording in your copy of ICC Publication No. 600 and ISBP 821. Prepared for Pursue Academia trainees; not an ICC publication. Progress is saved in this browser only. More guides and simulations: <a href="https://nas.com/pursue/challenges/get-ready-for-cdcs-in-100-days/home" target="_blank" rel="noopener">Get Ready for CDCS in 100 Days</a>.</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* ---------------- DATA: grounds (each set shows only its own 6) ---------------- */
+const GROUPS=[['All',[
+ ['g-partial','Shipment on more than one means of conveyance is a partial shipment (Art. 31(b))'],
+ ['g-lsd31','The latest on board date among the sets is after the latest shipment date (Art. 31(b))'],
+ ['g-instal','An instalment was missed, so the credit ceased for it and later instalments (Art. 32)'],
+ ['g-samevessel','Two B/Ls for the same vessel and voyage count as a partial shipment'],
+ ['g-ports','Different ports of loading on one voyage make the shipment partial'],
+ ['g-courier31','Courier receipts not stamped by the same courier at the same place and date (Art. 31(c))'],
+ ['g-34','Banks are not liable for the genuineness or accuracy of documents (Art. 34)'],
+ ['g-35','Issuing bank must pay even if documents were lost after a complying presentation (Art. 35)'],
+ ['g-37','Instructing bank stays liable for charges it cannot collect from the beneficiary (Art. 37(c))'],
+ ['g-33x','A bank must accept a presentation after banking hours on the expiry date'],
+ ['g-36x','Expiry is extended when a bank reopens after a force majeure closure'],
+ ['g-transl','A bank is liable for errors in translating technical terms'],
+ ['g-38b','Only a credit stated to be "transferable" can be transferred (Art. 38(b))'],
+ ['g-38sub','A second beneficiary cannot transfer to a subsequent beneficiary (Art. 38(d))'],
+ ['g-38g','Transferred credit extends a term that may only be reduced or curtailed (Art. 38(g))'],
+ ['g-38c','Transfer charges are for the first beneficiary unless agreed otherwise (Art. 38(c))'],
+ ['g-38d','Transfer to more than one second beneficiary needs partial shipments allowed (Art. 38(d))'],
+ ['g-38f','Rejection of an amendment by one second beneficiary binds the others'],
+ ['g-38k','Second beneficiary must present to the transferring bank (Art. 38(k))'],
+ ['g-39','Lack of "transferable" status does not stop assignment of proceeds (Art. 39)'],
+ ['g-38i','Bank used the second beneficiary\'s documents without first demand on the first beneficiary'],
+ ['g-38amt','Substituted invoice exceeds the credit amount'],
+ ['g-39perf','Assignee of proceeds must be allowed to present documents itself']]]];
+const GLABEL={};GROUPS.forEach(g=>g[1].forEach(o=>GLABEL[o[0]]=o[1]));
+
+const F=(t,n,v)=>({t,n,v});
+const C20=F(':20:','Credit number','NTB/RUH/26/6640');
+const C40E=F(':40E:','Applicable rules','UCP LATEST VERSION');
+const HL=['Position is correct','Position is wrong'],HG='What is wrong with the position taken?';
+
+/* Document renderer */
+const TD=o=>{o=Object.assign({dt:'Document presented',lh:'',title:'',ref:'',rows:[],paras:[],sig:'',scrawl:'',stamp:''},o);
+ return `<div class="dt">${o.dt}</div>${o.lh?`<div class="lh">${o.lh}</div>`:''}${o.title?`<h4>${o.title}</h4>`:''}${o.ref?`<p class="mono" style="font-size:13px">${o.ref}</p>`:''}
+${o.rows.length?`<table>${o.rows.map(r=>`<tr><td style="width:38%"><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join('')}</table>`:''}
+${o.paras.map(p=>`<p style="font-size:14px">${p}</p>`).join('')}
+${o.sig||o.stamp?`<div class="sig"><div style="font-size:14px">${o.sig}</div><div>${o.scrawl?`<span class="scrawl">${o.scrawl}</span>`:''} ${o.stamp?`<span class="stamp">${o.stamp}</span>`:''}</div></div>`:''}`};
+const POS=(rows,pos)=>TD({dt:'Facts and position taken',lh:'Case file',title:'What happened',rows:rows,paras:[`<b>Position taken:</b> ${pos}`]});
+
+/* ---------------- DATA: 4 sets x 5 cases ---------------- */
+const SETS=[
+{id:'s1',name:'Set 1',topic:'Partial and instalment shipments',paras:'UCP 600 Arts. 31–32',grounds:['g-partial','g-lsd31','g-instal','g-samevessel','g-ports','g-courier31'],cases:[
+ {id:'p1',title:'Two ports, one voyage',brief:'Partial shipments are prohibited. Two bills of lading are presented.',
+  lc:[C20,C40E,F(':43P:','Partial shipments','NOT ALLOWED'),F(':44E:','Port of loading','ANY PORT IN THE UAE'),F(':44F:','Port of discharge','MUNDRA, INDIA'),F(':44C:','Latest date of shipment','261006')],
+  doc:TD({dt:'Documents presented',lh:'Examiner\'s worksheet',title:'Two bills of lading',rows:[['B/L 1','MV GULF STAR voyage 112E · Jebel Ali · on board 3 October 2026 · discharge Mundra'],['B/L 2','MV GULF STAR voyage 112E · Khalifa Port, Abu Dhabi · on board 5 October 2026 · discharge Mundra']]}),
+  pres:'All other data agrees with the credit.',
+  ans:'C',g:null,refs:['UCP Art. 31(b)'],
+  why:'More than one set of transport documents showing shipment on the same means of conveyance and the same journey, to the same destination, is not a partial shipment, even with different ports of loading and dates. The latest date (5 October) is the date of shipment, within 6 October.',
+  tip:'Same vessel + same voyage + same destination = one shipment.'},
+ {id:'p2',title:'The later date counts',brief:'The same two bills of lading. This credit has an earlier latest shipment date.',
+  lc:[C20,C40E,F(':43P:','Partial shipments','NOT ALLOWED'),F(':44E:','Port of loading','ANY PORT IN THE UAE'),F(':44F:','Port of discharge','MUNDRA, INDIA'),F(':44C:','Latest date of shipment','261004')],
+  doc:TD({dt:'Documents presented',lh:'Examiner\'s worksheet',title:'Two bills of lading',rows:[['B/L 1','MV GULF STAR voyage 112E · Jebel Ali · on board 3 October 2026'],['B/L 2','MV GULF STAR voyage 112E · Khalifa Port, Abu Dhabi · on board 5 October 2026']]}),
+  pres:'All other data agrees with the credit.',
+  ans:'D',g:'g-lsd31',refs:['UCP Art. 31(b)'],
+  why:'This is still one shipment, but where a presentation has more than one set, the latest date of shipment shown on any set is the date of shipment. 5 October is after 4 October.',
+  tip:'Not the first date, not the average: the latest.'},
+ {id:'p3',title:'Two flights, same day',brief:'Partial shipments are prohibited.',
+  lc:[C20,C40E,F(':43P:','Partial shipments','NOT ALLOWED'),F(':44E:','Airport of departure','DUBAI'),F(':44F:','Airport of destination','RIYADH')],
+  doc:TD({dt:'Documents presented',lh:'Examiner\'s worksheet',title:'Two air waybills',rows:[['AWB 1','Falcon Air Cargo flight FV 212, Dubai–Riyadh, 7 October 2026, 60% of the goods'],['AWB 2','Falcon Air Cargo flight FV 218, Dubai–Riyadh, 7 October 2026, 40% of the goods']]}),
+  pres:'Same carrier, same day, same destination.',
+  ans:'D',g:'g-partial',refs:['UCP Art. 31(b)'],
+  why:'Shipment on more than one means of conveyance within the same mode of transport is a partial shipment, even if the aircraft leave on the same day for the same destination.',
+  tip:'Two aircraft are two means of conveyance.'},
+ {id:'p4',title:'Three parcels',brief:'Partial shipments are prohibited. The credit calls for courier receipts.',
+  lc:[C20,C40E,F(':43P:','Partial shipments','NOT ALLOWED'),F(':44A:','Place of dispatch','DUBAI, UAE'),F(':44B:','Place of final destination','RIYADH')],
+  doc:TD({dt:'Documents presented',lh:'Examiner\'s worksheet',title:'Three courier receipts',rows:[['Receipts 1–3','Each stamped "SwiftParcel Express · Dubai"'],['Pick-up date','10 October 2026 on all three'],['Destination','Riyadh on all three']]}),
+  pres:'All other data agrees with the credit.',
+  ans:'C',g:null,refs:['UCP Art. 31(c)'],
+  why:'More than one courier receipt is not a partial shipment if they appear to have been stamped or signed by the same courier service at the same place and date and for the same destination.',
+  tip:'Same courier, same place, same date, same destination.'},
+ {id:'p5',title:'February was missed',brief:'A credit with monthly instalments.',
+  lc:[C20,C40E,F(':45A:','Goods','6,000 MT UREA. SHIPMENT IN MONTHLY\nINSTALMENTS: JAN 2027 2,000 MT,\nFEB 2027 2,000 MT, MAR 2027 2,000 MT')],
+  doc:TD({dt:'Documents presented',lh:'Examiner\'s worksheet',title:'History and current presentation',rows:[['January instalment','2,000 MT shipped 14 Jan 2027 and paid'],['February instalment','Nothing shipped'],['This presentation','B/L for 2,000 MT, on board 12 March 2027']]}),
+  pres:'The documents for March are otherwise in order.',
+  ans:'D',g:'g-instal',refs:['UCP Art. 32'],
+  why:'If an instalment is not drawn or shipped within its period, the credit ceases to be available for that instalment and any subsequent instalment. Missing February ends the credit for February and March.',
+  tip:'A missed instalment kills the rest of the credit, not just that month.'}
+]},
+{id:'s2',name:'Set 2',topic:'Banking hours and disclaimers',paras:'UCP 600 Arts. 33–37',grounds:['g-34','g-35','g-37','g-33x','g-36x','g-transl'],labels:HL,glabel:HG,handling:true,cases:[
+ {id:'d1',title:'Arriving at 16:30',brief:'The nominated bank\'s banking hours end at 15:00.',
+  lc:[C20,C40E,F(':31D:','Date and place of expiry','261020 RIYADH')],
+  doc:POS([['Day','20 October 2026, the expiry date'],['Time of arrival','16:30, after the counter closed'],['Next day','The beneficiary returns on 21 October']],'The bank declined to accept the documents at 16:30 and, on 21 October, treated the credit as expired.'),
+  pres:'20 October was a normal banking day.',
+  ans:'C',g:null,refs:['UCP Art. 33'],
+  why:'A bank has no obligation to accept a presentation outside its banking hours. The bank was open on the expiry date, so Article 29 does not extend it.',
+  tip:'Arts. 29 and 33 work together: open day, but after hours, is too late.'},
+ {id:'d2',title:'The certificate was forged',brief:'After payment, the applicant discovers a false inspection certificate.',
+  lc:[C20,C40E,F(':41D:','Available with ... by ...','HARBOUR BANK, SINGAPORE BY NEGOTIATION')],
+  doc:POS([['Presentation','Complying on its face; negotiated by Harbour Bank'],['Later','The applicant proves the inspection certificate was forged'],['Harbour Bank','Not aware of the forgery']],'The issuing bank refused to reimburse Harbour Bank, saying it should not pay against a false document.'),
+  pres:'There is no court order and no claim that Harbour Bank was involved.',
+  ans:'D',g:'g-34',refs:['UCP Art. 34','UCP Art. 7(c)'],
+  why:'A bank assumes no liability for the form, sufficiency, accuracy, genuineness, falsification or legal effect of any document. The presentation appeared to comply, so the issuing bank must reimburse the nominated bank.',
+  tip:'Fraud remedies are a matter of law, not of UCP examination.'},
+ {id:'d3',title:'Lost by the courier',brief:'The nominated bank found a complying presentation and sent the documents on.',
+  lc:[C20,C40E,F(':41D:','Available with ... by ...','HARBOUR BANK, SINGAPORE BY NEGOTIATION')],
+  doc:POS([['Harbour Bank','Determined the presentation complied, negotiated, sent documents by courier'],['Courier','Documents lost in transit to the issuing bank']],'The issuing bank refused to reimburse until it receives the original documents.'),
+  pres:'Harbour Bank sent the documents as the credit required.',
+  ans:'D',g:'g-35',refs:['UCP Art. 35'],
+  why:'If a nominated bank determines that a presentation is complying and forwards the documents, the issuing bank must honour or negotiate, or reimburse the nominated bank, even when the documents are lost in transit.',
+  tip:'This applies whether or not the nominated bank has honoured or negotiated.'},
+ {id:'d4',title:'Closed by floods',brief:'The nominated bank is closed for a week by floods.',
+  lc:[C20,C40E,F(':31D:','Date and place of expiry','261112 JEDDAH')],
+  doc:POS([['Closure','8 to 15 November 2026, floods'],['Expiry','12 November, during the closure'],['Presentation','16 November, the first day after reopening']],'The bank refused to honour, stating the credit had expired.'),
+  pres:'The credit has no special force majeure clause.',
+  ans:'C',g:null,refs:['UCP Art. 36'],
+  why:'A bank will not, upon resumption of its business, honour or negotiate under a credit that expired during an interruption caused by force majeure (Acts of God, riots, strikes, etc.).',
+  tip:'Art. 29 extension does not apply to Art. 36 closures.'},
+ {id:'d5',title:'Who pays the advising fee?',brief:'The credit says all charges outside the issuing country are for the beneficiary.',
+  lc:[C20,C40E,F(':71D:','Charges','ALL BANKING CHARGES OUTSIDE SAUDI\nARABIA ARE FOR BENEFICIARY\'S ACCOUNT')],
+  doc:POS([['Advising bank','Advised the credit and charged USD 150'],['Beneficiary','Never used the credit and refused to pay'],['Advising bank','Claimed the USD 150 from the issuing bank']],'The issuing bank refused, saying the charges are for the beneficiary\'s account.'),
+  pres:'Nothing was drawn, so nothing can be deducted from proceeds.',
+  ans:'D',g:'g-37',refs:['UCP Art. 37(c)'],
+  why:'A bank instructing another bank to perform services is liable for that bank\'s charges. If the credit states charges are for the beneficiary and they cannot be collected or deducted from proceeds, the issuing bank remains liable.',
+  tip:'The issuing bank can then look to the applicant.'}
+]},
+{id:'s3',name:'Set 3',topic:'Transferable credits',paras:'UCP 600 Art. 38(a)–(g)',grounds:['g-38b','g-38sub','g-38g','g-38c','g-38d','g-38f'],labels:HL,glabel:HG,handling:true,cases:[
+ {id:'t1',title:'"Divisible and assignable"',brief:'The beneficiary asks the nominated bank to transfer the credit to its supplier.',
+  lc:[C20,C40E,F(':47A:','Additional conditions','THIS CREDIT IS DIVISIBLE AND\nASSIGNABLE.'),F(':40A:','Form of credit','IRREVOCABLE')],
+  doc:POS([['Request','Transfer USD 80,000 to Shenzhen Pumps Ltd'],['Credit wording','Does not contain the word "transferable"']],'The bank declined to transfer the credit.'),
+  pres:'The bank is the nominated bank.',
+  ans:'C',g:null,refs:['UCP Art. 38(b)'],
+  why:'A transferable credit is one that specifically states it is "transferable". "Divisible" or "assignable" is not enough.',
+  tip:'Assignment of proceeds is still possible under Art. 39.'},
+ {id:'t2',title:'Passing it on again',brief:'The credit was transferred to a second beneficiary in Shenzhen.',
+  lc:[C20,C40E,F(':40A:','Form of credit','IRREVOCABLE TRANSFERABLE')],
+  doc:POS([['Second beneficiary','Shenzhen Pumps Ltd'],['Request','Shenzhen Pumps asks to transfer the credit on to its own supplier']],'The transferring bank declined the request.'),
+  pres:'No amendment to the credit allows it.',
+  ans:'C',g:null,refs:['UCP Art. 38(d)'],
+  why:'A transferred credit cannot be transferred at the request of a second beneficiary to any subsequent beneficiary. (Transfer back to the first beneficiary is allowed: it is not a "subsequent" beneficiary.)',
+  tip:'One transfer layer only.'},
+ {id:'t3',title:'A longer expiry',brief:'The first beneficiary wants to give its supplier more time.',
+  lc:[C20,C40E,F(':40A:','Form of credit','IRREVOCABLE TRANSFERABLE'),F(':31D:','Date and place of expiry','261215 DUBAI')],
+  doc:POS([['Original credit','Expiry 15 December 2026'],['Transferred credit issued','Expiry 31 December 2026; amount and unit price reduced']],'The transferring bank issued the transferred credit as the first beneficiary asked.'),
+  pres:'The issuing bank has not amended the original credit.',
+  ans:'D',g:'g-38g',refs:['UCP Art. 38(g)'],
+  why:'The transferred credit must reflect the original terms, except that the amount, unit price, expiry date, period for presentation and latest shipment date or period may be reduced or curtailed. They cannot be extended.',
+  tip:'Insurance % is the one item that may be increased.'},
+ {id:'t4',title:'Charges deducted from the supplier',brief:'Nothing was agreed about transfer charges.',
+  lc:[C20,C40E,F(':40A:','Form of credit','IRREVOCABLE TRANSFERABLE')],
+  doc:POS([['Transfer request','Silent on charges'],['At payment','Transferring bank deducted its transfer commission from the second beneficiary\'s proceeds']],'The transferring bank says the second beneficiary benefits from the transfer, so it pays.'),
+  pres:'The first beneficiary did not object at the time of transfer.',
+  ans:'D',g:'g-38c',refs:['UCP Art. 38(c)'],
+  why:'Unless otherwise agreed at the time of transfer, all charges incurred in respect of the transfer must be paid by the first beneficiary.',
+  tip:'The transferring bank may also refuse to transfer until charges are paid.'},
+ {id:'t5',title:'Two suppliers',brief:'The first beneficiary wants to split the credit between two suppliers.',
+  lc:[C20,C40E,F(':40A:','Form of credit','IRREVOCABLE TRANSFERABLE'),F(':43P:','Partial shipments','NOT ALLOWED')],
+  doc:POS([['Request','Transfer USD 60,000 to Supplier A and USD 40,000 to Supplier B'],['Bank\'s action','Issued both transferred credits']],'The transferring bank says the total transferred does not exceed the credit amount, so it is in order.'),
+  pres:'No amendment allowing partial shipments has been issued.',
+  ans:'D',g:'g-38d',refs:['UCP Art. 38(d)'],
+  why:'A credit may be transferred in part to more than one second beneficiary only if partial drawings or shipments are allowed.',
+  tip:'Two suppliers means two shipments.'}
+]},
+{id:'s4',name:'Set 4',topic:'Substitution, presentation and assignment of proceeds',paras:'UCP 600 Arts. 38(h)–(k), 39',grounds:['g-38k','g-39','g-38i','g-38amt','g-39perf','g-38b'],labels:HL,glabel:HG,handling:true,cases:[
+ {id:'u1',title:'Drawing the difference',brief:'Credit amount USD 100,000. Transferred credit USD 90,000.',
+  lc:[C20,C40E,F(':40A:','Form of credit','IRREVOCABLE TRANSFERABLE'),F(':32B:','Currency and amount','USD 100,000.00')],
+  doc:POS([['Second beneficiary','Presents documents with invoice and draft for USD 90,000'],['First beneficiary','Substitutes its own invoice and draft for USD 100,000']],'The transferring bank sent the first beneficiary\'s invoice and draft to the issuing bank and paid it the USD 10,000 difference when paid.'),
+  pres:'The first beneficiary\'s invoice creates no new discrepancy.',
+  ans:'C',g:null,refs:['UCP Art. 38(h)'],
+  why:'The first beneficiary may substitute its own invoice and draft for an amount not exceeding the credit amount and, on substitution, draw the difference.',
+  tip:'This is how the middleman protects its margin and its supplier\'s identity.'},
+ {id:'u2',title:'No answer from the middleman',brief:'The transferring bank asks the first beneficiary for its invoice.',
+  lc:[C20,C40E,F(':40A:','Form of credit','IRREVOCABLE TRANSFERABLE')],
+  doc:POS([['Second beneficiary','Presents complying documents'],['Transferring bank','Asks the first beneficiary to substitute its invoice and draft'],['First beneficiary','Fails to do so on that first demand']],'The transferring bank sent the documents as received from the second beneficiary to the issuing bank.'),
+  pres:'The first beneficiary later complains that its margin was lost.',
+  ans:'C',g:null,refs:['UCP Art. 38(i)'],
+  why:'If the first beneficiary fails to substitute on first demand (or its invoices create new discrepancies it does not correct on first demand), the transferring bank may present the second beneficiary\'s documents without further responsibility to the first beneficiary.',
+  tip:'"First demand": one request is enough.'},
+ {id:'u3',title:'Straight to the issuing bank',brief:'The second beneficiary is in a hurry.',
+  lc:[C20,C40E,F(':40A:','Form of credit','IRREVOCABLE TRANSFERABLE'),F(':41D:','Available with ... by ...','DUBAI TRADE BANK (TRANSFERRING BANK)\nBY NEGOTIATION')],
+  doc:POS([['Second beneficiary','Sends its documents directly to the issuing bank'],['Issuing bank','Examines them and pays the second beneficiary']],'The issuing bank says the documents complied, so payment was correct.'),
+  pres:'The first beneficiary had not been able to substitute its invoice.',
+  ans:'D',g:'g-38k',refs:['UCP Art. 38(k)','UCP Art. 38(h)'],
+  why:'Presentation of documents by or on behalf of a second beneficiary must be made to the transferring bank. Paying the second beneficiary directly bypasses the first beneficiary\'s right to substitute.',
+  tip:'All second-beneficiary roads lead through the transferring bank.'},
+ {id:'u4',title:'Assigning the proceeds',brief:'A non-transferable credit.',
+  lc:[C20,C40E,F(':40A:','Form of credit','IRREVOCABLE')],
+  doc:POS([['Beneficiary','Asks the nominated bank to pay USD 50,000 of any proceeds to its supplier'],['Applicable law','Permits assignment']],'The bank refused, saying a credit that is not transferable cannot be assigned in any way.'),
+  pres:'The beneficiary will present the documents itself.',
+  ans:'D',g:'g-39',refs:['UCP Art. 39'],
+  why:'The fact that a credit is not stated to be transferable does not affect the beneficiary\'s right to assign any proceeds to which it may become entitled, under applicable law.',
+  tip:'Transfer moves the right to perform; assignment moves only money.'},
+ {id:'u5',title:'The assignee wants to present',brief:'A credit whose proceeds were assigned to a bank financing the exporter.',
+  lc:[C20,C40E,F(':40A:','Form of credit','IRREVOCABLE')],
+  doc:POS([['Assignee','Asks to present documents in its own name as if it were the beneficiary'],['Credit','Not transferable']],'The nominated bank declined: only the beneficiary may present; the assignee will receive the assigned proceeds.'),
+  pres:'The assignment of proceeds was acknowledged by the bank.',
+  ans:'C',g:null,refs:['UCP Art. 39'],
+  why:'Article 39 relates only to the assignment of proceeds, not to the assignment of the right to perform under the credit.',
+  tip:'Performance stays with the beneficiary.'}
+]}
+];
+const CASES=SETS.flatMap(s=>s.cases.map(c=>Object.assign(c,{set:s.id})));
+
+/* ---------------- DATA: flashcards ---------------- */
+const CARDS=[
+ {id:'f1',p:'Art. 31(a)–(b)',t:'Not a partial shipment',q:'Several transport documents',a:['Same means of conveyance, same journey, same destination.','Different dates or ports of loading do not matter.','Latest shipment date on any set = date of shipment.']},
+ {id:'f2',p:'Art. 31(b)',t:'Partial shipment',q:'When is it partial?',a:['More than one means of conveyance in the same mode.','Even if they leave on the same day for the same destination.','Partial drawings or shipments allowed unless prohibited (31(a)).']},
+ {id:'f3',p:'Art. 31(c)',t:'Courier and post',q:'Several receipts',a:['Not partial if same courier or postal service.','Same place and date.','Same destination.']},
+ {id:'f4',p:'Art. 32',t:'Instalments',q:'One period missed',a:['Credit ceases for that instalment.','And for every subsequent instalment.','Unless the credit says otherwise.']},
+ {id:'f5',p:'Art. 33',t:'Banking hours',q:'Late arrival',a:['No obligation to accept a presentation outside banking hours.']},
+ {id:'f6',p:'Art. 34',t:'Effectiveness of documents',q:'No liability for…',a:['Form, sufficiency, accuracy, genuineness, falsification, legal effect.','Goods described, their quantity, value, condition.','Good faith or acts of consignor, carrier, insurer, etc.']},
+ {id:'f7',p:'Art. 35',t:'Transmission and translation',q:'Key points',a:['No liability for delay, loss, mutilation in transit (if sent as required).','Complying presentation forwarded and lost: issuing / confirming bank still pays.','No liability for translation errors; may transmit untranslated.']},
+ {id:'f8',p:'Art. 36',t:'Force majeure',q:'Credit expires during the closure',a:['Acts of God, riots, wars, terrorism, strikes, lockouts, etc.','Bank will not honour or negotiate on reopening.','No Art. 29 extension.']},
+ {id:'f9',p:'Art. 37',t:'Acts of an instructed party',q:'Risk and charges',a:['Other banks used for applicant\'s account and risk.','No liability if instructions not carried out.','Instructing bank liable for charges it cannot collect.','Applicant indemnifies against foreign laws and usages.']},
+ {id:'f10',p:'Art. 38(a)–(f)',t:'Transfer basics',q:'Core rules',a:['Must state "transferable". Bank need not transfer beyond its consent.','Charges: first beneficiary unless agreed.','Several second beneficiaries only if partials allowed.','No onward transfer by second beneficiary.']},
+ {id:'f11',p:'Art. 38(g)',t:'Transferred credit terms',q:'What may change?',a:['Reduce / curtail: amount, unit price, expiry, presentation period, latest shipment date.','Increase: insurance % only.','Substitute first beneficiary\'s name for applicant\'s.']},
+ {id:'f12',p:'Arts. 38(h)–(k), 39',t:'Substitution and assignment',q:'Key points',a:['First beneficiary may substitute invoice and draft, draw difference.','Fails on first demand: bank may use second beneficiary\'s documents.','Second beneficiary presents to transferring bank.','Proceeds assignable even if not transferable.']}
+];
+
+/* ---------------- DATA: true / false ---------------- */
+const TF=[
+ {id:'t1',s:'Two B/Ls for the same vessel and voyage, same destination, but different ports of loading are a partial shipment.',a:false,r:'UCP Art. 31(b)',x:'Not a partial shipment.'},
+ {id:'t2',s:'With several transport documents, the earliest shipment date is the date of shipment.',a:false,r:'UCP Art. 31(b)',x:'The latest date.'},
+ {id:'t3',s:'Two trucks leaving together for the same destination are one shipment.',a:false,r:'UCP Art. 31(b)',x:'More than one means of conveyance: partial.'},
+ {id:'t4',s:'If one instalment is missed, the credit ceases for it and all later instalments.',a:true,r:'UCP Art. 32',x:'And any subsequent instalment.'},
+ {id:'t5',s:'A bank must accept a presentation made after its banking hours on the expiry date.',a:false,r:'UCP Art. 33',x:'No obligation.'},
+ {id:'t6',s:'A bank is liable if a document that appeared to comply turns out to be forged.',a:false,r:'UCP Art. 34',x:'No liability for genuineness.'},
+ {id:'t7',s:'If a complying presentation is lost between the nominated and issuing bank, the issuing bank must still pay.',a:true,r:'UCP Art. 35',x:'Honour, negotiate or reimburse.'},
+ {id:'t8',s:'A bank may transmit credit terms without translating them.',a:true,r:'UCP Art. 35',x:'Expressly permitted.'},
+ {id:'t9',s:'On reopening after a strike, a bank must honour a credit that expired during the strike.',a:false,r:'UCP Art. 36',x:'It will not.'},
+ {id:'t10',s:'If advising charges cannot be collected from the beneficiary, the issuing bank remains liable for them.',a:true,r:'UCP Art. 37(c)',x:'Issuing bank remains liable.'},
+ {id:'t11',s:'A credit stating "assignable" can be transferred.',a:false,r:'UCP Art. 38(b)',x:'Must state "transferable".'},
+ {id:'t12',s:'Unless agreed otherwise, transfer charges are paid by the second beneficiary.',a:false,r:'UCP Art. 38(c)',x:'By the first beneficiary.'},
+ {id:'t13',s:'In the transferred credit, the percentage of insurance cover may be increased.',a:true,r:'UCP Art. 38(g)',x:'To provide the cover required.'},
+ {id:'t14',s:'A second beneficiary may present documents directly to the issuing bank.',a:false,r:'UCP Art. 38(k)',x:'To the transferring bank.'},
+ {id:'t15',s:'Article 39 allows assignment of the right to perform under the credit.',a:false,r:'UCP Art. 39',x:'Proceeds only.'}
+];
+
+/* ---------------- STATE ---------------- */
+const KEY='ucp600_g06_transfer_v1';
+const GOAL=10;
+const blank=()=>({v:1,xp:0,cases:{},draft:{},cards:{},tf:{},tfStreak:0,tfBest:0,days:{},bonus:{},view:'sim',set:'s1',idx:0,flipped:{},cf:'all'});
+let S=blank();
+try{const raw=localStorage.getItem(KEY);if(raw){const p=JSON.parse(raw);if(p&&p.v===1)S=Object.assign(blank(),p);}}catch(e){}
+if(window.claude?.hot?.data?.v===1)S=Object.assign(blank(),window.claude.hot.data);
+window.claude?.hot?.snapshot?.(()=>S);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const dkey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>dkey(new Date());
+function streak(){let d=new Date();if(!S.days[dkey(d)])d.setDate(d.getDate()-1);let n=0;while(S.days[dkey(d)]){n++;d.setDate(d.getDate()-1)}return n}
+function activity(){const t=today();const before=S.days[t]||0;S.days[t]=before+1;if(before+1===GOAL)toast('Daily goal reached. Streak: '+streak()+' day'+(streak()===1?'':'s'))}
+const RANKS=[[0,'Trainee'],[150,'Junior checker'],[400,'Document checker'],[700,'Senior checker'],[1000,'CDCS ready']];
+const rank=x=>RANKS.filter(r=>x>=r[0]).pop()[1];
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2400)}
+
+/* ---------------- HEADER ---------------- */
+function header(){
+ $('sXp').textContent=S.xp+' XP';$('sRank').textContent=rank(S.xp);
+ const st=streak();$('sStreak').textContent=st+(st===1?' day':' days');
+ let w='';for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=dkey(d);w+=`<i class="${S.days[k]?'on':''} ${i===0?'today':''}" title="${k}"></i>`}
+ $('sWeek').innerHTML=w;
+ const g=Math.min(S.days[today()]||0,GOAL);$('sGoal').textContent=g+' / '+GOAL;$('sGoalBar').style.width=(g/GOAL*100)+'%';
+ const done=Object.keys(S.cases).length,cards=Object.values(S.cards).filter(Boolean).length,tf=Object.keys(S.tf).length;
+ const right=CASES.filter(c=>S.cases[c.id]?.correct).length+cards+TF.filter(q=>S.tf[q.id]===q.a).length;
+ $('sMastery').textContent=Math.round(right/(CASES.length+CARDS.length+TF.length)*100)+'%';
+ $('nSim').textContent=done+'/'+CASES.length;$('nCards').textContent=cards+'/'+CARDS.length;$('nTf').textContent=tf+'/'+TF.length;
+}
+
+/* ---------------- VIEWS ---------------- */
+function show(v){S.view=v;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));
+ ['sim','cards','tf','rep'].forEach(k=>$('v-'+k).hidden=k!==v);
+ if(v==='cards')renderCards();if(v==='tf')renderTF();if(v==='rep')renderRep();save()}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.v)));
+
+/* ---------------- SIMULATOR ---------------- */
+const curSet=()=>SETS.find(s=>s.id===S.set)||SETS[0];
+const curCase=()=>curSet().cases[S.idx]||curSet().cases[0];
+function renderSets(){$('sets').innerHTML=SETS.map(s=>{const d=s.cases.filter(c=>S.cases[c.id]).length,r=s.cases.filter(c=>S.cases[c.id]?.correct).length;
+ return `<button class="setb" data-s="${s.id}" aria-pressed="${s.id===S.set}"><b>${s.name}: ${s.topic}</b><span>${s.paras} · ${r}/${s.cases.length} correct${S.bonus[s.id]?' · clean set':''}</span><div class="bar"><i style="width:${d/s.cases.length*100}%"></i></div></button>`}).join('');
+ document.querySelectorAll('.setb').forEach(b=>b.addEventListener('click',()=>{S.set=b.dataset.s;S.idx=0;renderSim();save()}))}
+function renderSim(){
+ renderSets();const s=curSet(),c=curCase();
+ $('cTitle').textContent=`Case ${S.idx+1} of ${s.cases.length}: ${c.title}`;
+ $('dots').innerHTML=s.cases.map((x,i)=>{const r=S.cases[x.id];return `<button class="${i===S.idx?'cur':''} ${r?(r.correct?'ok':'no'):''}" data-i="${i}" aria-label="Case ${i+1}${r?(r.correct?', correct':', missed'):''}">${i+1}</button>`}).join('');
+ document.querySelectorAll('#dots button').forEach(b=>b.addEventListener('click',()=>{S.idx=+b.dataset.i;renderSim();save()}));
+ $('cBrief').textContent=c.brief;
+ const lb=s.labels||['Compliant: honour','Discrepant: refuse'];$('bC').textContent=lb[0];$('bD').textContent=lb[1];
+ $('gLab').textContent=s.glabel||'Ground for refusal (UCP 600 Article 16 notice)';
+ $('gSel').innerHTML='<option value="">Select from '+s.grounds.length+' options…</option>'+s.grounds.map(id=>`<option value="${id}">${GLABEL[id]}</option>`).join('');
+ $('cLc').innerHTML=c.lc.map(f=>`<div class="fld"><span class="t">${f.t}</span><span><span class="n">${f.n}</span><span class="v">${f.v}</span></span></div>`).join('');
+ $('cDoc').innerHTML=c.doc;$('cPres').textContent=c.pres;
+ const dr=S.draft[c.id]||{};
+ $('bC').setAttribute('aria-pressed',dr.choice==='C');$('bD').setAttribute('aria-pressed',dr.choice==='D');
+ $('gWrap').hidden=dr.choice!=='D';$('gSel').value=dr.g||'';
+ updSubmit();
+ const r=S.cases[c.id];$('hint').textContent=r?'Already scored. You can try again for practice; XP is not added twice.':'First attempt earns XP: 20 for the right decision, 10 more for the right ground.';
+ $('fb').innerHTML=dr.shown?feedback(c,dr):'';
+ bindNext();
+}
+function updSubmit(){const c=curCase(),dr=S.draft[c.id]||{};$('bSubmit').disabled=!(dr.choice==='C'||(dr.choice==='D'&&dr.g))}
+function setChoice(v){const c=curCase();S.draft[c.id]=Object.assign({},S.draft[c.id],{choice:v,shown:false});if(v==='C')S.draft[c.id].g='';renderSim();save()}
+$('bC').addEventListener('click',()=>setChoice('C'));$('bD').addEventListener('click',()=>setChoice('D'));
+$('gSel').addEventListener('change',e=>{const c=curCase();S.draft[c.id]=Object.assign({},S.draft[c.id],{g:e.target.value,shown:false});$('fb').innerHTML='';updSubmit();save()});
+$('bSubmit').addEventListener('click',()=>{
+ const c=curCase(),dr=S.draft[c.id];if(!dr)return;
+ const decOk=dr.choice===c.ans,gOk=c.ans==='D'?dr.g===c.g:true,correct=decOk&&gOk;
+ dr.shown=true;
+ if(!S.cases[c.id]){
+  const pts=(decOk?20:0)+(decOk&&c.ans==='D'&&gOk?10:0);
+  S.cases[c.id]={choice:dr.choice,g:dr.g||null,decOk,correct,pts,at:Date.now()};S.xp+=pts;activity();
+  const s=curSet();if(!S.bonus[s.id]&&s.cases.every(x=>S.cases[x.id]?.correct)){S.bonus[s.id]=true;S.xp+=50;toast(s.name+' cleared without a miss: +50 XP bonus')}
+  else toast(pts?'+'+pts+' XP':'No XP this time. Read the explanation below.');
+ }
+ header();renderSim();save();$('fb').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
+});
+function feedback(c,dr){
+ const decOk=dr.choice===c.ans,gOk=c.ans==='D'?dr.g===c.g:true,ok=decOk&&gOk;
+ let head,line='';const hd=curSet().handling;
+ if(hd){
+  if(ok)head=c.ans==='C'?'Correct: the bank handled it properly':'Correct: you spotted what is wrong';
+  else if(!decOk&&c.ans==='C'){head='Not quite: this treatment is correct';line=`<p>You challenged it on: <i>${GLABEL[dr.g]||'—'}</i>.</p>`}
+  else if(!decOk){head='Missed error';line=`<p>What is wrong: <b>${GLABEL[c.g]}</b></p>`}
+  else{head='Right call, wrong reason';line=`<p>You chose: <i>${GLABEL[dr.g]}</i>. What is actually wrong: <b>${GLABEL[c.g]}</b>.</p>`}
+ } else {
+ if(ok)head=c.ans==='C'?'Correct: the presentation complies':'Correct: discrepant, and the right ground';
+ else if(!decOk&&c.ans==='C'){head='False refusal: this presentation complies';line=`<p>You refused on: <i>${GLABEL[dr.g]||'—'}</i>. Refusing a compliant presentation exposes the bank to a wrongful dishonour.</p>`}
+ else if(!decOk){head='Missed discrepancy';line=`<p>The ground you should have raised: <b>${GLABEL[c.g]}</b></p>`}
+ else{head='Right decision, wrong ground';line=`<p>You chose: <i>${GLABEL[dr.g]}</i>. The ground that applies: <b>${GLABEL[c.g]}</b>. An Article 16 notice must state each discrepancy correctly.</p>`}
+ }
+ const last=S.idx===curSet().cases.length-1,si=SETS.indexOf(curSet());
+ const nextLbl=last?(si<SETS.length-1?'Go to '+SETS[si+1].name+' →':'See my progress →'):'Next case →';
+ return `<div class="fb ${ok?'ok':'no'}"><h3>${head}</h3>${line}<p>${c.why}</p><div>${c.refs.map(r=>`<span class="ref">${r}</span>`).join('')}</div><div class="tip"><b>Exam tip.</b> ${c.tip}</div><div class="go"><button class="btn" id="bNext">${nextLbl}</button><button class="btn ghost" id="bRetry">Try again</button></div></div>`;
+}
+function bindNext(){const n=$('bNext');if(!n)return;
+ n.addEventListener('click',()=>{const s=curSet(),si=SETS.indexOf(s);if(S.idx<s.cases.length-1)S.idx++;else if(si<SETS.length-1){S.set=SETS[si+1].id;S.idx=0}else{show('rep');return}renderSim();save();scrollTo({top:0,behavior:'smooth'})});
+ $('bRetry').addEventListener('click',()=>{const c=curCase();S.draft[c.id]={};renderSim();save()})}
+
+/* ---------------- FLASHCARDS ---------------- */
+function renderCards(){
+ document.querySelectorAll('#cf button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===S.cf));
+ const list=CARDS.filter(c=>S.cf==='all'||(S.cf==='done')===!!S.cards[c.id]);
+ $('cards').innerHTML=list.length?list.map(c=>{const back=S.flipped[c.id],l=!!S.cards[c.id];
+  return `<div class="card ${l?'learned':''}"><button class="face ${back?'back':'front'}" data-c="${c.id}" aria-label="${back?'Show question':'Show answer'} for ${c.t}">${back?`<small>${c.p} · key points</small><ul>${c.a.map(x=>`<li>${x}</li>`).join('')}</ul>`:`<small>${c.p}</small><h3>${c.t}</h3><p>${c.q}</p>`}</button>
+  <div class="foot"><label class="chk"><input type="checkbox" data-l="${c.id}" ${l?'checked':''}> I learned this</label><span class="hint">${back?'Tap card to turn back':'Tap card for answer'}</span></div></div>`}).join(''):`<p class="hint">${S.cf==='done'?'No cards marked as learned yet.':'Every card is learned. Well done.'}</p>`;
+ document.querySelectorAll('.face').forEach(b=>b.addEventListener('click',()=>{S.flipped[b.dataset.c]=!S.flipped[b.dataset.c];renderCards();save()}));
+ document.querySelectorAll('[data-l]').forEach(i=>i.addEventListener('change',()=>{const id=i.dataset.l;
+  if(i.checked){S.cards[id]=true;S.cardXp=S.cardXp||{};if(!S.cardXp[id]){S.cardXp[id]=1;S.xp+=10;activity();toast('+10 XP · card learned')}}else delete S.cards[id];
+  header();renderCards();save()}));
+}
+document.querySelectorAll('#cf button').forEach(b=>b.addEventListener('click',()=>{S.cf=b.dataset.f;renderCards();save()}));
+
+/* ---------------- TRUE / FALSE ---------------- */
+function renderTF(){
+ $('tfStreak').textContent=S.tfStreak;$('tfBest').textContent=S.tfBest;
+ $('tfList').innerHTML=TF.map((q,i)=>{const u=S.tf[q.id],done=u!==undefined,ok=u===q.a;
+  const cls=v=>!done?'':(v===q.a?'right':(v===u?'wrong':''));
+  return `<div class="tfq ${done?(ok?'ok':'no'):''}"><span class="num">${i+1}</span><div class="st">${q.s}</div>
+  <div class="tfb"><button data-q="${q.id}" data-a="1" class="${cls(true)}" ${done?'disabled':''}>True</button><button data-q="${q.id}" data-a="0" class="${cls(false)}" ${done?'disabled':''}>False</button></div>
+  ${done?`<div class="tfx"><b>${ok?'Correct.':'Not quite.'}</b> The statement is ${q.a?'TRUE':'FALSE'}. ${q.x} <span class="ref">${q.r}</span></div>`:''}</div>`}).join('')+
+  `<div class="go"><button class="btn ghost" id="bTfReset">Clear my answers and drill again</button><span class="hint">XP is only given the first time each statement is answered correctly.</span></div>`;
+ document.querySelectorAll('.tfb button').forEach(b=>b.addEventListener('click',()=>{
+  const q=TF.find(x=>x.id===b.dataset.q),v=b.dataset.a==='1';if(S.tf[q.id]!==undefined)return;
+  S.tf[q.id]=v;S.tfXp=S.tfXp||{};activity();
+  if(v===q.a){S.tfStreak++;S.tfBest=Math.max(S.tfBest,S.tfStreak);if(!S.tfXp[q.id]){S.tfXp[q.id]=1;S.xp+=15;toast('Correct · +15 XP · streak '+S.tfStreak)}else toast('Correct · streak '+S.tfStreak)}
+  else{S.tfStreak=0;toast('Not quite: read the explanation')}
+  header();renderTF();save()}));
+ $('bTfReset').addEventListener('click',()=>{S.tf={};S.tfStreak=0;header();renderTF();save()});
+}
+
+/* ---------------- REPORT ---------------- */
+function renderRep(){
+ const scored=CASES.filter(c=>S.cases[c.id]),right=scored.filter(c=>S.cases[c.id].correct).length;
+ const falseRef=scored.filter(c=>c.ans==='C'&&S.cases[c.id].choice==='D'&&!SETS.find(x=>x.id===c.set).handling).length;
+ const tfA=TF.filter(q=>S.tf[q.id]!==undefined),tfR=tfA.filter(q=>S.tf[q.id]===q.a).length;
+ const cards=Object.values(S.cards).filter(Boolean).length;
+ $('repTiles').innerHTML=`<div class="tile"><b>${scored.length?Math.round(right/scored.length*100):0}%</b><span>Case accuracy (first attempts, ${scored.length} of ${CASES.length} done)</span></div><div class="tile"><b>${falseRef}</b><span>False refusals of compliant presentations</span></div><div class="tile"><b>${streak()}</b><span>Day learning streak · ${S.xp} XP · ${rank(S.xp)}</span></div>`;
+ const rows=SETS.map(s=>{const n=s.cases.filter(c=>S.cases[c.id]?.correct).length;return [s.name+': '+s.topic,n,s.cases.length]});
+ rows.push(['Flashcards learned',cards,CARDS.length],['True or false correct',tfR,TF.length]);
+ $('repRows').innerHTML=rows.map(r=>`<div class="prow"><span>${r[0]}</span><div class="bar"><i style="width:${r[1]/r[2]*100}%"></i></div><em>${r[1]} / ${r[2]}</em></div>`).join('');
+ const miss=CASES.filter(c=>S.cases[c.id]&&!S.cases[c.id].correct).map(c=>{const s=SETS.find(x=>x.id===c.set);return `<div class="miss"><span><b>${s.name}, ${c.title}</b><br><span class="hint">${c.refs.join(' · ')}</span></span><button class="btn ghost" data-go="${c.id}">Review case</button></div>`});
+ const tfm=TF.filter(q=>S.tf[q.id]!==undefined&&S.tf[q.id]!==q.a).map(q=>`<div class="miss"><span>${q.s}<br><span class="hint">Answer: ${q.a?'True':'False'} · ${q.r}</span></span></div>`);
+ $('repMiss').innerHTML=(miss.concat(tfm).join(''))||'<p class="hint">No misses recorded yet. Cases and statements you get wrong will appear here for revision.</p>';
+ document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{const c=CASES.find(x=>x.id===b.dataset.go);S.set=c.set;S.idx=curSet().cases.indexOf(c);S.draft[c.id]={};show('sim');renderSim();scrollTo({top:0})}));
+}
+$('bCopy').addEventListener('click',async()=>{
+ const scored=CASES.filter(c=>S.cases[c.id]),right=scored.filter(c=>S.cases[c.id].correct).length;
+ const txt=`UCP 600 Mini Guide 6 – Articles 31–39\nXP: ${S.xp} (${rank(S.xp)}) · Streak: ${streak()} days\nCases: ${right}/${CASES.length} correct (${scored.length} attempted)\nFlashcards learned: ${Object.values(S.cards).filter(Boolean).length}/${CARDS.length}\nTrue/false correct: ${TF.filter(q=>S.tf[q.id]===q.a).length}/${TF.length}`;
+ try{await navigator.clipboard.writeText(txt);toast('Summary copied')}catch(e){toast('Copy was blocked by the browser')}
+});
+$('bReset').addEventListener('click',()=>{$('resetAsk').hidden=false});
+$('bResetNo').addEventListener('click',()=>{$('resetAsk').hidden=true});
+$('bResetYes').addEventListener('click',()=>{S=blank();save();$('resetAsk').hidden=true;header();renderSim();show('rep');toast('Progress cleared')});
+
+/* ---------------- BOOT ---------------- */
+header();renderSim();show(S.view||'sim');
+}
+</script>
+</body>
+</html>
