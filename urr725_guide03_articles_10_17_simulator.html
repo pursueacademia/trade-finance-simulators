@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>URR 725 Articles 10–17 Simulator | Claims, Processing, Charges and Interest</title>
+<meta name="seo:pa" content="1">
+<meta name="description" content="Practise URR 725 Articles 10–17 on realistic cases: standards for a reimbursement claim, three-banking-day processing, notice of non-reimbursement, future-dated claims, duplication, charges and interest. Free CDCS practice.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pursueacademia.github.io/trade-finance-simulators/urr725_guide03_articles_10_17_simulator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pursue Academia">
+<meta property="og:title" content="URR 725 Articles 10–17 Simulator | Claims, Processing, Charges and Interest">
+<meta property="og:description" content="Practise URR 725 Articles 10–17 on realistic cases: standards for a reimbursement claim, three-banking-day processing, notice of non-reimbursement, future-dated claims, duplication, charges and interest. Free CDCS practice.">
+<meta property="og:url" content="https://pursueacademia.github.io/trade-finance-simulators/urr725_guide03_articles_10_17_simulator.html">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "URR 725 Articles 10–17 Simulator | Claims, Processing, Charges and Interest", "description": "Practise URR 725 Articles 10–17 on realistic cases: standards for a reimbursement claim, three-banking-day processing, notice of non-reimbursement, future-dated claims, duplication, charges and interest. Free CDCS practice.", "url": "https://pursueacademia.github.io/trade-finance-simulators/urr725_guide03_articles_10_17_simulator.html", "learningResourceType": "Interactive simulation", "educationalLevel": "Professional", "inLanguage": "en", "isAccessibleForFree": true, "about": "URR 725 Articles 10–17", "teaches": "URR 725 Articles 10–17 (reimbursement claims, processing time, notice of non-reimbursement, duplication, disclaimers, charges and interest) for the CDCS (Certified Documentary Credit Specialist) exam", "provider": {"@type": "Organization", "name": "Pursue Academia", "url": "https://nas.com/pursue/community"}}</script>
+<meta name="claude:search" content="A gamified practice page for URR 725 Articles 10–17 (URR 725 Mini Study Guide 3). Learners review fictional reimbursement authorizations, undertakings, claims and bank messages, decide whether the position is right and pick the reason from a short list, flip flashcards, and answer a true/false drill. It tracks XP, a daily learning streak and progress, in navy and gold.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Lato:wght@400;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* URR 725 Mini Guide 3 simulator, built on the Pursue Academia UCP 600 Guide 1 simulator
+   VOICE everyday learning: a calm, exam-serious practice desk
+   IDEA a bank's reimbursement desk: the facts on file on the left, the message or claim on the right, a decision slip below
+   PICTURE the live case itself (file terminal + paper message), large at the top of each view
+   COLOUR Pursue Academia guide covers: navy #1c3157 dominant, gold #c9962f accent, white paper; green/red only for verdicts
+   TYPE Lora (guide titles) + Lato (guide body) + JetBrains Mono for SWIFT fields
+   LAYOUT laptop: header band, tabs, two-column desk with decision slip under it; phone: stacked credit, document, decision */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1626);--ink:light-dark(#16233d,#e6ebf3);--soft:light-dark(#55627a,#a8b3c6);
+--navy:#1c3157;--navy2:light-dark(#243c69,#1a2a48);--gold:#c9962f;--goldInk:light-dark(#8a6418,#e0b45a);
+--line:light-dark(#d9dee7,#2a3854);--tint:light-dark(#f2f4f8,#152038);--paper:light-dark(#ffffff,#f4f1e8);--paperInk:#1b2436;
+--ok:light-dark(#1f7a4d,#4fc08a);--okBg:light-dark(#e7f5ee,#0f2e22);--bad:light-dark(#b3261e,#ff7b72);--badBg:light-dark(#fbeceb,#3a1513)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Lato,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lora,Georgia,serif;line-height:1.1;letter-spacing:-.01em;margin:0}
+button,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+header{background:var(--navy);color:#fff}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;padding-block:22px 18px}
+.kick{color:var(--gold);font-weight:700;font-size:14px}
+header h1{font-size:clamp(26px,3.4vw,38px);margin-top:4px}
+.sub{color:#c8d1e2;font-size:15px;margin-top:6px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:8px 12px;min-width:118px}
+.stat b{display:block;font-size:22px;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:#c8d1e2}
+.week{display:flex;gap:4px;margin-top:6px}
+.week i{width:14px;height:14px;border-radius:4px;background:rgba(255,255,255,.15);display:block}
+.week i.on{background:var(--gold)}
+.week i.today{outline:2px solid #fff;outline-offset:1px}
+.goal{height:6px;border-radius:3px;background:rgba(255,255,255,.15);margin-top:8px;overflow:hidden}
+.goal i{display:block;height:100%;background:var(--gold);width:0;transition:width .4s}
+a.promo{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;background:rgba(201,150,47,.14);border:1px solid rgba(201,150,47,.55);border-radius:12px;padding:10px 14px;margin-bottom:14px;color:#fff;text-decoration:none;font-size:15px}
+a.promo b{color:var(--gold)}
+a.promo span.cta{background:var(--gold);color:#16233d;font-weight:900;border-radius:999px;padding:6px 14px;white-space:nowrap}
+a.promo:hover span.cta{background:#e0b45a}
+.promo2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.promo2 a.promo{margin-bottom:0;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:10px}
+.promo2 a.promo small{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:900;color:rgba(255,255,255,.7);margin-bottom:3px}
+.promo2 a.free{background:rgba(70,170,120,.16);border-color:rgba(90,190,140,.6)}
+.promo2 a.free b{color:#8fe0b5}
+.promo2 a.free span.cta{background:#3fae7a;color:#fff}
+.promo2 a.free:hover span.cta{background:#52c08c}
+.promo2 a.free small.badge{display:table;background:#3fae7a;color:#fff;padding:3px 9px;border-radius:999px;letter-spacing:.14em;margin-bottom:6px;box-shadow:0 0 0 3px rgba(63,174,122,.25)}
+.promo2 em.pills{display:block;font-style:normal;font-weight:800;font-size:12.5px;letter-spacing:.04em;color:#e8c27a;margin-top:6px}
+@media (max-width:640px){.promo2{grid-template-columns:1fr}}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:14px}
+nav button{background:transparent;color:#dfe5f0;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:9px 16px;min-height:44px;font-weight:700;font-size:15px}
+nav button[aria-selected=true]{background:#fff;color:var(--navy);border-color:#fff}
+nav small{font-weight:400;opacity:.8;margin-left:6px}
+main{padding-block:24px 48px}
+.view[hidden]{display:none}
+.sets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.setb{text-align:left;background:var(--tint);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--ink);min-height:44px}
+.setb[aria-pressed=true]{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy);background:light-dark(#fff,#1c2a48)}
+.setb b{display:block;font-size:15px}
+.setb span{font-size:13px;color:var(--soft)}
+.bar{height:5px;border-radius:3px;background:var(--line);margin-top:7px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold)}
+.casehead{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+.casehead h2{font-size:clamp(22px,2.4vw,28px)}
+.dots{display:flex;gap:6px}
+.dots button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;font-size:14px}
+.dots button.cur{border:2px solid var(--navy);color:var(--navy)}
+:root[data-theme=dark] .dots button.cur{border-color:var(--gold);color:var(--gold)}
+.dots button.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.dots button.no{background:var(--bad);color:#fff;border-color:var(--bad)}
+.brief{color:var(--soft);margin:0 0 14px;max-width:75ch}
+.desk{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;align-items:stretch}
+.swift{background:#0f1b33;color:#dfe6f2;border-radius:14px;padding:16px;font:14px/1.5 'JetBrains Mono',monospace}
+.swift h3{font:700 13px Lato,sans-serif;color:var(--gold);margin-bottom:10px}
+.fld{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px solid rgba(255,255,255,.08)}
+.fld .t{color:var(--gold)}
+.fld .n{display:block;color:#93a3bf;font-size:12px;font-family:Lato,sans-serif}
+.fld .v{white-space:pre-wrap;overflow-wrap:anywhere}
+.paper{background:var(--paper);color:var(--paperInk);border:1px solid #cfd5df;border-radius:6px;padding:20px 22px;box-shadow:0 10px 24px -12px rgba(20,30,60,.35);position:relative}
+.paper .dt{font:700 13px Lato,sans-serif;color:#6b7487;margin-bottom:8px}
+.paper h4{font:700 18px Lora,serif;margin:0 0 4px;color:#1c3157}
+.paper .lh{font-weight:900;color:#1c3157;border-bottom:2px solid #1c3157;padding-bottom:6px;margin-bottom:10px}
+.paper p{margin:6px 0}
+.paper table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+.paper td,.paper th{border:1px solid #d5dae3;padding:5px 7px;text-align:left;vertical-align:top}
+.paper td.r{text-align:right;white-space:nowrap}
+.paper .mono{font-family:'JetBrains Mono',monospace;font-size:13px}
+.paper .sig{margin-top:12px;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between}
+.paper .scrawl{font:italic 600 20px Lora,serif;color:#24407a}
+.paper .stamp{display:inline-block;border:2px solid #9b2c2c;color:#9b2c2c;border-radius:8px;padding:3px 8px;font:700 12px Lato,sans-serif;transform:rotate(-4deg)}
+.paper .box{border:1px dashed #9aa4b5;border-radius:4px;padding:8px;min-height:44px;font-size:13px;color:#6b7487}
+.paper s{color:#9b2c2c}
+.paper .hand{font:italic 600 15px Lora,serif;color:#24407a}
+.pres{margin-top:10px;font-size:14px;background:var(--tint);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.slip{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--tint)}
+.slip h3{font-size:19px;margin-bottom:10px}
+.choice{display:flex;gap:10px;flex-wrap:wrap}
+.choice button{flex:1 1 200px;min-height:48px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:900;font-size:16px}
+.choice button[aria-pressed=true].c{border-color:var(--ok);background:var(--okBg);color:var(--ok)}
+.choice button[aria-pressed=true].d{border-color:var(--bad);background:var(--badBg);color:var(--bad)}
+label.lab{display:block;font-weight:700;margin:14px 0 6px}
+select{width:100%;font-size:16px;min-height:46px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.go{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{min-height:46px;padding:10px 20px;border-radius:10px;border:0;background:var(--navy);color:#fff;font-weight:900}
+:root[data-theme=dark] .btn{background:var(--gold);color:#16233d}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.hint{font-size:14px;color:var(--soft)}
+.fb{margin-top:16px;border-radius:14px;padding:16px 18px;border:1px solid}
+.fb.ok{background:var(--okBg);border-color:var(--ok)}
+.fb.no{background:var(--badBg);border-color:var(--bad)}
+.fb h3{font-size:20px;margin-bottom:6px}
+.fb.ok h3{color:var(--ok)}.fb.no h3{color:var(--bad)}
+.fb p{margin:6px 0}
+.ref{display:inline-block;font-size:13px;font-weight:700;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:2px 10px;margin:4px 6px 0 0}
+.tip{margin-top:8px;padding:8px 12px;border-left:3px solid var(--gold);background:var(--bg);border-radius:0 8px 8px 0;font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+.card .face{padding:16px;flex:1;min-height:190px;cursor:pointer;border:0;background:transparent;text-align:left;color:var(--ink);display:block;width:100%}
+.card .front{background:var(--navy);color:#fff}
+.card .face small{display:block;font-weight:700;font-size:13px;color:var(--gold)}
+.card .front h3{font-size:21px;margin:6px 0 8px;color:#fff}
+.card .front p{margin:0;color:#d4dbe8;font-size:15px}
+.card .back ul{margin:6px 0 0;padding-left:18px;font-size:15px}
+.card .back li{margin:3px 0}
+.card .foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;border-top:1px solid var(--line);font-size:14px}
+.card.learned{border-color:var(--ok)}
+.chk{display:flex;align-items:center;gap:8px;font-weight:700;min-height:44px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--ok)}
+.flip{background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;color:var(--ink);min-height:36px}
+.cfilter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.cfilter button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 14px;min-height:40px;font-weight:700}
+.cfilter button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tfhead{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:14px}
+.tfq{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px}
+.tfq .num{font:700 20px Lora,serif;color:var(--goldInk);grid-row:span 3}
+.tfq .st{font-size:17px;font-weight:700}
+.tfb{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.tfb button{min-width:110px;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:900}
+.tfb button.right{border-color:var(--ok);background:var(--okBg);color:var(--ok)}
+.tfb button.wrong{border-color:var(--bad);background:var(--badBg);color:var(--bad)}
+.tfx{font-size:15px;margin-top:8px}
+.tfq.ok{border-color:var(--ok)}.tfq.no{border-color:var(--bad)}
+.rep{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.tile{border:1px solid var(--line);border-radius:14px;padding:16px}
+.tile b{display:block;font:700 clamp(28px,3.4vw,40px) Lora,serif;color:var(--navy);font-variant-numeric:tabular-nums}
+:root[data-theme=dark] .tile b{color:var(--gold)}
+.tile span{color:var(--soft);font-size:15px}
+.rows{display:grid;gap:10px;margin-bottom:22px}
+.prow{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) auto;gap:12px;align-items:center}
+.prow .bar{height:10px;margin:0}
+.prow em{font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+.miss{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.reset{margin-top:26px;border-top:1px solid var(--line);padding-top:18px}
+.confirm[hidden]{display:none}
+.confirm{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;margin-left:8px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(calc(100% + 40px));visibility:hidden;background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;transition:transform .3s;z-index:9;box-shadow:0 8px 20px rgba(0,0,0,.25);max-width:92vw}
+.toast.show{transform:translateX(-50%) translateY(0);visibility:visible}
+footer{border-top:1px solid var(--line);padding-block:18px 28px;font-size:14px;color:var(--soft)}
+@media(max-width:900px){.sets{grid-template-columns:repeat(2,minmax(0,1fr))}.desk{grid-template-columns:minmax(0,1fr)}.top{grid-template-columns:minmax(0,1fr)}.stats{justify-content:flex-start}}
+@media(max-width:600px){.stat{min-width:0;flex:1 1 40%}.rep{grid-template-columns:minmax(0,1fr)}.prow{grid-template-columns:minmax(0,1fr) auto}.prow .bar{grid-column:1/-1;grid-row:2}.paper{padding:16px}.paper table{font-size:13px}.paper{overflow-x:auto}.paper td.r{white-space:normal}.paper td,.paper th{padding:4px 5px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="kick">URR 725 Mini Study Guide No. 3 · Pursue Academia</div>
+        <h1>URR 725 claims desk</h1>
+        <div class="sub">Articles 10–17 · claims, processing time, refusal, duplication, disclaimers, charges, interest · examine, decide, revise</div>
+      </div>
+      <div class="stats" aria-live="polite">
+        <div class="stat"><b id="sXp">0</b><span id="sRank">Trainee</span></div>
+        <div class="stat"><b id="sStreak">0 days</b><span>Learning streak</span><div class="week" id="sWeek"></div></div>
+        <div class="stat"><b id="sGoal">0 / 10</b><span>Today's goal</span><div class="goal"><i id="sGoalBar"></i></div></div>
+        <div class="stat"><b id="sMastery">0%</b><span>Guide mastery</span></div>
+      </div>
+    </div>
+    <div class="promo2">
+    <a class="promo free" href="https://nas.com/pursue/community" target="_blank" rel="noopener"><span><small class="badge">FREE ACCESS</small><b>Join the community</b> for trade finance job updates, sample simulators and guides.</span><span class="cta">Join the community free →</span></a>
+    <a class="promo" href="https://nas.com/pursue/challenges/get-ready-for-cdcs-in-100-days/home" target="_blank" rel="noopener"><span><small>Your CDCS plan</small><b>Get Ready for CDCS in 100 Days</b>: a focused 100-day plan to help you ace the CDCS certification.<em class="pills">Study Plan | Resources | Mentoring</em></span><span class="cta">Join the 100-day challenge →</span></a>
+    </div>
+    <nav role="tablist" aria-label="Sections">
+      <button role="tab" id="tab-sim" data-v="sim">Reimbursement simulator<small id="nSim">0/20</small></button>
+      <button role="tab" id="tab-cards" data-v="cards">Flashcards<small id="nCards">0/12</small></button>
+      <button role="tab" id="tab-tf" data-v="tf">True or false<small id="nTf">0/15</small></button>
+      <button role="tab" id="tab-rep" data-v="rep">My progress</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="view" id="v-sim" aria-labelledby="tab-sim">
+    <div class="sets" id="sets"></div>
+    <div class="casehead"><h2 id="cTitle"></h2><div class="dots" id="dots"></div></div>
+    <p class="brief" id="cBrief"></p>
+    <div class="desk">
+      <div class="swift"><h3>Facts on file · fictional</h3><div id="cLc"></div></div>
+      <div><div class="paper" id="cDoc"></div><div class="pres" id="cPres"></div></div>
+    </div>
+    <div class="slip" id="slip">
+      <h3>Your decision</h3>
+      <div class="choice">
+        <button class="c" id="bC" aria-pressed="false">Position is correct</button>
+        <button class="d" id="bD" aria-pressed="false">Position is wrong</button>
+      </div>
+      <div id="gWrap" hidden>
+        <label class="lab" for="gSel" id="gLab">What is wrong with the position taken?</label>
+        <select id="gSel"></select>
+      </div>
+      <div class="go">
+        <button class="btn" id="bSubmit" disabled>Submit decision</button>
+        <span class="hint" id="hint">First attempt earns XP: 20 for the right decision, 10 more for the right reason.</span>
+      </div>
+    </div>
+    <div id="fb"></div>
+  </section>
+
+  <section class="view" id="v-cards" aria-labelledby="tab-cards" hidden>
+    <div class="cfilter" id="cf">
+      <button data-f="all" aria-pressed="true">All cards</button>
+      <button data-f="todo" aria-pressed="false">Still to learn</button>
+      <button data-f="done" aria-pressed="false">Learned</button>
+      <span class="hint">Tap a card to turn it over. Tick "I learned this" once you can explain it without looking. +10 XP each.</span>
+    </div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section class="view" id="v-tf" aria-labelledby="tab-tf" hidden>
+    <div class="tfhead">
+      <h2>Lightning true or false</h2>
+      <div class="hint">Answer streak <b id="tfStreak">0</b> · best <b id="tfBest">0</b> · +15 XP per correct first answer</div>
+    </div>
+    <div id="tfList"></div>
+  </section>
+
+  <section class="view" id="v-rep" aria-labelledby="tab-rep" hidden>
+    <h2 style="margin-bottom:14px">My progress on Guide 3</h2>
+    <div class="rep" id="repTiles"></div>
+    <div class="rows" id="repRows"></div>
+    <h3 style="margin-bottom:10px">Review your misses</h3>
+    <div id="repMiss"></div>
+    <div class="go"><button class="btn ghost" id="bCopy">Copy progress summary</button></div>
+    <div class="reset">
+      <button class="btn ghost" id="bReset">Reset all progress</button>
+      <span class="confirm" id="resetAsk" hidden>Clear XP, answers, cards and streak on this device? <button class="btn" id="bResetYes">Yes, reset</button><button class="btn ghost" id="bResetNo">Cancel</button></span>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">All credits, banks, parties and messages are fictional. The rules are summarised in plain English from URR 725 Articles 10–17 (with related Articles 4, 6 and 9) as explained in URR 725 Mini Study Guide 3; check exact wording in your copy of ICC Publication No. 725. Prepared for Pursue Academia trainees; not an ICC publication. Progress is saved in this browser only. More guides and simulations: <a href="https://nas.com/pursue/challenges/get-ready-for-cdcs-in-100-days/home" target="_blank" rel="noopener">Get Ready for CDCS in 100 Days</a>.</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const F=(t,n,v)=>({t,n,v});
+/* Generic paper renderer: message, letter, note or claim */
+const PAPER=o=>{o=Object.assign({dt:'Document presented',lh:'',title:'',ref:'',rows:[],paras:[],sig:'',scrawl:'',stamp:''},o);
+ return `<div class="dt">${o.dt}</div>${o.lh?`<div class="lh">${o.lh}</div>`:''}${o.title?`<h4>${o.title}</h4>`:''}${o.ref?`<p class="mono" style="font-size:13px">${o.ref}</p>`:''}
+${o.rows.length?`<table>${o.rows.map(r=>`<tr><td style="width:38%"><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join('')}</table>`:''}
+${o.paras.map(p=>`<p style="font-size:14px">${p}</p>`).join('')}
+${o.sig||o.stamp?`<div class="sig"><div style="font-size:14px">${o.sig}</div><div>${o.scrawl?`<span class="scrawl">${o.scrawl}</span>`:''} ${o.stamp?`<span class="stamp">${o.stamp}</span>`:''}</div></div>`:''}`};
+/* The three fictional banks used throughout the URR 725 guides */
+const BANKS={
+ ib:{lh:'BANCO ANDES · Trade Finance, Lima',sig:'Trade Finance, Banco Andes',scrawl:'L. Vargas'},
+ rb:{lh:'HUDSON BANK · Reimbursements, New York',sig:'Reimbursements, Hudson Bank',scrawl:'D. Whitman'},
+ cb:{lh:'ORCHID BANK · Trade Operations, Singapore',sig:'Trade Operations, Orchid Bank',scrawl:'S. L. Tan'}};
+const DOC=(bank,dt,title,ref,paras,rows)=>PAPER(Object.assign({},BANKS[bank],{dt,title,ref,paras,rows:rows||[]}));
+
+/* ---------------- DATA: grounds (each set shows only its own 6) ---------------- */
+const GROUPS=[['All',[
+ ['g-separate','Principal, additional amounts and charges must be shown separately (Art. 10(a)(iii))'],
+ ['g-copyadv','A claim must not be a copy of the advice sent to the issuing bank (Art. 10(a)(iv))'],
+ ['g-multi','One message must not contain several reimbursement claims (Art. 10(a)(v))'],
+ ['g-form','A claim must be a teletransmission or an original letter (Art. 10(a)(i))'],
+ ['g-draft','The time draft and the trade details must come with the claim (Art. 10(b))'],
+ ['g-ref','The claim must clearly show the credit number and the issuing bank (Art. 10(a)(ii))'],
+ ['g-count','The three banking days are counted from the day after receipt (Art. 11(a)(i))'],
+ ['g-hours','A claim received outside banking hours counts as received on the next banking day (Art. 11(a)(i))'],
+ ['g-predebit','A pre-debit notification period is added to the processing time (Art. 11(a)(i))'],
+ ['g-two','Notice must go to both the claiming bank and the issuing bank (Art. 11(a)(ii))'],
+ ['g-reasons','Under an undertaking, the notice must state the reasons for non-payment (Art. 11(a)(ii))'],
+ ['g-back','A claiming bank\'s request for back value is not processed (Art. 11(b))'],
+ ['g-early','A claim for a future date should not come more than ten banking days before it (Art. 11(c)(ii))'],
+ ['g-later','For a future-dated claim, notice may wait until the due date if that is later (Art. 11(c)(iii))'],
+ ['g-payee','Reimbursement goes only to the claiming bank unless both banks expressly agree (Art. 11(d))'],
+ ['g-reserve','A mention of payment under reserve or against an indemnity is disregarded (Art. 11(e))'],
+ ['g-dup','An issuing bank that sends a second authorization must itself recover any double payment (Art. 12)'],
+ ['g-date','The claim must state the predetermined reimbursement date (Art. 11(c)(i))'],
+ ['g-indem','The issuing bank must indemnify the reimbursing bank for burdens imposed by foreign laws (Art. 13)'],
+ ['g-transit','The reimbursing bank is not responsible for delay or loss in transit (Art. 14)'],
+ ['g-force','The reimbursing bank is not responsible for interruption by causes beyond its control (Art. 15)'],
+ ['g-ibcharges','Reimbursing bank charges that cannot be collected remain with the issuing bank (Art. 16(c))'],
+ ['g-ontop','Claiming bank charges are paid on top of the authorized amount if the claim states them (Art. 16(d))'],
+ ['g-interest','With no undertaking, interest claims lie between the claiming bank and the issuing bank (Art. 17)']]]];
+const GLABEL={};GROUPS.forEach(g=>g[1].forEach(o=>GLABEL[o[0]]=o[1]));
+
+const NUM=F('Credit','Credit number','BA/LIM/27/7318');
+const RULES=F('Rules','Reimbursement rules','SUBJECT TO URR 725');
+const AMT=F('Amount','Currency and amount','USD 250,000.00');
+const CLB=F('Claims','Claiming bank','ORCHID BANK, SINGAPORE');
+const NOUND=F('Undertaking','Reimbursement undertaking','(none requested, none issued)');
+const UND=F('Undertaking','Issued by Hudson Bank','TO ORCHID BANK FOR USD 250,000.00\nLATEST DATE FOR CLAIMS 30 JULY 2027');
+const DAYS=F('Assume','Banking days','MONDAY TO FRIDAY, NO HOLIDAYS');
+const ID=[['Credit number','BA/LIM/27/7318'],['Issuing bank','Banco Andes, Lima'],['Our reference','ORC/RC/0417']];
+
+/* ---------------- DATA: 4 sets x 5 cases ---------------- */
+const SETS=[
+{id:'s1',name:'Set 1',topic:'The reimbursement claim',paras:'URR 725 Art. 10',grounds:['g-separate','g-copyadv','g-multi','g-form','g-draft','g-ref'],
+ labels:['Claim meets Article 10','Claim does not meet Article 10'],glabel:'What is wrong with the claim?',cases:[
+ {id:'a1',title:'One figure for everything',brief:'The figure claimed is higher than the authorized amount. Look at how it is made up.',
+  lc:[NUM,RULES,AMT,CLB,F('Charges','Claiming bank\'s charges','FOR ISSUING BANK\'S ACCOUNT')],
+  doc:DOC('cb','Claim sent by SWIFT to Hudson Bank','Reimbursement claim','',['Please reimburse us in accordance with your authorization.'],ID.concat([['Amount claimed','USD 251,350.00 (including our charges)']])),
+  pres:'The covering message gives no further breakdown.',
+  ans:'D',g:'g-separate',refs:['URR Art. 10(a)(iii)','URR Art. 10(c)','URR Art. 16(d)'],
+  why:'The claim must show the principal, any additional amount and the charges as separate figures. With a single total, Hudson Bank cannot match each part to its authorization, and the claim appears to exceed USD 250,000. Orchid Bank bears the resulting delay.',
+  tip:'Separate figures are also the key to being paid charges on top of the authorized amount.'},
+ {id:'a2',title:'A claim by post',brief:'The claiming bank does not use SWIFT for this claim.',
+  lc:[NUM,RULES,AMT,CLB,F('Form of claim','Restriction in the authorization','(none)')],
+  doc:DOC('cb','Original signed letter to Hudson Bank','Reimbursement claim','',['Please credit our account with you. No claim has been or will be sent by any other means.'],ID.concat([['Principal','USD 250,000.00'],['Additional amounts','None'],['Charges','None']])),
+  pres:'Hudson Bank has not asked for authentication.',
+  ans:'C',g:null,refs:['URR Art. 10(a)(i)','URR Art. 10(a)(ii)–(iii)'],
+  why:'A claim may be a teletransmission or an <b>original letter</b>. This one identifies the credit and the issuing bank, shows the amounts separately and covers a single claim. Hudson Bank may ask for authentication, but it has not done so.',
+  tip:'A teletransmission claim is excluded only if the authorization specifically prohibits it.'},
+ {id:'a3',title:'Sent to New York "for payment"',brief:'Orchid Bank reported its negotiation to the issuing bank, then used the same paper again.',
+  lc:[NUM,RULES,AMT,CLB],
+  doc:PAPER({dt:'Copy received by Hudson Bank',lh:BANKS.cb.lh,title:'Advice of negotiation',ref:'Addressed to: Banco Andes, Lima',rows:ID.concat([['Principal negotiated','USD 250,000.00'],['Charges','None']]),paras:['We have today negotiated documents under your credit and are forwarding them to you by courier.','<span class="hand">Copy to Hudson Bank for payment, please.</span>'],sig:BANKS.cb.sig,scrawl:BANKS.cb.scrawl}),
+  pres:'Hudson Bank has received nothing else from Orchid Bank.',
+  ans:'D',g:'g-copyadv',refs:['URR Art. 10(a)(iv)'],
+  why:'A claim must not be a copy of the claiming bank\'s advice to the issuing bank. That advice reports what Orchid Bank did; it is not a request for payment made to the reimbursing bank. Paying on it also risks a double payment when the real claim arrives.',
+  tip:'A claim is its own message, addressed to the reimbursing bank.'},
+ {id:'a4',title:'Three credits, one message',brief:'The claiming bank saves time by combining its claims.',
+  lc:[F('Authorizations','Three separate messages held','BA/LIM/27/7318  USD 250,000.00\nBA/LIM/27/7322  USD  90,000.00\nBA/LIM/27/7340  USD  60,000.00'),RULES,CLB],
+  doc:DOC('cb','Claim sent by SWIFT to Hudson Bank','Reimbursement claims','',['Please pay the three principal amounts below. No additional amounts or charges are claimed.'],[['Issuing bank','Banco Andes, Lima'],['BA/LIM/27/7318','USD 250,000.00'],['BA/LIM/27/7322','USD 90,000.00'],['BA/LIM/27/7340','USD 60,000.00']]),
+  pres:'Each amount agrees with its own authorization.',
+  ans:'D',g:'g-multi',refs:['URR Art. 10(a)(v)','URR Art. 10(c)'],
+  why:'Several reimbursement claims must not be put into one teletransmission or letter. Three claims are needed. Hudson Bank is not responsible for non-acceptance or delay while they are sent again.',
+  tip:'Several <i>authorizations</i> in one message are possible if expressly agreed (Art. 6(b)(ii)). Article 10 mentions no such agreement for claims.'},
+ {id:'a5',title:'A draft for acceptance',brief:'The authorization asks Hudson Bank to accept a 90-day draft drawn on it.',
+  lc:[NUM,RULES,AMT,CLB,F('Draft','Tenor and drawer','90 DAYS SIGHT\nDRAWN BY PACIFIC LOOM PTE LTD'),F('Charges','Acceptance and discount','FOR ISSUING BANK\'S ACCOUNT')],
+  doc:DOC('cb','Original letter to Hudson Bank, draft enclosed','Reimbursement claim','',['We enclose the draft for your acceptance.'],ID.concat([['Principal','USD 250,000.00'],['Additional amounts; charges','None; none'],['Goods','Cotton yarn'],['Country of origin','Indonesia'],['Destination','Callao, Peru'],['Shipped','3 May 2027 from Jakarta']])),
+  pres:'The draft agrees with the authorization.',
+  ans:'C',g:null,refs:['URR Art. 10(b)'],
+  why:'For a time draft, the draft goes with the claim. The claim must also give a general description of the goods, the country of origin and the destination and, for a shipment of merchandise, the date and place of shipment. All are here.',
+  tip:'The reimbursing bank uses these details to handle the draft, not to check the credit.'}
+]},
+{id:'s2',name:'Set 2',topic:'Processing time and refusal',paras:'URR 725 Art. 11(a)–(b)',grounds:['g-count','g-hours','g-predebit','g-two','g-reasons','g-back'],
+ labels:['Position is correct','Position is wrong'],glabel:'What is wrong with the position taken?',cases:[
+ {id:'b1',title:'Wednesday to Monday',brief:'The claiming bank says that payment came one day late.',
+  lc:[NUM,RULES,F('Claim','Received by Hudson Bank','WEDNESDAY 7 APRIL 2027, 11:00\n(WITHIN BANKING HOURS)'),F('Paid','By Hudson Bank','MONDAY 12 APRIL 2027'),DAYS],
+  doc:DOC('cb','Message to reimbursing bank','Late processing','Re credit BA/LIM/27/7318',['You had three banking days: Wednesday 7, Thursday 8 and Friday 9 April. You paid on Monday 12 April, one day late.']),
+  pres:'No pre-debit notification is required.',
+  ans:'D',g:'g-count',refs:['URR Art. 11(a)(i)'],
+  why:'The maximum is three banking days <b>following</b> the day of receipt. Wednesday is not counted. The three days are Thursday 8, Friday 9 and Monday 12 April, so payment on Monday was in time.',
+  tip:'The day of receipt is day zero.'},
+ {id:'b2',title:'After hours, with pre-debit notification',brief:'Check Hudson Bank\'s calculation of the last day.',
+  lc:[NUM,RULES,F('Claim','Received by Hudson Bank','THURSDAY 6 MAY 2027, 19:30\n(AFTER BANKING HOURS)'),F('Notification','Required by the issuing bank','TWO BANKING DAYS\' PRE-DEBIT\nNOTIFICATION'),DAYS],
+  doc:PAPER({dt:'Internal note',lh:BANKS.rb.lh,title:'Diary note',ref:'To: Claims desk',paras:['Treat the claim as received on Friday 7 May. Three banking days end on Wednesday 12 May. Add two for pre-debit notification. Last day for processing: Friday 14 May 2027.'],sig:'Checker: D. Whitman',scrawl:'D. Whitman'}),
+  pres:'The credit mentions the pre-debit notification.',
+  ans:'C',g:null,refs:['URR Art. 11(a)(i)','URR Art. 6(f)(ii)'],
+  why:'A claim received outside banking hours counts as received on the next banking day, Friday 7 May. The three days are 10, 11 and 12 May. The pre-debit period is added: 13 and 14 May.',
+  tip:'Order of work: fix the day of receipt, count three, then add the pre-debit days.'},
+ {id:'b3',title:'"Claim rejected"',brief:'Hudson Bank has issued an undertaking and refuses a claim on the second banking day.',
+  lc:[NUM,RULES,UND,F('Claim','Received by Hudson Bank','TUESDAY 6 JULY 2027'),DAYS],
+  doc:DOC('rb','SWIFT to Orchid Bank and Banco Andes','Notice of non-reimbursement','Sent Thursday 8 July 2027',['Re credit BA/LIM/27/7318. Claim rejected. We will not reimburse.']),
+  pres:'Hudson Bank considers that its message is a complete and valid notice.',
+  ans:'D',g:'g-reasons',refs:['URR Art. 11(a)(ii)'],
+  why:'The timing, the means and the addressees are right. But a bank that has given an undertaking may refuse only a claim that does not conform to it, and its notice must state the <b>reasons</b> for non-payment. "Claim rejected" gives none.',
+  tip:'A bank that promised to pay must show why the promise was not triggered.'},
+ {id:'b4',title:'A refusal without reasons',brief:'Hudson Bank holds an ordinary authorization and decides not to pay.',
+  lc:[NUM,RULES,NOUND,F('Claim','Received by Hudson Bank','TUESDAY 6 JULY 2027'),DAYS],
+  doc:DOC('rb','SWIFT to Orchid Bank and Banco Andes','Notice of non-reimbursement','Sent Friday 9 July 2027, 15:00',['Re credit BA/LIM/27/7318. We have decided not to reimburse this claim.']),
+  pres:'Hudson Bank considers that its message is a complete and valid notice.',
+  ans:'C',g:null,refs:['URR Art. 11(a)(ii)','URR Art. 4'],
+  why:'Under a plain authorization the bank may decline for any reason and need not say why. The notice was sent by telecommunication, to both banks, before the close of the third banking day after receipt (7, 8 and 9 July).',
+  tip:'Compare the previous case: the undertaking makes the difference.'},
+ {id:'b5',title:'Value the first of June, please',brief:'Orchid Bank paid the beneficiary three days before it claimed.',
+  lc:[NUM,RULES,NOUND,F('Negotiated','By Orchid Bank','TUESDAY 1 JUNE 2027'),F('Claim','Dated and received','FRIDAY 4 JUNE 2027\n"PLEASE PAY WITH VALUE 1 JUNE 2027"')],
+  doc:PAPER({dt:'Internal note',lh:BANKS.rb.lh,title:'File note',ref:'To: Payments desk',paras:['The claim is in order. The claiming bank was out of funds from 1 June, so pay with value 1 June as requested and debit Banco Andes with the same value date.'],sig:'Checker: D. Whitman',scrawl:'D. Whitman'}),
+  pres:'The issuing bank has not mentioned value dating.',
+  ans:'D',g:'g-back',refs:['URR Art. 11(b)','URR Art. 17'],
+  why:'A reimbursing bank does not process a claiming bank\'s request for a value date earlier than the date of the claim. If Orchid Bank wants compensation for the lost days, it must take that up with the issuing bank.',
+  tip:'Back value blocked by Article 11(b) becomes an interest question under Article 17.'}
+]},
+{id:'s3',name:'Set 3',topic:'Future claims, payee and duplication',paras:'URR 725 Arts. 11(c)–(e), 12',grounds:['g-early','g-later','g-payee','g-reserve','g-dup','g-date'],
+ labels:['Position is correct','Position is wrong'],glabel:'What is wrong with the position taken?',cases:[
+ {id:'c1',title:'Too early for July',brief:'Reimbursement is due on a future date. Count the banking days.',
+  lc:[NUM,RULES,NOUND,F('Due date','Predetermined reimbursement date','THURSDAY 22 JULY 2027'),F('Claim','Received by Hudson Bank','MONDAY 28 JUNE 2027'),DAYS],
+  doc:DOC('rb','Message to claiming bank','Claim disregarded','Sent Monday 28 June 2027',['Your claim was presented more than ten banking days before the reimbursement date. We are disregarding it. You may present a new claim from Thursday 8 July 2027.']),
+  pres:'The claim stated the reimbursement date.',
+  ans:'C',g:null,refs:['URR Art. 11(c)(ii)'],
+  why:'Counting back ten banking days from 22 July (21, 20, 19, 16, 15, 14, 13, 12, 9, 8) gives Thursday 8 July. The claim came too early, so Hudson Bank may disregard it, and it told Orchid Bank without delay.',
+  tip:'"May disregard" is a choice. The bank could also have kept the claim and processed it.'},
+ {id:'c2',title:'Notice on the due date',brief:'The claim arrived in good time. The issuing bank\'s account was empty on the due date.',
+  lc:[NUM,RULES,NOUND,F('Due date','Predetermined reimbursement date','THURSDAY 22 JULY 2027'),F('Claim','Received by Hudson Bank','MONDAY 12 JULY 2027'),F('Notice','Of non-reimbursement, to both banks','THURSDAY 22 JULY 2027, 14:00'),DAYS],
+  doc:DOC('cb','Message to reimbursing bank','Your notice was late','Re credit BA/LIM/27/7318',['You had to give notice by Thursday 15 July, the third banking day after you received our claim. Your notice of 22 July was a week late.']),
+  pres:'No pre-debit notification is required.',
+  ans:'D',g:'g-later',refs:['URR Art. 11(c)(iii)'],
+  why:'With no undertaking, and a due date more than three banking days after receipt, notice need not be given until the <b>later</b> of the due date and the ordinary deadline. The ordinary deadline was 15 July and the due date was 22 July, so the notice was in time.',
+  tip:'The bank often cannot know until the due date whether the account will be funded.'},
+ {id:'c3',title:'Negotiated under reserve',brief:'The claim includes a remark that has nothing to do with the authorization.',
+  lc:[NUM,RULES,AMT,CLB,NOUND,F('Claim','Remark by Orchid Bank','WE NEGOTIATED UNDER RESERVE BECAUSE OF\nDISCREPANCIES IN THE DOCUMENTS.')],
+  doc:PAPER({dt:'Internal note',lh:BANKS.rb.lh,title:'File note',ref:'To: Claims desk',paras:['The claiming bank admits that the documents are discrepant. URR 725 therefore obliges us to hold the claim until the issuing bank confirms that it accepts the documents.'],sig:'Checker: D. Whitman',scrawl:'D. Whitman'}),
+  pres:'The claim is otherwise in order and the account is funded.',
+  ans:'D',g:'g-reserve',refs:['URR Art. 11(e)','URR Art. 3'],
+  why:'The reimbursing bank disregards any statement that the claiming bank paid, accepted or negotiated under reserve or against an indemnity. That arrangement is about the documents. Nothing in URR 725 obliges Hudson Bank to hold the claim or to ask the issuing bank.',
+  tip:'"Under reserve" on a claim: ignore it.'},
+ {id:'c4',title:'Pay somebody else',brief:'The claiming bank asks for the money to go to a third party.',
+  lc:[NUM,RULES,AMT,CLB,F('Claim','Payment instruction','PLEASE PAY OUR CUSTOMER PACIFIC LOOM\nPTE LTD DIRECTLY AT ITS ACCOUNT WITH\nANOTHER BANK.')],
+  doc:DOC('rb','Message to claiming bank','Payment instruction not accepted','Re credit BA/LIM/27/7318',['We have not agreed to pay a third party and do not do so now. We will reimburse Orchid Bank only. Please give us details of your own account.']),
+  pres:'The claim was received the same morning.',
+  ans:'C',g:null,refs:['URR Art. 11(d)'],
+  why:'Reimbursement goes only to the claiming bank unless the reimbursing bank <b>and</b> the claiming bank expressly agree otherwise. A request by one of them is not enough.',
+  tip:'The rule reduces the risk of fraud and misdirected payments.'},
+ {id:'c5',title:'Paid twice',brief:'When the documents arrived in Lima, the issuing bank sent a fresh payment instruction.',
+  lc:[NUM,RULES,F('Authorization','Original, March 2027','USD 90,000.00, CLAIMS BY ORCHID BANK.\nCLAIM PAID 6 APRIL 2027.'),F('New instruction','Received 9 April 2027','PAY ORCHID BANK USD 90,000.00 UNDER\nOUR CREDIT. (NO REFERENCE TO THE\nEARLIER AUTHORIZATION)')],
+  doc:DOC('ib','Message to reimbursing bank','Duplicate payment','Re credit BA/LIM/27/7318',['You paid USD 90,000 twice under the same credit. You should have noticed. Please recover the second payment from Orchid Bank yourselves and re-credit our account.']),
+  pres:'The new instruction neither amended nor cancelled the first authorization.',
+  ans:'D',g:'g-dup',refs:['URR Art. 12'],
+  why:'On receipt of the documents, the issuing bank must not send a new authorization or extra instructions unless they amend or cancel the existing one. Banco Andes did, so it must recover the duplicate itself. Hudson Bank is not responsible.',
+  tip:'Duplicate authorization: issuing bank. Duplicate claim by mail confirmation: claiming bank (Art. 10(a)(i)).'}
+]},
+{id:'s4',name:'Set 4',topic:'Disclaimers, charges and interest',paras:'URR 725 Arts. 13–17',grounds:['g-indem','g-transit','g-force','g-ibcharges','g-ontop','g-interest'],
+ labels:['Position is correct','Position is wrong'],glabel:'What is wrong with the position taken?',cases:[
+ {id:'d1',title:'A levy in the reimbursing bank\'s country',brief:'A local law made Hudson Bank pay a levy when it honoured the claim.',
+  lc:[NUM,RULES,AMT,F('Levy','Paid by Hudson Bank','USD 1,250.00 UNDER LOCAL LAW')],
+  doc:DOC('ib','Reply to reimbursing bank','Levy not accepted','Re credit BA/LIM/27/7318',['The law of Peru has no such levy, and we are not subject to your local laws. We will not refund the USD 1,250.']),
+  pres:'The levy was correctly calculated and paid.',
+  ans:'D',g:'g-indem',refs:['URR Art. 13','UCP Art. 37(d)'],
+  why:'The issuing bank is bound by obligations and responsibilities that foreign laws and usages impose, and must indemnify the reimbursing bank against them. The law of the issuing bank\'s own country is not the test.',
+  tip:'URR Article 13: the issuing bank indemnifies. UCP Article 37(d): the applicant indemnifies.'},
+ {id:'d4',title:'More than the authorized amount',brief:'Hudson Bank pays USD 150,275 against an authorization for USD 150,000.',
+  lc:[NUM,RULES,F('Amount','Currency and amount','USD 150,000.00, NO TOLERANCE'),F('Charges','Claiming bank\'s charges','FOR ISSUING BANK\'S ACCOUNT'),F('Claim','As presented','PRINCIPAL USD 150,000.00\nADDITIONAL AMOUNTS NIL\nCHARGES USD 275.00')],
+  doc:DOC('rb','Debit advice to issuing bank','Debit of USD 150,275.00','Re credit BA/LIM/27/7318',['We reimbursed the principal of USD 150,000.00 and, in addition, the claiming bank\'s charges of USD 275.00, which were stated separately in the claim.']),
+  pres:'Hudson Bank\'s own charges are invoiced separately.',
+  ans:'C',g:null,refs:['URR Art. 16(d)','URR Art. 10(a)(iii)'],
+  why:'Charges paid by the reimbursing bank come on top of the authorized amount, provided the claiming bank indicates how much they are. The claim showed them as a separate figure, so the total of USD 150,275 is correct.',
+  tip:'Reimbursing bank\'s charges for the beneficiary are deducted; claiming bank\'s charges are added.'},
+ {id:'d2',title:'The credit was never used',brief:'The authorization puts Hudson Bank\'s charges on the beneficiary.',
+  lc:[NUM,RULES,F('Charges','Reimbursing bank\'s charges','FOR BENEFICIARY\'S ACCOUNT'),F('Status','At 30 June 2027','CREDIT EXPIRED. NOTHING SHIPPED.\nNO CLAIM PRESENTED.')],
+  doc:DOC('ib','Reply to reimbursing bank','Your invoice for USD 60.00','Re credit BA/LIM/27/7318',['Your charges are for the beneficiary, as our authorization clearly says. Please collect them from the beneficiary. We owe you nothing.']),
+  pres:'Hudson Bank has no contact with the beneficiary.',
+  ans:'D',g:'g-ibcharges',refs:['URR Art. 16(c)'],
+  why:'Charges for the beneficiary are collected by deduction from a reimbursement. Here no claim was ever presented, so there was nothing to deduct from. In that case the issuing bank remains liable for the charges.',
+  tip:'The issuing bank pays, unless it says otherwise, and still pays if "otherwise" does not work.'},
+ {id:'d3',title:'Eight days late',brief:'Hudson Bank delayed payment because the issuing bank\'s account was not funded.',
+  lc:[NUM,RULES,AMT,CLB,NOUND,F('Paid','By Hudson Bank','EIGHT DAYS AFTER THE CLAIM WAS DUE')],
+  doc:DOC('cb','Message to reimbursing bank','Claim for interest','Re credit BA/LIM/27/7318',['Your late payment cost us eight days\' interest on USD 250,000. Under URR 725 you must compensate us.']),
+  pres:'Orchid Bank has not written to Banco Andes.',
+  ans:'D',g:'g-interest',refs:['URR Art. 17','URR Art. 4'],
+  why:'Claims for lost interest are settled between the claiming bank and the issuing bank. The only exception is a loss caused by the reimbursing bank\'s failure to perform its own undertaking, and here there was none.',
+  tip:'First question in any interest case: has an undertaking been issued?'},
+ {id:'d5',title:'Late under an undertaking',brief:'The same delay as before, but this time Hudson Bank had given its undertaking.',
+  lc:[NUM,RULES,UND,F('Claim','Received in time','COMPLIED WITH THE UNDERTAKING'),F('Paid','By Hudson Bank','EIGHT DAYS LATE, BECAUSE THE ISSUING\nBANK\'S ACCOUNT WAS NOT FUNDED')],
+  doc:DOC('rb','Reply to claiming bank','Your claim for interest','Re credit BA/LIM/27/7318',['We accept that your interest claim is properly addressed to us. We were bound by our undertaking, and the state of the issuing bank\'s account did not release us. Please send your calculation for review.']),
+  pres:'Orchid Bank claims interest for the eight days.',
+  ans:'C',g:null,refs:['URR Art. 17','URR Art. 9(g)'],
+  why:'This is the exception in Article 17: the loss results from the reimbursing bank\'s failure to perform its own undertaking on time. URR 725 fixes no rate or method, so reviewing the calculation is reasonable.',
+  tip:'Never write that a reimbursing bank is "never" liable for interest.'}
+]}
+];
+
+/* ---------------- DATA: flashcards ---------------- */
+const CARDS=[
+ {id:'f1',p:'Art. 10(a)(i)',t:'Form of the claim',q:'How may it be sent?',a:['Teletransmission, unless the authorization specifically prohibits it.','Or an original letter.','Reimbursing bank may ask for authentication.','No mail confirmation: claiming bank bears any duplicate payment.']},
+ {id:'f2',p:'Art. 10(a)(ii)–(iii)',t:'Content of the claim',q:'What must it show?',a:['Credit number and issuing bank.','Reimbursing bank\'s reference, if known.','Principal, additional amounts and charges, separately.']},
+ {id:'f3',p:'Art. 10(a)(iv)–(vi)',t:'What a claim must not be',q:'Two bans and one condition',a:['Not a copy of the advice to the issuing bank.','Not several claims in one message.','If an undertaking exists, the claim must meet its terms.']},
+ {id:'f4',p:'Art. 10(b)',t:'Claim with a time draft',q:'What goes with it?',a:['The draft itself.','General description of goods, services or performance.','Country of origin; place of destination or performance.','Merchandise: date and place of shipment.']},
+ {id:'f5',p:'Art. 11(a)(i)',t:'Counting three banking days',q:'Four steps',a:['Fix the day of receipt; after hours means the next banking day.','Do not count the day of receipt.','Count three banking days: this is a maximum.','Add any pre-debit notification period.']},
+ {id:'f6',p:'Art. 11(a)(ii)',t:'Notice of non-reimbursement',q:'How, when, to whom?',a:['Telecommunication or, if not possible, other fast means.','By the close of the third banking day after receipt, plus any pre-debit period.','To both the claiming bank and the issuing bank.','Reasons only under an undertaking.']},
+ {id:'f7',p:'Art. 11(c)',t:'Future-dated claims',q:'No undertaking issued',a:['State the predetermined date.','Not more than ten banking days before it.','Too early: may be disregarded, but tell the claiming bank without delay.','Notice of refusal: the later of due date and ordinary deadline.']},
+ {id:'f8',p:'Art. 11(b), (d), (e)',t:'Three short rules',q:'Back value, payee, reserve',a:['No back value at the claiming bank\'s request.','Pay only the claiming bank unless both banks expressly agree.','Ignore "under reserve" and "against an indemnity".']},
+ {id:'f9',p:'Art. 12 · Art. 10(a)(i)',t:'Who bears a double payment?',q:'Find the bank that caused it',a:['Second authorization on receipt of documents: issuing bank.','Mail confirmation of a claim: claiming bank.','The reimbursing bank is not responsible in either case.']},
+ {id:'f10',p:'Arts. 13–15',t:'Indemnity and disclaimers',q:'What protects the reimbursing bank?',a:['Foreign laws: issuing bank must indemnify.','Transmission and translation errors: not responsible.','Force majeure: not responsible.','None of these releases the issuing bank.']},
+ {id:'f11',p:'Art. 16',t:'Charges',q:'Who pays?',a:['Default and silence: issuing bank.','For the beneficiary: deducted from the reimbursement.','Uncollected or no claim: back to the issuing bank.','Claiming bank\'s charges: on top, if stated.']},
+ {id:'f12',p:'Art. 17',t:'Interest and loss of value',q:'Between which banks?',a:['Claiming bank and issuing bank.','Covers exchange loss, revaluation and devaluation.','Exception: reimbursing bank fails to perform its undertaking.','No rate or method is fixed.']}
+];
+
+/* ---------------- DATA: true / false ---------------- */
+const TF=[
+ {id:'t1',s:'A claim by teletransmission should be followed by a mail confirmation.',a:false,r:'URR Art. 10(a)(i)',x:'No confirmation is to be sent. If it is, the claiming bank answers for any duplicate payment.'},
+ {id:'t2',s:'The claim must show principal, additional amounts and charges separately.',a:true,r:'URR Art. 10(a)(iii)',x:'A single total does not meet the rule.'},
+ {id:'t3',s:'A copy of the negotiation advice sent to the issuing bank is an acceptable claim.',a:false,r:'URR Art. 10(a)(iv)',x:'The claim must not be a copy of that advice.'},
+ {id:'t4',s:'A reimbursing bank has a maximum of five banking days to process a claim.',a:false,r:'URR Art. 11(a)(i)',x:'It has three banking days after the day of receipt. Five is the UCP 600 period for examining documents.'},
+ {id:'t5',s:'A required pre-debit notification period is added to the processing time.',a:true,r:'URR Art. 11(a)(i)',x:'It also extends the deadline for notice of non-reimbursement.'},
+ {id:'t6',s:'Notice of non-reimbursement need only be sent to the claiming bank.',a:false,r:'URR Art. 11(a)(ii)',x:'It goes to the claiming bank and the issuing bank.'},
+ {id:'t7',s:'A bank refusing a claim under its undertaking must state its reasons.',a:true,r:'URR Art. 11(a)(ii)',x:'Under a plain authorization no reasons are required.'},
+ {id:'t8',s:'URR 725 expressly states that a late notice obliges the reimbursing bank to pay.',a:false,r:'URR Art. 11(a)(ii)',x:'It states the duty but no consequence. There is no equivalent of UCP 600 Article 16(f).'},
+ {id:'t9',s:'With no undertaking, a claim due on a future date should not be presented more than ten banking days before that date.',a:true,r:'URR Art. 11(c)(ii)',x:'An earlier claim may be disregarded.'},
+ {id:'t10',s:'A claim that mentions negotiation under reserve must be refused.',a:false,r:'URR Art. 11(e)',x:'The remark is disregarded.'},
+ {id:'t11',s:'If a second authorization sent on receipt of documents causes a double payment, the issuing bank must recover it.',a:true,r:'URR Art. 12',x:'The reimbursing bank is not responsible.'},
+ {id:'t12',s:'Under URR 725 the applicant indemnifies the reimbursing bank against foreign laws.',a:false,r:'URR Art. 13',x:'The issuing bank does. The applicant\'s indemnity is in UCP 600 Article 37(d).'},
+ {id:'t13',s:'If the authorization is silent on charges, all charges are for the issuing bank.',a:true,r:'URR Art. 16(e)',x:'Silence works against the issuing bank.'},
+ {id:'t14',s:'Reimbursing bank charges for the beneficiary are deducted from the amount due to the claiming bank.',a:true,r:'URR Art. 16(c)',x:'If they cannot be collected, the issuing bank remains liable.'},
+ {id:'t15',s:'A reimbursing bank can never be liable to the claiming bank for lost interest.',a:false,r:'URR Art. 17',x:'It can be if the loss comes from non-performance of its own undertaking.'}
+];
+
+const CASES=SETS.flatMap(s=>s.cases.map(c=>Object.assign(c,{set:s.id})));
+
+/* ---------------- STATE ---------------- */
+const KEY='urr725_g03_claims_v1';
+const GOAL=10;
+const blank=()=>({v:1,xp:0,cases:{},draft:{},cards:{},tf:{},tfStreak:0,tfBest:0,days:{},bonus:{},view:'sim',set:'s1',idx:0,flipped:{},cf:'all'});
+let S=blank();
+try{const raw=localStorage.getItem(KEY);if(raw){const p=JSON.parse(raw);if(p&&p.v===1)S=Object.assign(blank(),p);}}catch(e){}
+if(window.claude?.hot?.data?.v===1)S=Object.assign(blank(),window.claude.hot.data);
+window.claude?.hot?.snapshot?.(()=>S);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const dkey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>dkey(new Date());
+function streak(){let d=new Date();if(!S.days[dkey(d)])d.setDate(d.getDate()-1);let n=0;while(S.days[dkey(d)]){n++;d.setDate(d.getDate()-1)}return n}
+function activity(){const t=today();const before=S.days[t]||0;S.days[t]=before+1;if(before+1===GOAL)toast('Daily goal reached. Streak: '+streak()+' day'+(streak()===1?'':'s'))}
+const RANKS=[[0,'Trainee'],[150,'Junior checker'],[400,'Document checker'],[700,'Senior checker'],[1000,'CDCS ready']];
+const rank=x=>RANKS.filter(r=>x>=r[0]).pop()[1];
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2400)}
+
+/* ---------------- HEADER ---------------- */
+function header(){
+ $('sXp').textContent=S.xp+' XP';$('sRank').textContent=rank(S.xp);
+ const st=streak();$('sStreak').textContent=st+(st===1?' day':' days');
+ let w='';for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=dkey(d);w+=`<i class="${S.days[k]?'on':''} ${i===0?'today':''}" title="${k}"></i>`}
+ $('sWeek').innerHTML=w;
+ const g=Math.min(S.days[today()]||0,GOAL);$('sGoal').textContent=g+' / '+GOAL;$('sGoalBar').style.width=(g/GOAL*100)+'%';
+ const done=Object.keys(S.cases).length,cards=Object.values(S.cards).filter(Boolean).length,tf=Object.keys(S.tf).length;
+ const right=CASES.filter(c=>S.cases[c.id]?.correct).length+cards+TF.filter(q=>S.tf[q.id]===q.a).length;
+ $('sMastery').textContent=Math.round(right/(CASES.length+CARDS.length+TF.length)*100)+'%';
+ $('nSim').textContent=done+'/'+CASES.length;$('nCards').textContent=cards+'/'+CARDS.length;$('nTf').textContent=tf+'/'+TF.length;
+}
+
+/* ---------------- VIEWS ---------------- */
+function show(v){S.view=v;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));
+ ['sim','cards','tf','rep'].forEach(k=>$('v-'+k).hidden=k!==v);
+ if(v==='cards')renderCards();if(v==='tf')renderTF();if(v==='rep')renderRep();save()}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.v)));
+
+/* ---------------- SIMULATOR ---------------- */
+const curSet=()=>SETS.find(s=>s.id===S.set)||SETS[0];
+const curCase=()=>curSet().cases[S.idx]||curSet().cases[0];
+function renderSets(){$('sets').innerHTML=SETS.map(s=>{const d=s.cases.filter(c=>S.cases[c.id]).length,r=s.cases.filter(c=>S.cases[c.id]?.correct).length;
+ return `<button class="setb" data-s="${s.id}" aria-pressed="${s.id===S.set}"><b>${s.name}: ${s.topic}</b><span>${s.paras} · ${r}/${s.cases.length} correct${S.bonus[s.id]?' · clean set':''}</span><div class="bar"><i style="width:${d/s.cases.length*100}%"></i></div></button>`}).join('');
+ document.querySelectorAll('.setb').forEach(b=>b.addEventListener('click',()=>{S.set=b.dataset.s;S.idx=0;renderSim();save()}))}
+function renderSim(){
+ renderSets();const s=curSet(),c=curCase();
+ $('cTitle').textContent=`Case ${S.idx+1} of ${s.cases.length}: ${c.title}`;
+ $('dots').innerHTML=s.cases.map((x,i)=>{const r=S.cases[x.id];return `<button class="${i===S.idx?'cur':''} ${r?(r.correct?'ok':'no'):''}" data-i="${i}" aria-label="Case ${i+1}${r?(r.correct?', correct':', missed'):''}">${i+1}</button>`}).join('');
+ document.querySelectorAll('#dots button').forEach(b=>b.addEventListener('click',()=>{S.idx=+b.dataset.i;renderSim();save()}));
+ $('cBrief').textContent=c.brief;
+ const lb=s.labels;$('bC').textContent=lb[0];$('bD').textContent=lb[1];
+ $('gLab').textContent=s.glabel||'What is wrong with the position taken?';
+ $('gSel').innerHTML='<option value="">Select from '+s.grounds.length+' options…</option>'+s.grounds.map(id=>`<option value="${id}">${GLABEL[id]}</option>`).join('');
+ $('cLc').innerHTML=c.lc.map(f=>`<div class="fld"><span class="t">${f.t}</span><span><span class="n">${f.n}</span><span class="v">${f.v}</span></span></div>`).join('');
+ $('cDoc').innerHTML=c.doc;$('cPres').textContent=c.pres;
+ const dr=S.draft[c.id]||{};
+ $('bC').setAttribute('aria-pressed',dr.choice==='C');$('bD').setAttribute('aria-pressed',dr.choice==='D');
+ $('gWrap').hidden=dr.choice!=='D';$('gSel').value=dr.g||'';
+ updSubmit();
+ const r=S.cases[c.id];$('hint').textContent=r?'Already scored. You can try again for practice; XP is not added twice.':'First attempt earns XP: 20 for the right decision, 10 more for the right reason.';
+ $('fb').innerHTML=dr.shown?feedback(c,dr):'';
+ bindNext();
+}
+function updSubmit(){const c=curCase(),dr=S.draft[c.id]||{};$('bSubmit').disabled=!(dr.choice==='C'||(dr.choice==='D'&&dr.g))}
+function setChoice(v){const c=curCase();S.draft[c.id]=Object.assign({},S.draft[c.id],{choice:v,shown:false});if(v==='C')S.draft[c.id].g='';renderSim();save()}
+$('bC').addEventListener('click',()=>setChoice('C'));$('bD').addEventListener('click',()=>setChoice('D'));
+$('gSel').addEventListener('change',e=>{const c=curCase();S.draft[c.id]=Object.assign({},S.draft[c.id],{g:e.target.value,shown:false});$('fb').innerHTML='';updSubmit();save()});
+$('bSubmit').addEventListener('click',()=>{
+ const c=curCase(),dr=S.draft[c.id];if(!dr)return;
+ const decOk=dr.choice===c.ans,gOk=c.ans==='D'?dr.g===c.g:true,correct=decOk&&gOk;
+ dr.shown=true;
+ if(!S.cases[c.id]){
+  const pts=(decOk?20:0)+(decOk&&c.ans==='D'&&gOk?10:0);
+  S.cases[c.id]={choice:dr.choice,g:dr.g||null,decOk,correct,pts,at:Date.now()};S.xp+=pts;activity();
+  const s=curSet();if(!S.bonus[s.id]&&s.cases.every(x=>S.cases[x.id]?.correct)){S.bonus[s.id]=true;S.xp+=50;toast(s.name+' cleared without a miss: +50 XP bonus')}
+  else toast(pts?'+'+pts+' XP':'No XP this time. Read the explanation below.');
+ }
+ header();renderSim();save();$('fb').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
+});
+function feedback(c,dr){
+ const decOk=dr.choice===c.ans,gOk=c.ans==='D'?dr.g===c.g:true,ok=decOk&&gOk;
+ let head,line='';
+ if(ok)head=c.ans==='C'?'Correct: nothing is wrong here':'Correct: you spotted what is wrong';
+ else if(!decOk&&c.ans==='C'){head='Not quite: there is no error here';line=`<p>You challenged it on: <i>${GLABEL[dr.g]||'—'}</i>.</p>`}
+ else if(!decOk){head='Missed error';line=`<p>What is wrong: <b>${GLABEL[c.g]}</b></p>`}
+ else{head='Right call, wrong reason';line=`<p>You chose: <i>${GLABEL[dr.g]}</i>. What is actually wrong: <b>${GLABEL[c.g]}</b>.</p>`}
+ const last=S.idx===curSet().cases.length-1,si=SETS.indexOf(curSet());
+ const nextLbl=last?(si<SETS.length-1?'Go to '+SETS[si+1].name+' →':'See my progress →'):'Next case →';
+ return `<div class="fb ${ok?'ok':'no'}"><h3>${head}</h3>${line}<p>${c.why}</p><div>${c.refs.map(r=>`<span class="ref">${r}</span>`).join('')}</div><div class="tip"><b>Exam tip.</b> ${c.tip}</div><div class="go"><button class="btn" id="bNext">${nextLbl}</button><button class="btn ghost" id="bRetry">Try again</button></div></div>`;
+}
+function bindNext(){const n=$('bNext');if(!n)return;
+ n.addEventListener('click',()=>{const s=curSet(),si=SETS.indexOf(s);if(S.idx<s.cases.length-1)S.idx++;else if(si<SETS.length-1){S.set=SETS[si+1].id;S.idx=0}else{show('rep');return}renderSim();save();scrollTo({top:0,behavior:'smooth'})});
+ $('bRetry').addEventListener('click',()=>{const c=curCase();S.draft[c.id]={};renderSim();save()})}
+
+/* ---------------- FLASHCARDS ---------------- */
+function renderCards(){
+ document.querySelectorAll('#cf button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===S.cf));
+ const list=CARDS.filter(c=>S.cf==='all'||(S.cf==='done')===!!S.cards[c.id]);
+ $('cards').innerHTML=list.length?list.map(c=>{const back=S.flipped[c.id],l=!!S.cards[c.id];
+  return `<div class="card ${l?'learned':''}"><button class="face ${back?'back':'front'}" data-c="${c.id}" aria-label="${back?'Show question':'Show answer'} for ${c.t}">${back?`<small>${c.p} · key points</small><ul>${c.a.map(x=>`<li>${x}</li>`).join('')}</ul>`:`<small>${c.p}</small><h3>${c.t}</h3><p>${c.q}</p>`}</button>
+  <div class="foot"><label class="chk"><input type="checkbox" data-l="${c.id}" ${l?'checked':''}> I learned this</label><span class="hint">${back?'Tap card to turn back':'Tap card for answer'}</span></div></div>`}).join(''):`<p class="hint">${S.cf==='done'?'No cards marked as learned yet.':'Every card is learned. Well done.'}</p>`;
+ document.querySelectorAll('.face').forEach(b=>b.addEventListener('click',()=>{S.flipped[b.dataset.c]=!S.flipped[b.dataset.c];renderCards();save()}));
+ document.querySelectorAll('[data-l]').forEach(i=>i.addEventListener('change',()=>{const id=i.dataset.l;
+  if(i.checked){S.cards[id]=true;S.cardXp=S.cardXp||{};if(!S.cardXp[id]){S.cardXp[id]=1;S.xp+=10;activity();toast('+10 XP · card learned')}}else delete S.cards[id];
+  header();renderCards();save()}));
+}
+document.querySelectorAll('#cf button').forEach(b=>b.addEventListener('click',()=>{S.cf=b.dataset.f;renderCards();save()}));
+
+/* ---------------- TRUE / FALSE ---------------- */
+function renderTF(){
+ $('tfStreak').textContent=S.tfStreak;$('tfBest').textContent=S.tfBest;
+ $('tfList').innerHTML=TF.map((q,i)=>{const u=S.tf[q.id],done=u!==undefined,ok=u===q.a;
+  const cls=v=>!done?'':(v===q.a?'right':(v===u?'wrong':''));
+  return `<div class="tfq ${done?(ok?'ok':'no'):''}"><span class="num">${i+1}</span><div class="st">${q.s}</div>
+  <div class="tfb"><button data-q="${q.id}" data-a="1" class="${cls(true)}" ${done?'disabled':''}>True</button><button data-q="${q.id}" data-a="0" class="${cls(false)}" ${done?'disabled':''}>False</button></div>
+  ${done?`<div class="tfx"><b>${ok?'Correct.':'Not quite.'}</b> The statement is ${q.a?'TRUE':'FALSE'}. ${q.x} <span class="ref">${q.r}</span></div>`:''}</div>`}).join('')+
+  `<div class="go"><button class="btn ghost" id="bTfReset">Clear my answers and drill again</button><span class="hint">XP is only given the first time each statement is answered correctly.</span></div>`;
+ document.querySelectorAll('.tfb button').forEach(b=>b.addEventListener('click',()=>{
+  const q=TF.find(x=>x.id===b.dataset.q),v=b.dataset.a==='1';if(S.tf[q.id]!==undefined)return;
+  S.tf[q.id]=v;S.tfXp=S.tfXp||{};activity();
+  if(v===q.a){S.tfStreak++;S.tfBest=Math.max(S.tfBest,S.tfStreak);if(!S.tfXp[q.id]){S.tfXp[q.id]=1;S.xp+=15;toast('Correct · +15 XP · streak '+S.tfStreak)}else toast('Correct · streak '+S.tfStreak)}
+  else{S.tfStreak=0;toast('Not quite: read the explanation')}
+  header();renderTF();save()}));
+ $('bTfReset').addEventListener('click',()=>{S.tf={};S.tfStreak=0;header();renderTF();save()});
+}
+
+/* ---------------- REPORT ---------------- */
+function renderRep(){
+ const scored=CASES.filter(c=>S.cases[c.id]),right=scored.filter(c=>S.cases[c.id].correct).length;
+ const falseRef=scored.filter(c=>c.ans==='C'&&S.cases[c.id].choice==='D').length;
+ const tfA=TF.filter(q=>S.tf[q.id]!==undefined),tfR=tfA.filter(q=>S.tf[q.id]===q.a).length;
+ const cards=Object.values(S.cards).filter(Boolean).length;
+ $('repTiles').innerHTML=`<div class="tile"><b>${scored.length?Math.round(right/scored.length*100):0}%</b><span>Case accuracy (first attempts, ${scored.length} of ${CASES.length} done)</span></div><div class="tile"><b>${falseRef}</b><span>Correct positions you challenged by mistake</span></div><div class="tile"><b>${streak()}</b><span>Day learning streak · ${S.xp} XP · ${rank(S.xp)}</span></div>`;
+ const rows=SETS.map(s=>{const n=s.cases.filter(c=>S.cases[c.id]?.correct).length;return [s.name+': '+s.topic,n,s.cases.length]});
+ rows.push(['Flashcards learned',cards,CARDS.length],['True or false correct',tfR,TF.length]);
+ $('repRows').innerHTML=rows.map(r=>`<div class="prow"><span>${r[0]}</span><div class="bar"><i style="width:${r[1]/r[2]*100}%"></i></div><em>${r[1]} / ${r[2]}</em></div>`).join('');
+ const miss=CASES.filter(c=>S.cases[c.id]&&!S.cases[c.id].correct).map(c=>{const s=SETS.find(x=>x.id===c.set);return `<div class="miss"><span><b>${s.name}, ${c.title}</b><br><span class="hint">${c.refs.join(' · ')}</span></span><button class="btn ghost" data-go="${c.id}">Review case</button></div>`});
+ const tfm=TF.filter(q=>S.tf[q.id]!==undefined&&S.tf[q.id]!==q.a).map(q=>`<div class="miss"><span>${q.s}<br><span class="hint">Answer: ${q.a?'True':'False'} · ${q.r}</span></span></div>`);
+ $('repMiss').innerHTML=(miss.concat(tfm).join(''))||'<p class="hint">No misses recorded yet. Cases and statements you get wrong will appear here for revision.</p>';
+ document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{const c=CASES.find(x=>x.id===b.dataset.go);S.set=c.set;S.idx=curSet().cases.indexOf(c);S.draft[c.id]={};show('sim');renderSim();scrollTo({top:0})}));
+}
+$('bCopy').addEventListener('click',async()=>{
+ const scored=CASES.filter(c=>S.cases[c.id]),right=scored.filter(c=>S.cases[c.id].correct).length;
+ const txt=`URR 725 Mini Guide 3 – Articles 10–17\nXP: ${S.xp} (${rank(S.xp)}) · Streak: ${streak()} days\nCases: ${right}/${CASES.length} correct (${scored.length} attempted)\nFlashcards learned: ${Object.values(S.cards).filter(Boolean).length}/${CARDS.length}\nTrue/false correct: ${TF.filter(q=>S.tf[q.id]===q.a).length}/${TF.length}`;
+ try{await navigator.clipboard.writeText(txt);toast('Summary copied')}catch(e){toast('Copy was blocked by the browser')}
+});
+$('bReset').addEventListener('click',()=>{$('resetAsk').hidden=false});
+$('bResetNo').addEventListener('click',()=>{$('resetAsk').hidden=true});
+$('bResetYes').addEventListener('click',()=>{S=blank();save();$('resetAsk').hidden=true;header();renderSim();show('rep');toast('Progress cleared')});
+
+/* ---------------- BOOT ---------------- */
+header();renderSim();show(S.view||'sim');
+}
+</script>
+</body>
+</html>
