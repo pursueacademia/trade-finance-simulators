@@ -1,5 +1,5 @@
 # trade-finance-simulators
-Interactive UCP 600, URR 725, ISBP 821, and Incoterms 2020 practice simulators
+Interactive UCP 600, URR 725, URDG 758, ISBP 821, and Incoterms 2020 practice simulators
 
 ## UCP 600 Mini Study Guide simulators
 
@@ -19,3 +19,9 @@ Interactive UCP 600, URR 725, ISBP 821, and Incoterms 2020 practice simulators
 | 1 | 1–8 | [Authorization desk](https://pursueacademia.github.io/trade-finance-simulators/urr725_guide01_articles_1_8_simulator.html) |
 | 2 | 9 | [Undertakings desk](https://pursueacademia.github.io/trade-finance-simulators/urr725_guide02_article_9_simulator.html) |
 | 3 | 10–17 | [Claims desk](https://pursueacademia.github.io/trade-finance-simulators/urr725_guide03_articles_10_17_simulator.html) |
+
+## URDG 758 Mini Study Guide simulators
+
+| Guide | Articles | Simulator |
+|---|---|---|
+| 1 | 1–5 | [Guarantee foundations desk](https://pursueacademia.github.io/trade-finance-simulators/urdg758_guide01_articles_1_5_simulator.html) |
