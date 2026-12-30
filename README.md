@@ -25,3 +25,9 @@ Interactive UCP 600, URR 725, URDG 758, ISBP 821, and Incoterms 2020 practice si
 | Guide | Articles | Simulator |
 |---|---|---|
 | 1 | 1–5 | [Guarantee foundations desk](https://pursueacademia.github.io/trade-finance-simulators/urdg758_guide01_articles_1_5_simulator.html) |
+| 2 | 6–10 | [Documents and advising desk](https://pursueacademia.github.io/trade-finance-simulators/urdg758_guide02_articles_6_10_simulator.html) |
+| 3 | 11–15 | [Amendment and presentation desk](https://pursueacademia.github.io/trade-finance-simulators/urdg758_guide03_articles_11_15_simulator.html) |
+| 4 | 16–20 | [Demand examination desk](https://pursueacademia.github.io/trade-finance-simulators/urdg758_guide04_articles_16_20_simulator.html) |
+| 5 | 21–25 | [Payment and rejection desk](https://pursueacademia.github.io/trade-finance-simulators/urdg758_guide05_articles_21_25_simulator.html) |
+| 6 | 26–30 | [Force majeure and disclaimers desk](https://pursueacademia.github.io/trade-finance-simulators/urdg758_guide06_articles_26_30_simulator.html) |
+| 7 | 31–35 | [Charges, transfer and law desk](https://pursueacademia.github.io/trade-finance-simulators/urdg758_guide07_articles_31_35_simulator.html) |
